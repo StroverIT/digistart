@@ -40,7 +40,12 @@ function toNamedFormLeadRow(
     company: lead.company,
     googleMapsUrl: lead.googleMapsUrl,
     urgency: lead.urgency,
-    status: lead.status === "done" ? "done" : "pending",
+    status:
+      lead.status === "done"
+        ? "done"
+        : lead.status === "in_progress"
+          ? "in_progress"
+          : "pending",
     notes: lead.notes,
     source: lead.source,
     pagePath: lead.pagePath,

@@ -253,7 +253,7 @@ export interface NewsletterSubscriberRow {
   metadata: unknown;
 }
 
-export type GoogleFreeAnalysisLeadStatus = "pending" | "done";
+export type GoogleFreeAnalysisLeadStatus = "pending" | "in_progress" | "done";
 
 export interface GoogleFreeAnalysisLeadRow {
   id: string;

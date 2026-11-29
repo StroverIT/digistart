@@ -8,7 +8,7 @@ export const GOOGLE_ANALYSIS_3_TIPS_SOURCE = "analysis-3-tips" as const;
 export const GOOGLE_ANALYSIS_3_TIPS_FORM_ID = "analysis-3-tips-form" as const;
 
 export type GoogleFreeAnalysisUrgency = "today" | "tomorrow" | "few_weeks";
-export type GoogleFreeAnalysisLeadStatus = "pending" | "done";
+export type GoogleFreeAnalysisLeadStatus = "pending" | "in_progress" | "done";
 
 export const GOOGLE_FREE_ANALYSIS_URGENCY_OPTIONS: {
   value: GoogleFreeAnalysisUrgency;
@@ -24,7 +24,8 @@ export const GOOGLE_FREE_ANALYSIS_STATUS_OPTIONS: {
   label: string;
 }[] = [
     { value: "pending", label: "Чака видео" },
-    { value: "done", label: "Готово" },
+    { value: "in_progress", label: "В прогрес" },
+    { value: "done", label: "Готов" },
   ];
 
 export function getGoogleFreeAnalysisUrgencyLabel(value: string) {

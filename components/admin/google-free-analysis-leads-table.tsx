@@ -6,13 +6,12 @@ import {
   ArrowDownUp,
   CalendarPlus,
   Check,
-  CheckCircle2,
+  CircleDot,
   Copy,
   Eye,
   ExternalLink,
   FlaskConical,
   Mail,
-  RotateCcw,
   Search,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -41,6 +40,7 @@ import {
   getGoogleFreeAnalysisStatusLabel,
   getGoogleFreeAnalysisUrgencyLabel,
   GOOGLE_FREE_ANALYSIS_PAGE_PATH,
+  GOOGLE_FREE_ANALYSIS_STATUS_OPTIONS,
   GOOGLE_FREE_ANALYSIS_URGENCY_OPTIONS,
   googleFreeAnalysisFormFields,
 } from "@/lib/data/google-free-analysis-content";
@@ -54,7 +54,19 @@ import type {
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type StatusFilter = "pending" | "done" | "all";
+type StatusFilter = GoogleFreeAnalysisLeadStatus | "all";
+
+const STATUS_DOT_CLASS: Record<GoogleFreeAnalysisLeadStatus, string> = {
+  pending: "bg-red-500",
+  in_progress: "bg-amber-400",
+  done: "bg-emerald-500",
+};
+
+const STATUS_CHANGE_TOAST: Record<GoogleFreeAnalysisLeadStatus, string> = {
+  pending: "Маркирано като чака видео",
+  in_progress: "Маркирано като в прогрес",
+  done: "Маркирано като готов",
+};
 
 function formatBgDate(iso: string) {
   return new Date(iso).toLocaleString("bg-BG", {
@@ -133,18 +145,65 @@ function FormAnswer({
   );
 }
 
-function StatusBadge({ status }: { status: GoogleFreeAnalysisLeadStatus }) {
+function StatusDot({
+  status,
+  className,
+}: {
+  status: GoogleFreeAnalysisLeadStatus;
+  className?: string;
+}) {
+  const label = getGoogleFreeAnalysisStatusLabel(status);
   return (
-    <Badge
-      variant={status === "done" ? "default" : "secondary"}
-      className={
-        status === "done"
-          ? "bg-emerald-600/15 text-emerald-700 hover:bg-emerald-600/15 dark:text-emerald-400"
-          : undefined
-      }
+    <span
+      className={cn(
+        "inline-block size-2.5 shrink-0 rounded-full",
+        STATUS_DOT_CLASS[status],
+        className,
+      )}
+      title={label}
+      aria-label={label}
+    />
+  );
+}
+
+function StatusPicker({
+  status,
+  disabled,
+  onChange,
+  triggerClassName,
+}: {
+  status: GoogleFreeAnalysisLeadStatus;
+  disabled?: boolean;
+  onChange: (status: GoogleFreeAnalysisLeadStatus) => void;
+  triggerClassName?: string;
+}) {
+  return (
+    <Select
+      value={status}
+      disabled={disabled}
+      onValueChange={(value) => onChange(value as GoogleFreeAnalysisLeadStatus)}
     >
-      {getGoogleFreeAnalysisStatusLabel(status)}
-    </Badge>
+      <SelectTrigger
+        className={cn(
+          "size-8 justify-center border-0 bg-transparent p-0 shadow-none [&_svg]:hidden",
+          triggerClassName,
+        )}
+        aria-label="Статус"
+      >
+        <StatusDot status={status} />
+        <span className="sr-only">{getGoogleFreeAnalysisStatusLabel(status)}</span>
+      </SelectTrigger>
+      <SelectContent>
+        {GOOGLE_FREE_ANALYSIS_STATUS_OPTIONS.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            <span className="flex items-center gap-2">
+              <StatusDot status={option.value} />
+              {option.label}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -215,10 +274,13 @@ export default function GoogleFreeAnalysisLeadsTable({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLeadId]);
 
-  const pendingCount = useMemo(
-    () => leads.filter((lead) => lead.status === "pending").length,
-    [leads],
-  );
+  const statusCounts = useMemo(() => {
+    return {
+      pending: leads.filter((lead) => lead.status === "pending").length,
+      in_progress: leads.filter((lead) => lead.status === "in_progress").length,
+      done: leads.filter((lead) => lead.status === "done").length,
+    };
+  }, [leads]);
 
   const visibleLeads = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -261,9 +323,7 @@ export default function GoogleFreeAnalysisLeadsTable({
               : item,
           ),
         );
-        toast.success(
-          status === "done" ? "Маркирано като готово" : "Върнато към чакащи",
-        );
+        toast.success(STATUS_CHANGE_TOAST[status]);
       } catch {
         toast.error("Неуспешна промяна на статуса");
       } finally {
@@ -369,8 +429,13 @@ export default function GoogleFreeAnalysisLeadsTable({
             <SelectValue placeholder="Филтър статус" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="pending">Чакащи ({pendingCount})</SelectItem>
-            <SelectItem value="done">Готови</SelectItem>
+            <SelectItem value="pending">
+              Чака видео ({statusCounts.pending})
+            </SelectItem>
+            <SelectItem value="in_progress">
+              В прогрес ({statusCounts.in_progress})
+            </SelectItem>
+            <SelectItem value="done">Готов ({statusCounts.done})</SelectItem>
             <SelectItem value="all">Всички</SelectItem>
           </SelectContent>
         </Select>
@@ -394,7 +459,15 @@ export default function GoogleFreeAnalysisLeadsTable({
         <p className="py-8 text-center text-muted-foreground">Няма намерени заявки</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full min-w-[820px] table-fixed">
+            <colgroup>
+              <col className="w-[24%]" />
+              <col className="w-[18%]" />
+              <col className="w-[12%]" />
+              <col className="w-[8%]" />
+              <col className="w-[14%]" />
+              <col className="w-[24%]" />
+            </colgroup>
             <thead>
               <tr className="border-b border-border">
                 <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
@@ -420,62 +493,76 @@ export default function GoogleFreeAnalysisLeadsTable({
             <tbody>
               {visibleLeads.map((lead) => (
                 <tr key={lead.id} className="border-b border-border/60 last:border-0">
-                  <td className="px-4 py-3">
-                    <div className="font-medium">{lead.name}</div>
-                    <div className="text-sm text-muted-foreground">{lead.email}</div>
+                  <td className="max-w-0 px-4 py-3 align-middle">
+                    <div className="truncate font-medium" title={lead.name}>
+                      {lead.name}
+                    </div>
+                    <div
+                      className="truncate text-sm text-muted-foreground"
+                      title={lead.email}
+                    >
+                      {lead.email}
+                    </div>
                   </td>
-                  <td className="px-4 py-3 text-sm">{lead.company}</td>
-                  <td className="px-4 py-3 text-sm">
-                    <Badge variant="secondary">
+                  <td className="max-w-0 px-4 py-3 align-middle text-sm">
+                    <div className="truncate" title={lead.company}>
+                      {lead.company}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 align-middle text-sm">
+                    <Badge variant="secondary" className="max-w-full truncate">
                       {getGoogleFreeAnalysisUrgencyLabel(lead.urgency)}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={lead.status} />
+                  <td className="px-4 py-3 align-middle text-sm">
+                    <StatusPicker
+                      status={lead.status}
+                      disabled={savingId === lead.id}
+                      onChange={(status) => void onStatusChange(lead.id, status)}
+                    />
                   </td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground">
+                  <td className="px-4 py-3 align-middle whitespace-nowrap text-sm text-muted-foreground">
                     {formatBgDate(lead.createdAt)}
                   </td>
-                  <td className="px-4 py-3 text-sm">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <td className="px-4 py-3 align-middle text-sm">
+                    <div className="flex w-full flex-col items-stretch gap-2">
                       <Button
                         type="button"
                         variant="outline"
                         size="sm"
+                        className="w-full justify-start"
                         onClick={() => setSelectedLeadId(lead.id)}
                       >
                         <Eye className="mr-2 h-4 w-4" />
                         Детайли
                       </Button>
-                      <Button type="button" variant="secondary" size="sm" asChild>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        className="w-full justify-start"
+                        asChild
+                      >
                         <Link href={buildLeadManualBookingHref(lead)}>
                           <CalendarPlus className="mr-2 h-4 w-4" />
                           Ръчна резервация
                         </Link>
                       </Button>
-                      {lead.status === "pending" ? (
+                      {lead.status !== "in_progress" ? (
                         <Button
                           type="button"
                           variant="secondary"
                           size="sm"
+                          className="w-full justify-start"
                           disabled={savingId === lead.id}
-                          onClick={() => void onStatusChange(lead.id, "done")}
+                          onClick={() =>
+                            void onStatusChange(lead.id, "in_progress")
+                          }
                         >
-                          <CheckCircle2 className="mr-2 h-4 w-4" />
-                          Готово
+                          <CircleDot className="mr-2 h-4 w-4 text-amber-500" />
+                          В прогрес
                         </Button>
-                      ) : (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          disabled={savingId === lead.id}
-                          onClick={() => void onStatusChange(lead.id, "pending")}
-                        >
-                          <RotateCcw className="mr-2 h-4 w-4" />
-                          Върни
-                        </Button>
-                      )}
+                      ) : null}
                     </div>
                   </td>
                 </tr>
@@ -498,7 +585,13 @@ export default function GoogleFreeAnalysisLeadsTable({
               <SheetHeader className="shrink-0 space-y-1 border-b border-border px-6 py-5 pr-12 text-left">
                 <div className="flex flex-wrap items-center gap-2">
                   <SheetTitle className="text-xl">Заявка за Google анализ</SheetTitle>
-                  <StatusBadge status={selectedLead.status} />
+                  <StatusPicker
+                    status={selectedLead.status}
+                    disabled={savingId === selectedLead.id}
+                    onChange={(status) =>
+                      void onStatusChange(selectedLead.id, status)
+                    }
+                  />
                 </div>
                 <SheetDescription>
                   {selectedLead.name} · записана на {formatBgDate(selectedLead.createdAt)}
@@ -690,29 +783,20 @@ export default function GoogleFreeAnalysisLeadsTable({
                     Ръчна резервация
                   </Link>
                 </Button>
-                {selectedLead.status === "pending" ? (
+                {selectedLead.status !== "in_progress" ? (
                   <Button
                     type="button"
                     variant="secondary"
                     className="w-full"
                     disabled={savingId === selectedLead.id}
-                    onClick={() => void onStatusChange(selectedLead.id, "done")}
+                    onClick={() =>
+                      void onStatusChange(selectedLead.id, "in_progress")
+                    }
                   >
-                    <CheckCircle2 className="mr-2 h-4 w-4" />
-                    Маркирай видеото като готово
+                    <CircleDot className="mr-2 h-4 w-4 text-amber-500" />
+                    Маркирай като в прогрес
                   </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full"
-                    disabled={savingId === selectedLead.id}
-                    onClick={() => void onStatusChange(selectedLead.id, "pending")}
-                  >
-                    <RotateCcw className="mr-2 h-4 w-4" />
-                    Върни към чакащи
-                  </Button>
-                )}
+                ) : null}
                 <Button asChild variant="outline" className="w-full">
                   <Link href={landingPagePath} target="_blank" rel="noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" />

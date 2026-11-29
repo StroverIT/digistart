@@ -9,7 +9,7 @@ const paramsSchema = z.object({
 });
 
 const payloadSchema = z.object({
-  status: z.enum(["pending", "done"]),
+  status: z.enum(["pending", "in_progress", "done"]),
 });
 
 async function requireAdmin() {
