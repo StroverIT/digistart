@@ -6,12 +6,14 @@ import {
   ArrowDownUp,
   CalendarPlus,
   Check,
+  CheckCircle2,
   CircleDot,
   Copy,
   Eye,
   ExternalLink,
   FlaskConical,
   Mail,
+  RotateCcw,
   Search,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -204,6 +206,60 @@ function StatusPicker({
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+function StatusActionButtons({
+  status,
+  disabled,
+  onChange,
+}: {
+  status: GoogleFreeAnalysisLeadStatus;
+  disabled?: boolean;
+  onChange: (status: GoogleFreeAnalysisLeadStatus) => void;
+}) {
+  return (
+    <>
+      {status !== "pending" ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="w-full justify-start"
+          disabled={disabled}
+          onClick={() => onChange("pending")}
+        >
+          <RotateCcw className="mr-2 h-4 w-4 text-red-500" />
+          Чака видео
+        </Button>
+      ) : null}
+      {status !== "in_progress" ? (
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          className="w-full justify-start"
+          disabled={disabled}
+          onClick={() => onChange("in_progress")}
+        >
+          <CircleDot className="mr-2 h-4 w-4 text-amber-500" />
+          В прогрес
+        </Button>
+      ) : null}
+      {status !== "done" ? (
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          className="w-full justify-start"
+          disabled={disabled}
+          onClick={() => onChange("done")}
+        >
+          <CheckCircle2 className="mr-2 h-4 w-4 text-emerald-500" />
+          Готов
+        </Button>
+      ) : null}
+    </>
   );
 }
 
@@ -548,21 +604,13 @@ export default function GoogleFreeAnalysisLeadsTable({
                           Ръчна резервация
                         </Link>
                       </Button>
-                      {lead.status !== "in_progress" ? (
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          size="sm"
-                          className="w-full justify-start"
-                          disabled={savingId === lead.id}
-                          onClick={() =>
-                            void onStatusChange(lead.id, "in_progress")
-                          }
-                        >
-                          <CircleDot className="mr-2 h-4 w-4 text-amber-500" />
-                          В прогрес
-                        </Button>
-                      ) : null}
+                      <StatusActionButtons
+                        status={lead.status}
+                        disabled={savingId === lead.id}
+                        onChange={(nextStatus) =>
+                          void onStatusChange(lead.id, nextStatus)
+                        }
+                      />
                     </div>
                   </td>
                 </tr>
@@ -783,20 +831,13 @@ export default function GoogleFreeAnalysisLeadsTable({
                     Ръчна резервация
                   </Link>
                 </Button>
-                {selectedLead.status !== "in_progress" ? (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full"
-                    disabled={savingId === selectedLead.id}
-                    onClick={() =>
-                      void onStatusChange(selectedLead.id, "in_progress")
-                    }
-                  >
-                    <CircleDot className="mr-2 h-4 w-4 text-amber-500" />
-                    Маркирай като в прогрес
-                  </Button>
-                ) : null}
+                <StatusActionButtons
+                  status={selectedLead.status}
+                  disabled={savingId === selectedLead.id}
+                  onChange={(nextStatus) =>
+                    void onStatusChange(selectedLead.id, nextStatus)
+                  }
+                />
                 <Button asChild variant="outline" className="w-full">
                   <Link href={landingPagePath} target="_blank" rel="noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" />
