@@ -15,6 +15,12 @@ import { ThreeFreeTipsStage13Email } from "./stage-13";
 import { ThreeFreeTipsStage14Email } from "./stage-14";
 import { ThreeFreeTipsStage15Email } from "./stage-15";
 import { ThreeFreeTipsStage16Email } from "./stage-16";
+import { ThreeFreeTipsStage17Email } from "./stage-17";
+import { ThreeFreeTipsStage18Email } from "./stage-18";
+import { ThreeFreeTipsStage19Email } from "./stage-19";
+import { ThreeFreeTipsStage20Email } from "./stage-20";
+import { ThreeFreeTipsStage21Email } from "./stage-21";
+import { ThreeFreeTipsStage22Email } from "./stage-22";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
 
 export type ThreeFreeTipsStageRenderContext = ThreeFreeTipsStageEmailProps;
@@ -126,6 +132,47 @@ export const THREE_FREE_TIPS_STAGES: ThreeFreeTipsStageDefinition[] = [
     subject: "трябва да е така",
     previewText: "Ако не Ви плаши леко, вероятно не натискате достатъчно силно.",
     render: (ctx) => <ThreeFreeTipsStage16Email {...ctx} />,
+  },
+  {
+    stage: 17,
+    subject: "снимките",
+    previewText:
+      "Повечето бизнеси губят клиенти, защото Google профилът им изглежда изоставен.",
+    render: (ctx) => <ThreeFreeTipsStage17Email {...ctx} />,
+  },
+  {
+    stage: 18,
+    subject: "отзивите",
+    previewText: "Отзивите не са „приятно да имаш“. Те са система за растеж.",
+    render: (ctx) => <ThreeFreeTipsStage18Email {...ctx} />,
+  },
+  {
+    stage: 19,
+    subject: "грешната оферта",
+    previewText:
+      "Можете да имате перфектен маркетинг и пак да губите. Ако офертата е объркана.",
+    render: (ctx) => <ThreeFreeTipsStage19Email {...ctx} />,
+  },
+  {
+    stage: 20,
+    subject: "не знаете",
+    previewText:
+      "Ако не следите откъде идват клиентите, управлявате на късмет.",
+    render: (ctx) => <ThreeFreeTipsStage20Email {...ctx} />,
+  },
+  {
+    stage: 21,
+    subject: "перфекционизъм",
+    previewText:
+      "Перфектният сайт, който никога не се пуска, не носи клиенти.",
+    render: (ctx) => <ThreeFreeTipsStage21Email {...ctx} />,
+  },
+  {
+    stage: 22,
+    subject: "една следваща стъпка",
+    previewText:
+      "Не Ви трябват още 14 тактики. Трябва Ви едно ясно действие тази седмица.",
+    render: (ctx) => <ThreeFreeTipsStage22Email {...ctx} />,
   },
 ];
 

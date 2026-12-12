@@ -39,6 +39,12 @@ const TIPS_NURTURE_STAGES: Array<{ stage: number; subject: string }> = [
   { stage: 14, subject: "дали си заслужава?" },
   { stage: 15, subject: "едното нещо" },
   { stage: 16, subject: "трябва да е така" },
+  { stage: 17, subject: "снимките" },
+  { stage: 18, subject: "отзивите" },
+  { stage: 19, subject: "грешната оферта" },
+  { stage: 20, subject: "не знаете" },
+  { stage: 21, subject: "перфекционизъм" },
+  { stage: 22, subject: "една следваща стъпка" },
 ];
 
 export const EMAIL_CATALOG: EmailCatalogEntry[] = [
