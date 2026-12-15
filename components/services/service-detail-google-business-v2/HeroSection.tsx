@@ -35,7 +35,7 @@ const HeroSection = () => {
         </h1>
         <div data-animate-reveal className={cn("w-full", LANDING_REVEAL_CLASS)}>
           <HeroVideo
-            videoId="z5StzQRPa48"
+            videoId="8t4u-QhVE60"
             title="Единствените две неща, които трябва да знаете за маркетинга"
             thumbnailSrc="/video-thumbnail.png"
             muteOnPlay
