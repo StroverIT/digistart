@@ -148,7 +148,7 @@ export function ThreeFreeTipsHeroSection() {
       </div>
       <div data-animate-reveal className={cn("w-full max-w-3xl", LANDING_REVEAL_CLASS)}>
         <HeroVideo
-          videoId="_yCuk-GYlzo"
+          videoId="ZP2hyyjgenI"
           title="3 безплатни съвета за по-високо класиране в Google"
           thumbnailSrc="/video-thumbnail.png"
           muteOnPlay

@@ -76,7 +76,7 @@ export function FreeAnalysisHeroSection() {
 
       <div data-animate-reveal className={cn("w-full max-w-3xl", LANDING_REVEAL_CLASS)}>
         <HeroVideo
-          videoId="Dl_lcHcaMng"
+          videoId="0WO_NNJefIA"
           title="Безплатен Google анализ"
           thumbnailSrc="/video-thumbnail.png"
           muteOnPlay
