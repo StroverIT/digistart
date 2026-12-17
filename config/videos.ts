@@ -35,17 +35,23 @@ export function getVideoBySlug(slug: string) {
 
 export function getYoutubeEmbedUrl(
   id: string,
-  options?: { autoplay?: boolean; mute?: boolean; enableJsApi?: boolean },
+  options?: {
+    autoplay?: boolean;
+    mute?: boolean;
+    enableJsApi?: boolean;
+    /** When false (default), captions stay off unless the viewer turns them on. */
+    captions?: boolean;
+  },
 ) {
   const params = new URLSearchParams();
   if (options?.autoplay) params.set("autoplay", "1");
   if (options?.mute === true) params.set("mute", "1");
   if (options?.mute === false) params.set("mute", "0");
   if (options?.enableJsApi) params.set("enablejsapi", "1");
-  if (options?.autoplay || options?.mute !== undefined || options?.enableJsApi) {
-    params.set("playsinline", "1");
-    params.set("rel", "0");
-  }
+  // 0 = do not force captions on; 1 = force captions visible
+  params.set("cc_load_policy", options?.captions === true ? "1" : "0");
+  params.set("playsinline", "1");
+  params.set("rel", "0");
   const query = params.toString();
   return `https://www.youtube-nocookie.com/embed/${id}${query ? `?${query}` : ""}`;
 }

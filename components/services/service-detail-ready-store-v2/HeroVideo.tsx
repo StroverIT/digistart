@@ -50,19 +50,26 @@ export default function HeroVideo({
   const fullscreenIframeRef = useRef<HTMLIFrameElement>(null);
   const playMutedInBackground = Boolean(thumbnailSrc) && muteOnPlay;
 
+  const disableCaptions = useCallback((iframe: HTMLIFrameElement | null) => {
+    sendYouTubeCommand(iframe, "unloadModule", ["captions"]);
+    sendYouTubeCommand(iframe, "unloadModule", ["cc"]);
+  }, []);
+
   const forcePlay = useCallback(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
     sendYouTubeCommand(iframe, "playVideo");
     if (muteOnPlay) sendYouTubeCommand(iframe, "mute");
-  }, [muteOnPlay]);
+    disableCaptions(iframe);
+  }, [disableCaptions, muteOnPlay]);
 
   const unmuteFullscreen = useCallback(() => {
     const iframe = fullscreenIframeRef.current;
     if (!iframe) return;
     sendYouTubeCommand(iframe, "unMute");
     sendYouTubeCommand(iframe, "setVolume", [100]);
-  }, []);
+    disableCaptions(iframe);
+  }, [disableCaptions]);
 
   useEffect(() => {
     if (!playMutedInBackground || isFullscreen) return;
@@ -169,6 +176,7 @@ export default function HeroVideo({
               autoplay: playMutedInBackground,
               mute: muteOnPlay || playMutedInBackground,
               enableJsApi: true,
+              captions: false,
             })}
             title={title}
             loading="eager"
@@ -226,6 +234,7 @@ export default function HeroVideo({
                   autoplay: true,
                   mute: false,
                   enableJsApi: true,
+                  captions: false,
                 })}
                 title={title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
