@@ -18,6 +18,7 @@ import {
 } from "@/lib/server/email-test";
 import {
   isNewsletterSubscribed,
+  parseTipsVideoCtaClicks,
   THREE_FREE_TIPS_SOURCE,
 } from "@/lib/server/newsletter";
 import {
@@ -109,6 +110,11 @@ export function sofiaCalendarDate(date: Date = new Date()): string {
   }).format(date);
 }
 
+/** Calendar month YYYY-MM in Europe/Sofia. */
+export function sofiaCalendarMonth(date: Date = new Date()): string {
+  return sofiaCalendarDate(date).slice(0, 7);
+}
+
 function wasSentTodaySofia(sentAt: Date | null | undefined): boolean {
   if (!sentAt) return false;
   return sofiaCalendarDate(sentAt) === sofiaCalendarDate();
@@ -150,7 +156,22 @@ export type ThreeFreeTipsCampaignSummary = {
   /** All eligible subscribers not yet emailed today (ignores daily quota). */
   eligibleUncappedCount: number;
   sentTodayCount: number;
+  /** Active tips subscribers (status !== unsubscribed). */
+  subscribedCount: number;
+  /** Tips subscribers who unsubscribed. */
+  unsubscribedCount: number;
+  /** @deprecated Prefer subscribedCount — kept for older clients. */
   totalTipsSubscribers: number;
+  /** Unique tips subscribers who clicked „Гледай видеото“ this calendar month (Sofia). */
+  videoClicksThisMonthPeople: number;
+  /** Total „Гледай видеото“ click events this calendar month (Sofia). */
+  videoClicksThisMonthCount: number;
+  /** Stages ranked by click count this month (most → least). */
+  videoClicksByStageThisMonth: Array<{
+    stage: number;
+    subject: string;
+    count: number;
+  }>;
   warmup: TipsCampaignWarmupInfo;
   sendConfig: ReturnType<typeof getTipsCampaignSendConfig>;
 };
@@ -158,6 +179,7 @@ export type ThreeFreeTipsCampaignSummary = {
 export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCampaignSummary> {
   const subscribers = await prisma.newsletterSubscriber.findMany({
     select: {
+      id: true,
       source: true,
       metadata: true,
       status: true,
@@ -166,21 +188,49 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
     },
   });
 
-  const tips = subscribers.filter(
-    (row) => isTipsSubscriber(row) && isNewsletterSubscribed(row),
-  );
+  const allTips = subscribers.filter((row) => isTipsSubscriber(row));
+  const tips = allTips.filter((row) => isNewsletterSubscribed(row));
+  const subscribedCount = tips.length;
+  const unsubscribedCount = allTips.length - subscribedCount;
   const lastStage = getLastThreeFreeTipsStageNumber();
   const stageNumbers = listThreeFreeTipsStageNumbers();
   const warmup = getTipsCampaignWarmupInfo(sofiaCalendarDate());
+  const currentMonth = sofiaCalendarMonth();
 
   const countsByStage = new Map<number, number>();
+  const videoClicksByStage = new Map<number, number>();
   for (const stage of stageNumbers) {
     countsByStage.set(stage, 0);
+    videoClicksByStage.set(stage, 0);
   }
 
   let completedCount = 0;
   let eligibleUncappedCount = 0;
   let sentTodayCount = 0;
+  let videoClicksThisMonthCount = 0;
+  const videoClickersThisMonth = new Set<string>();
+
+  for (const row of allTips) {
+    for (const click of parseTipsVideoCtaClicks(row.metadata)) {
+      let clickMonth: string;
+      try {
+        clickMonth = sofiaCalendarMonth(new Date(click.clickedAt));
+      } catch {
+        continue;
+      }
+      if (clickMonth !== currentMonth) continue;
+
+      videoClicksThisMonthCount += 1;
+      videoClickersThisMonth.add(row.id);
+
+      if (videoClicksByStage.has(click.stage)) {
+        videoClicksByStage.set(
+          click.stage,
+          (videoClicksByStage.get(click.stage) ?? 0) + 1,
+        );
+      }
+    }
+  }
 
   for (const row of tips) {
     const stage = row.tipsEmailStage ?? 1;
@@ -211,6 +261,20 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
   const remainingDailyQuota = Math.max(0, warmup.dailyLimit - sentTodayCount);
   const eligibleTodayCount = Math.min(eligibleUncappedCount, remainingDailyQuota);
 
+  const videoClicksByStageThisMonth = stageNumbers
+    .map((stage) => {
+      const def = getThreeFreeTipsStage(stage)!;
+      return {
+        stage,
+        subject: def.subject,
+        count: videoClicksByStage.get(stage) ?? 0,
+      };
+    })
+    .sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.stage - b.stage;
+    });
+
   return {
     stages: stageNumbers.map((stage) => {
       const def = getThreeFreeTipsStage(stage)!;
@@ -224,7 +288,12 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
     eligibleTodayCount,
     eligibleUncappedCount,
     sentTodayCount,
-    totalTipsSubscribers: tips.length,
+    subscribedCount,
+    unsubscribedCount,
+    totalTipsSubscribers: subscribedCount,
+    videoClicksThisMonthPeople: videoClickersThisMonth.size,
+    videoClicksThisMonthCount,
+    videoClicksByStageThisMonth,
     warmup,
     sendConfig: getTipsCampaignSendConfig(),
   };

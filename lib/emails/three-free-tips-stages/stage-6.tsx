@@ -1,7 +1,12 @@
 import React from "react";
 import { Img } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { TipsStageBodyText, TipsStageVideoCta, TipsStageEmailShell, TipsStageSignOff } from "./layout";
+import {
+  TipsStageBodyText,
+  TipsStageEmailShell,
+  TipsStageSignOff,
+  TipsStagePs,
+} from "./layout";
 
 const IMAGE_URL = "/assets/unnamed-e0117071-572d-4a8a-ac65-1d7f1b457edb.png";
 
@@ -106,12 +111,10 @@ export function ThreeFreeTipsStage6Email({ uid, stage }: ThreeFreeTipsStageEmail
         Емил Златинов
       </TipsStageSignOff>
 
-      <TipsStageBodyText>
-        <strong>П.С.</strong> Ако искате ние да се занимаваме с този вид неща за
-        Вас, свържете се с нас тук:
-      </TipsStageBodyText>
-
-      <TipsStageVideoCta uid={uid} stage={stage} />
+      <TipsStagePs uid={uid} stage={stage}>
+        Ако искате ние да се занимаваме с този вид неща за Вас, свържете се с
+        нас тук:
+      </TipsStagePs>
     </TipsStageEmailShell>
   );
 }

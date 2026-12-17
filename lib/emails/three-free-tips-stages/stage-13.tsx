@@ -1,14 +1,12 @@
 import React from "react";
-import { Text } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { tipsEmailColors as colors } from "./colors";
 import {
   TipsStageBodyText,
-  TipsStageVideoCta,
   TipsStageEmailShell,
   TipsStageSignOff,
+  TipsStagePs,
+  TipsStagePps,
 } from "./layout";
-
 
 export function ThreeFreeTipsStage13Email({ uid, stage }: ThreeFreeTipsStageEmailProps) {
   return (
@@ -94,41 +92,15 @@ export function ThreeFreeTipsStage13Email({ uid, stage }: ThreeFreeTipsStageEmai
         Емил Златинов
       </TipsStageSignOff>
 
-      <Text
-        style={{
-          margin: "24px 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.С.</strong> Мултитаскингът не е
-        реален, може да си поговорим за това в близко бъдеще.
-      </Text>
+      <TipsStagePs>
+        Мултитаскингът не е реален, може да си поговорим за това в близко бъдеще.
+      </TipsStagePs>
 
-      <Text
-        style={{
-          margin: "0 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.П.С.</strong> Ако сте любопитни
-        какво е да работите директно с мен – така че аз да се занимавам с
-        маркетинга, а Вие да се фокусирате върху това, което правите най-добре –
-        записах видео с малко повече информация по темата.
-      </Text>
-
-      <TipsStageVideoCta uid={uid} stage={stage} />
+      <TipsStagePps uid={uid} stage={stage}>
+        Ако сте любопитни какво е да работите директно с мен – така че аз да се
+        занимавам с маркетинга, а Вие да се фокусирате върху това, което правите
+        най-добре – записах видео с малко повече информация по темата.
+      </TipsStagePps>
     </TipsStageEmailShell>
   );
 }

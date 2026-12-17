@@ -1,15 +1,13 @@
 import React from "react";
-import { Text } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { tipsEmailColors as colors } from "./colors";
 import {
   TipsStageBodyText,
   TipsStageBullet,
-  TipsStageVideoCta,
   TipsStageEmailShell,
   TipsStageSignOff,
+  TipsStagePs,
+  TipsStagePps,
 } from "./layout";
-
 
 export function ThreeFreeTipsStage9Email({ uid, stage }: ThreeFreeTipsStageEmailProps) {
   return (
@@ -128,44 +126,19 @@ export function ThreeFreeTipsStage9Email({ uid, stage }: ThreeFreeTipsStageEmail
         Емил Златинов
       </TipsStageSignOff>
 
-      <Text
-        style={{
-          margin: "24px 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.С.</strong> Винаги държа око за
-        всичко ново, което се вари в света на AI, очевидно. Част от работата е.
-        Класираме нашите клиенти и в Google, и в големите LLM. Така че не съм
-        анти-AI. Просто го виждам такова, каквото е.
+      <TipsStagePs>
+        Винаги държа око за всичко ново, което се вари в света на AI, очевидно.
+        Част от работата е. Класираме нашите клиенти и в Google, и в големите
+        LLM. Така че не съм анти-AI. Просто го виждам такова, каквото е.
         <br />
         <br />
         Голяма мощна машина. Но все пак машина.
-      </Text>
+      </TipsStagePs>
 
-      <Text
-        style={{
-          margin: "0 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.П.С.</strong> Ако искате да
-        научите повече за това как работя с клиенти – съставих това видео:
-      </Text>
-
-      <TipsStageVideoCta uid={uid} stage={stage} />
+      <TipsStagePps uid={uid} stage={stage}>
+        Ако искате да научите повече за това как работя с клиенти – съставих
+        това видео:
+      </TipsStagePps>
     </TipsStageEmailShell>
   );
 }

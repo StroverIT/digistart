@@ -1,16 +1,13 @@
 import React from "react";
-import { Text } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { tipsEmailColors as colors } from "./colors";
 import {
   TipsStageBodyText,
   TipsStageBullet,
-  TipsStageVideoCta,
-  TipsStageEmailShell,
   TipsStageListItem,
+  TipsStageEmailShell,
   TipsStageSignOff,
+  TipsStagePs,
 } from "./layout";
-
 
 export function ThreeFreeTipsStage1Email({ uid, stage }: ThreeFreeTipsStageEmailProps) {
   return (
@@ -102,24 +99,11 @@ export function ThreeFreeTipsStage1Email({ uid, stage }: ThreeFreeTipsStageEmail
         Емил Златинов
       </TipsStageSignOff>
 
-      <Text
-        style={{
-          margin: "24px 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.С.</strong> Също така –
+      <TipsStagePs uid={uid} stage={stage}>
+        Също така –
         ако искате да научите повече за това как работя с клиенти – подготвих
         това видео:
-      </Text>
-
-      <TipsStageVideoCta uid={uid} stage={stage} />
+      </TipsStagePs>
     </TipsStageEmailShell>
   );
 }

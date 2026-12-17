@@ -1,14 +1,12 @@
 import React from "react";
-import { Text } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { tipsEmailColors as colors } from "./colors";
 import {
   TipsStageBodyText,
-  TipsStageVideoCta,
   TipsStageEmailShell,
   TipsStageSignOff,
+  TipsStagePs,
+  TipsStagePps,
 } from "./layout";
-
 
 export function ThreeFreeTipsStage7Email({ uid, stage }: ThreeFreeTipsStageEmailProps) {
   return (
@@ -108,41 +106,16 @@ export function ThreeFreeTipsStage7Email({ uid, stage }: ThreeFreeTipsStageEmail
         Емил Златинов
       </TipsStageSignOff>
 
-      <Text
-        style={{
-          margin: "24px 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.С.</strong> Същото важи и за
-        рекламите и класирането в Google между другото. Рядко щрака веднага. Но
-        ако продължите да го настройвате, продължавате да се учите от грешките,
-        в крайна сметка ще спечелите. Това е, което правим за клиентите.
-      </Text>
+      <TipsStagePs>
+        Същото важи и за рекламите и класирането в Google между другото. Рядко
+        щрака веднага. Но ако продължите да го настройвате, продължавате да се
+        учите от грешките, в крайна сметка ще спечелите. Това е, което правим за
+        клиентите.
+      </TipsStagePs>
 
-      <Text
-        style={{
-          margin: "0 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.П.С.</strong> Ако искате да
-        работим заедно, разгледайте това видео:
-      </Text>
-
-      <TipsStageVideoCta uid={uid} stage={stage} />
+      <TipsStagePps uid={uid} stage={stage}>
+        Ако искате да работим заедно, разгледайте това видео:
+      </TipsStagePps>
     </TipsStageEmailShell>
   );
 }

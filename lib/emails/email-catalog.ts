@@ -158,7 +158,7 @@ export const EMAIL_CATALOG: EmailCatalogEntry[] = [
     (stage): EmailCatalogEntry => ({
       id: `tips-stage-${stage.stage}`,
       category: "free-tips-nurture",
-      categoryLabel: "Nurture: 3 съвета (16 етапа)",
+      categoryLabel: "Nurture: 3 съвета (22 етапа)",
       name: `Етап ${stage.stage}`,
       subject: stage.subject,
       recipients: [{ role: "customer", to: CUSTOMER_TO, label: "Абонат" }],

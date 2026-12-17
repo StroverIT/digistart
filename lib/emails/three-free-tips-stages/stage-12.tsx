@@ -1,15 +1,13 @@
 import React from "react";
-import { Text } from "@react-email/components";
 import type { ThreeFreeTipsStageEmailProps } from "./types";
-import { tipsEmailColors as colors } from "./colors";
 import {
   TipsStageBodyText,
   TipsStageListItem,
-  TipsStageVideoCta,
   TipsStageEmailShell,
   TipsStageSignOff,
+  TipsStagePs,
+  TipsStagePps,
 } from "./layout";
-
 
 export function ThreeFreeTipsStage12Email({ uid, stage }: ThreeFreeTipsStageEmailProps) {
   return (
@@ -145,41 +143,15 @@ export function ThreeFreeTipsStage12Email({ uid, stage }: ThreeFreeTipsStageEmai
         Емил Златинов
       </TipsStageSignOff>
 
-      <Text
-        style={{
-          margin: "24px 0 12px",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.С.</strong> Ако сте любопитни
-        какво е да работите директно с мен, записах видео с малко повече
-        информация по темата.
-      </Text>
+      <TipsStagePs uid={uid} stage={stage}>
+        Ако сте любопитни какво е да работите директно с мен, записах видео с
+        малко повече информация по темата.
+      </TipsStagePs>
 
-      <TipsStageVideoCta uid={uid} stage={stage} />
-
-      <Text
-        style={{
-          margin: "16px 0 0",
-          padding: "14px 16px",
-          backgroundColor: "#f8fafc",
-          borderRadius: "10px",
-          border: `1px solid ${colors.border}`,
-          fontSize: "13px",
-          lineHeight: "1.6",
-          color: "#000000",
-        }}
-      >
-        <strong style={{ color: "#000000" }}>П.П.С.</strong> Можете също така
-        просто да отговорите на този имейл и най-вероятно ще видя отговора  Ви.
-        Ако има нещо, което искате да знаете, просто попитайте.
-      </Text>
+      <TipsStagePps>
+        Можете също така просто да отговорите на този имейл и най-вероятно ще
+        видя отговора Ви. Ако има нещо, което искате да знаете, просто попитайте.
+      </TipsStagePps>
     </TipsStageEmailShell>
   );
 }

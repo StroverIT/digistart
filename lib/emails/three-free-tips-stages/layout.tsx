@@ -6,6 +6,7 @@ import {
   Head,
   Hr,
   Html,
+  Link,
   Preview,
   Section,
   Text,
@@ -15,6 +16,37 @@ import { buildThreeFreeTipsVideoCtaUrl } from "./cta-url";
 import { tipsEmailColors as colors, tipsEmailFontFamily } from "./colors";
 
 const textBlack = "#000000";
+
+const psBoxStyle = {
+  margin: "24px 0 12px",
+  padding: "14px 16px",
+  backgroundColor: colors.accentSoft,
+  borderRadius: "10px",
+  border: `1px solid ${colors.border}`,
+  fontSize: "13px",
+  lineHeight: "1.6",
+  color: textBlack,
+} as const;
+
+const videoLinkStyle = {
+  color: colors.primary,
+  fontWeight: 700,
+  textDecoration: "underline",
+} as const;
+
+function TipsStageInlineVideoLink({
+  uid,
+  stage,
+}: {
+  uid: string;
+  stage: number;
+}) {
+  return (
+    <Link href={buildThreeFreeTipsVideoCtaUrl({ uid, stage })} style={videoLinkStyle}>
+      Гледай видеото
+    </Link>
+  );
+}
 
 export function TipsStageEmailShell({
   previewText,
@@ -51,7 +83,21 @@ export function TipsStageEmailShell({
             boxShadow: "0 12px 40px rgba(15, 23, 42, 0.08)",
           }}
         >
-          <Section style={{ padding: "28px 28px 24px" }}>{children}</Section>
+          <Section style={{ padding: "28px 28px 24px" }}>
+            <Text
+              style={{
+                margin: "0 0 20px",
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: colors.primary,
+              }}
+            >
+              DigiStart
+            </Text>
+            {children}
+          </Section>
           <Hr style={{ borderColor: colors.border, margin: "0" }} />
           <Section style={{ padding: "20px 28px 28px", textAlign: "center" as const }}>
             <Text
@@ -59,7 +105,7 @@ export function TipsStageEmailShell({
                 margin: "0 0 12px",
                 fontSize: "12px",
                 lineHeight: "1.5",
-                color: "#64748b",
+                color: colors.muted,
               }}
             >
               Не желаете да получавате повече имейли?
@@ -121,7 +167,7 @@ export function TipsStageListItem({
       style={{
         margin: "0 0 12px",
         padding: "14px 16px",
-        backgroundColor: "#f8fafc",
+        backgroundColor: colors.accentSoft,
         borderRadius: "10px",
         border: `1px solid ${colors.border}`,
       }}
@@ -133,7 +179,7 @@ export function TipsStageListItem({
           fontWeight: 700,
           letterSpacing: "0.06em",
           textTransform: "uppercase",
-          color: textBlack,
+          color: colors.primary,
         }}
       >
         {String(index).padStart(2, "0")}
@@ -164,7 +210,7 @@ export function TipsStageBullet({ children }: { children: React.ReactNode }) {
         color: textBlack,
       }}
     >
-      <span style={{ color: textBlack, fontWeight: 700 }}>→ </span>
+      <span style={{ color: colors.primary, fontWeight: 700 }}>→ </span>
       {children}
     </Text>
   );
@@ -176,12 +222,12 @@ export function TipsStageCta({ href, label }: { href: string; label: string }) {
       <Button
         href={href}
         style={{
-          backgroundColor: textBlack,
-          color: "#ffffff",
+          backgroundColor: colors.primary,
+          color: colors.primaryFg,
           borderRadius: "8px",
-          padding: "12px 22px",
+          padding: "14px 24px",
           fontWeight: 700,
-          fontSize: "14px",
+          fontSize: "15px",
           textDecoration: "none",
           display: "inline-block",
         }}
@@ -201,21 +247,84 @@ export function TipsStageVideoCta({ uid, stage }: { uid: string; stage: number }
   );
 }
 
+export function TipsStagePs({
+  children,
+  uid,
+  stage,
+}: {
+  children: React.ReactNode;
+  /** When set with stage, appends „Гледай видеото“ in the same P.S. line. */
+  uid?: string;
+  stage?: number;
+}) {
+  const showVideo = Boolean(uid) && typeof stage === "number";
+
+  return (
+    <Text style={psBoxStyle}>
+      <strong style={{ color: colors.primary }}>П.С.</strong> {children}
+      {showVideo ? (
+        <>
+          {" "}
+          <TipsStageInlineVideoLink uid={uid!} stage={stage!} />
+        </>
+      ) : null}
+    </Text>
+  );
+}
+
+export function TipsStagePps({
+  children,
+  uid,
+  stage,
+}: {
+  children: React.ReactNode;
+  /** When set with stage, appends „Гледай видеото“ in the same П.П.С. line. */
+  uid?: string;
+  stage?: number;
+}) {
+  const showVideo = Boolean(uid) && typeof stage === "number";
+
+  return (
+    <Text style={{ ...psBoxStyle, margin: "12px 0 0" }}>
+      <strong style={{ color: colors.primary }}>П.П.С.</strong> {children}
+      {showVideo ? (
+        <>
+          {" "}
+          <TipsStageInlineVideoLink uid={uid!} stage={stage!} />
+        </>
+      ) : null}
+    </Text>
+  );
+}
+
 export function TipsStageSignOff({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <Text
-      style={{
-        margin: "20px 0 0",
-        fontSize: "15px",
-        lineHeight: "1.6",
-        color: textBlack,
-      }}
-    >
-      {children}
-    </Text>
+    <>
+      <Text
+        style={{
+          margin: "20px 0 0",
+          fontSize: "15px",
+          lineHeight: "1.6",
+          color: textBlack,
+        }}
+      >
+        {children}
+      </Text>
+      <Text
+        style={{
+          margin: "4px 0 0",
+          fontSize: "13px",
+          lineHeight: "1.4",
+          color: colors.muted,
+          fontWeight: 600,
+        }}
+      >
+        DigiStart
+      </Text>
+    </>
   );
 }

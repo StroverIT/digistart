@@ -38,7 +38,16 @@ type CampaignSummary = {
   eligibleTodayCount: number;
   eligibleUncappedCount: number;
   sentTodayCount: number;
+  subscribedCount: number;
+  unsubscribedCount: number;
   totalTipsSubscribers: number;
+  videoClicksThisMonthPeople: number;
+  videoClicksThisMonthCount: number;
+  videoClicksByStageThisMonth: Array<{
+    stage: number;
+    subject: string;
+    count: number;
+  }>;
   warmup: TipsCampaignWarmupInfo;
   sendConfig: SendConfig;
 };
@@ -479,6 +488,20 @@ export function ThreeFreeTipsCampaignPanel({
                   </span>
                 </div>
               )}
+              <div className="rounded-md border border-border bg-emerald-500/10 px-3 py-2 text-sm">
+                <span className="font-medium">Абонирани</span>
+                <span className="text-muted-foreground">
+                  {" "}
+                  · {summary.subscribedCount}
+                </span>
+              </div>
+              <div className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
+                <span className="font-medium">Отписани</span>
+                <span className="text-muted-foreground">
+                  {" "}
+                  · {summary.unsubscribedCount}
+                </span>
+              </div>
               {summary.stages.map((stage) => (
                 <div
                   key={stage.stage}
@@ -640,6 +663,59 @@ export function ThreeFreeTipsCampaignPanel({
                   <div className="flex h-[200px] items-center justify-center text-sm text-muted-foreground">
                     Няма преглед
                   </div>
+                )}
+              </div>
+
+              <div className="space-y-3 rounded-lg border border-border bg-muted/20 p-4">
+                <div>
+                  <p className="text-sm font-medium">Кликове „Гледай видеото“</p>
+                  <p className="text-xs text-muted-foreground">
+                    Този месец (София):{" "}
+                    <span className="font-medium text-foreground">
+                      {summary.videoClicksThisMonthPeople}
+                    </span>{" "}
+                    {summary.videoClicksThisMonthPeople === 1 ? "човек" : "души"}
+                    {" · "}
+                    <span className="font-medium text-foreground">
+                      {summary.videoClicksThisMonthCount}
+                    </span>{" "}
+                    {summary.videoClicksThisMonthCount === 1 ? "клик" : "клика"}
+                  </p>
+                </div>
+                {summary.videoClicksByStageThisMonth.some((row) => row.count > 0) ? (
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      По етапи (най-много → най-малко)
+                    </p>
+                    <ol className="space-y-1">
+                      {summary.videoClicksByStageThisMonth
+                        .filter((row) => row.count > 0)
+                        .map((row, index) => (
+                          <li
+                            key={row.stage}
+                            className="flex items-baseline justify-between gap-3 text-sm"
+                          >
+                            <span className="min-w-0 truncate text-muted-foreground">
+                              <span className="mr-2 tabular-nums text-foreground/70">
+                                {index + 1}.
+                              </span>
+                              Етап {row.stage}
+                              <span className="text-muted-foreground/80">
+                                {" "}
+                                · {row.subject}
+                              </span>
+                            </span>
+                            <span className="shrink-0 tabular-nums font-medium">
+                              {row.count}
+                            </span>
+                          </li>
+                        ))}
+                    </ol>
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">
+                    Все още няма кликове този месец.
+                  </p>
                 )}
               </div>
             </div>
