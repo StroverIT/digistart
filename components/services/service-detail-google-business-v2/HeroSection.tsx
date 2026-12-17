@@ -19,7 +19,7 @@ const HeroSection = () => {
   return (
     <LandingSection
       ref={sectionRef}
-      className="border-b-0 bg-linear-to-b from-white to-primary/50 !pt-0 pb-8 md:pb-20 lg:pb-24"
+      className="border-b-0 bg-linear-to-b from-white to-primary/50 !pt-0 pb-8 md:pb-12 lg:pb-14"
       contentClassName={`${gbContainerClass} pt-[calc(var(--site-header-height)+1.5rem)] md:pt-[calc(var(--site-header-height-md)+2rem)]`}
     >
       <div className="mx-auto flex w-full flex-col items-center justify-start gap-4 text-center sm:gap-8 md:gap-10">

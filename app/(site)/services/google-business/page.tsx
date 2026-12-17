@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/home/booking-form";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ThreeFreeTipsVideoClickTracker } from "@/components/google/three-free-tips-video-click-tracker";
 import HeroSection from "@/components/services/service-detail-google-business-v2/HeroSection";
 import { AdvantageSection } from "@/components/services/service-detail-google-business-v2/AdvantageSection";
 import { BeforeAfterSection } from "@/components/services/service-detail-google-business-v2/BeforeAfterSection";
 import { HowItWorksSection } from "@/components/services/service-detail-google-business-v2/HowItWorksSection";
+import ReviewsSection from "@/components/services/service-detail-google-business-v2/ReviewsSection";
 import { StrategyCtaSection } from "@/components/services/service-detail-google-business-v2/StrategyCtaSection";
 import { GOOGLE_BUSINESS_LANDING } from "@/config/service-landing/google-business";
 import { gbLabelClass } from "@/components/services/service-detail-google-business-v2/shared";
@@ -32,6 +34,7 @@ export default function GoogleBusinessPage() {
         <ThreeFreeTipsVideoClickTracker />
       </Suspense>
       <HeroSection />
+      <ClientsLogosSection />
       <BookingForm
         sourcePage="Google Business (/services/google-business)"
         analyticsPath="/services/google-business"
@@ -41,6 +44,7 @@ export default function GoogleBusinessPage() {
       />
       <AdvantageSection />
       <BeforeAfterSection />
+      <ReviewsSection />
       <HowItWorksSection />
       <PasFaqSection
         {...GOOGLE_BUSINESS_LANDING.faq}
