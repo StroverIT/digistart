@@ -85,7 +85,6 @@
   --font-heading: var(--font-unbounded), "Unbounded", sans-serif;
   --font-accent: var(--font-roboto-slab), "Roboto Slab", serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
-  --animate-clients-marquee: clients-marquee 38s linear infinite;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -361,9 +360,17 @@
   }
 }
 
+/* Explicit class so production CSS always includes the animation
+   (Tailwind @theme --animate-* alone does not wire custom keyframes). */
+.clients-marquee-track {
+  animation: clients-marquee var(--clients-marquee-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-clients-marquee {
+  .clients-marquee-track {
     animation: none !important;
+    will-change: auto;
   }
 }
 

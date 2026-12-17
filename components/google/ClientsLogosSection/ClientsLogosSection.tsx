@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import type { CSSProperties, FC } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import {
@@ -8,6 +8,10 @@ import {
   MARQUEE_DURATION_SECONDS,
 } from "./consts";
 import type { TClientLogo, TClientsLogosSectionProps } from "./types";
+
+const marqueeStyle = {
+  ["--clients-marquee-duration"]: `${MARQUEE_DURATION_SECONDS}s`,
+} as CSSProperties;
 
 const LogoItem: FC<{ logo: TClientLogo }> = ({ logo }) => (
   <li
@@ -56,8 +60,8 @@ export const ClientsLogosSection: FC<TClientsLogosSectionProps> = ({ className }
 
         <div className="overflow-hidden">
           <ul
-            className="flex w-max animate-clients-marquee items-center gap-2 sm:gap-4"
-            style={{ animationDuration: `${MARQUEE_DURATION_SECONDS}s` }}
+            className="clients-marquee-track flex w-max items-center gap-2 sm:gap-4"
+            style={marqueeStyle}
           >
             {loopedLogos.map((logo, index) => (
               <LogoItem key={`${logo.name}-${index}`} logo={logo} />
