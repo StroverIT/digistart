@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
         destination: "/services/social-media/dont-lose-turnover",
         permanent: true,
       },
+      // Blog posts removed in c74d7f9; still reported as 404 in Search Console.
+      ...[
+        "zashto-krasivata-ti-vitrina-gubi-pari-sled-19-chasa",
+        "kak-realno-raboti-onlain-magazinat-i-zashto-upravlenieto-mu-e-po-lesno",
+        "zashto-mi-e-onlain-magazin-prez-2026",
+      ].map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: "/services/online-store",
+        permanent: true,
+      })),
       {
         source: "/services/online-store/mashina-za-prodazhbi",
         destination: "/services/online-store/mashina-za-prodazhbi-iskam-da-prodavam",
