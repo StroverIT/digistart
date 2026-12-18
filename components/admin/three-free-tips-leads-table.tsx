@@ -106,6 +106,10 @@ export default function ThreeFreeTipsLeadsTable({
                   <td className="px-4 py-3 text-sm">
                     {lead.status === "unsubscribed" ? (
                       <span className="text-muted-foreground">Отписан</span>
+                    ) : lead.status === "bounced" ? (
+                      <span className="text-destructive">Bounce</span>
+                    ) : lead.status === "complained" ? (
+                      <span className="text-destructive">Complaint</span>
                     ) : (
                       <span>Активен</span>
                     )}
@@ -165,7 +169,11 @@ export default function ThreeFreeTipsLeadsTable({
                   <p className="text-sm text-muted-foreground">
                     {selectedLead.status === "unsubscribed"
                       ? `Отписан${selectedLead.unsubscribedAt ? ` на ${formatBgDate(selectedLead.unsubscribedAt)}` : ""}`
-                      : "Активен"}
+                      : selectedLead.status === "bounced"
+                        ? `Bounce${selectedLead.suppressedReason ? ` · ${selectedLead.suppressedReason}` : ""}`
+                        : selectedLead.status === "complained"
+                          ? `Complaint${selectedLead.suppressedReason ? ` · ${selectedLead.suppressedReason}` : ""}`
+                          : "Активен"}
                   </p>
                 </div>
                 <div className="space-y-2 border-b border-border pb-3">

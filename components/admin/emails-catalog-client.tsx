@@ -25,10 +25,12 @@ export function EmailsCatalogClient({
   catalog,
   adminInbox,
   fromAddress,
+  marketingFromAddress,
 }: {
   catalog: EmailCatalogEntry[];
   adminInbox: string | null;
   fromAddress: string | null;
+  marketingFromAddress?: string | null;
 }) {
   const groups = useMemo(() => groupEmailCatalogByCategory(catalog), [catalog]);
   const [selectedId, setSelectedId] = useState(catalog[0]?.id ?? "");
@@ -167,8 +169,12 @@ export function EmailsCatalogClient({
               <div className="rounded-lg bg-secondary/60 px-3 py-2 sm:col-span-2">
                 <p className="text-xs text-muted-foreground">From / файл</p>
                 <p className="font-mono text-xs break-all">
-                  {fromAddress ?? "SMTP_FROM / DigiStart &lt;Gmail user&gt;"}
+                  {selected.transport === "ses"
+                    ? (marketingFromAddress ??
+                      'SES_MARKETING_FROM / DigiStart <info@digistart.bg>')
+                    : (fromAddress ?? "SMTP_FROM / DigiStart <Gmail user>")}
                   {" · "}
+                  {selected.transport === "ses" ? "Amazon SES · " : "Gmail · "}
                   {selected.sourceFile}
                 </p>
               </div>

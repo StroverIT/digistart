@@ -7,6 +7,8 @@ export type EmailCatalogRecipient = {
   label: string;
 };
 
+export type EmailCatalogTransport = "gmail" | "ses";
+
 export type EmailCatalogEntry = {
   id: string;
   category: string;
@@ -16,6 +18,8 @@ export type EmailCatalogEntry = {
   recipients: EmailCatalogRecipient[];
   trigger: string;
   sourceFile: string;
+  /** Default gmail (transactional). Marketing nurture uses ses. */
+  transport?: EmailCatalogTransport;
 };
 
 const ADMIN_TO =
@@ -162,8 +166,9 @@ export const EMAIL_CATALOG: EmailCatalogEntry[] = [
       name: `Етап ${stage.stage}`,
       subject: stage.subject,
       recipients: [{ role: "customer", to: CUSTOMER_TO, label: "Абонат" }],
-      trigger: "Дневна кампания от админ панел „Безплатни“ (или тест изпращане)",
+      trigger: "Дневна кампания от админ панел „Безплатни“ (или тест изпращане) през Amazon SES",
       sourceFile: `lib/emails/three-free-tips-stages/stage-${stage.stage}.tsx`,
+      transport: "gmail",
     }),
   ),
   {

@@ -63,7 +63,10 @@ function getCachedPrisma(): PrismaClient | undefined {
     return undefined;
   }
   const newsletterFields = runtime._runtimeDataModel?.models?.NewsletterSubscriber?.fields;
-  if (newsletterFields && !("tipsEmailStage" in newsletterFields)) {
+  if (
+    newsletterFields &&
+    (!("tipsEmailStage" in newsletterFields) || !("suppressedReason" in newsletterFields))
+  ) {
     global.prisma = undefined;
     return undefined;
   }

@@ -106,6 +106,10 @@ export function NewsletterSubscribersTable({
                       <td className="px-4 py-3 text-sm">
                         {row.status === "unsubscribed" ? (
                           <span className="text-muted-foreground">Отписан</span>
+                        ) : row.status === "bounced" ? (
+                          <span className="text-destructive">Bounce</span>
+                        ) : row.status === "complained" ? (
+                          <span className="text-destructive">Complaint</span>
                         ) : (
                           <span>Активен</span>
                         )}

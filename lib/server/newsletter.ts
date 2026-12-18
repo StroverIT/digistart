@@ -7,10 +7,13 @@ import {
 } from "@/lib/emails/newsletter-emails";
 import { getThreeFreeTipsStage } from "@/lib/emails/three-free-tips-stages";
 import {
+  NEWSLETTER_STATUS_BOUNCED,
+  NEWSLETTER_STATUS_COMPLAINED,
   NEWSLETTER_STATUS_SUBSCRIBED,
   NEWSLETTER_STATUS_UNSUBSCRIBED,
 } from "@/lib/emails/unsubscribe";
 import { prisma } from "@/lib/prisma";
+import type { NewsletterSubscriberStatus } from "@/lib/types";
 
 export const TEMPLATE_NICHE_SOURCE = "template-niche-recommendation" as const;
 export const THREE_FREE_TIPS_SOURCE = "three-free-tips" as const;
@@ -18,13 +21,25 @@ export const GOOGLE_NEWSLETTER_SOURCE = "google-newsletter" as const;
 export const NICHE_LAUNCH_DISCOUNT_PERCENT = 10;
 
 export {
+  NEWSLETTER_STATUS_BOUNCED,
+  NEWSLETTER_STATUS_COMPLAINED,
   NEWSLETTER_STATUS_SUBSCRIBED,
   NEWSLETTER_STATUS_UNSUBSCRIBED,
 } from "@/lib/emails/unsubscribe";
 
+export function toNewsletterSubscriberStatus(
+  status: string,
+): NewsletterSubscriberStatus {
+  if (status === NEWSLETTER_STATUS_UNSUBSCRIBED) return "unsubscribed";
+  if (status === NEWSLETTER_STATUS_BOUNCED) return "bounced";
+  if (status === NEWSLETTER_STATUS_COMPLAINED) return "complained";
+  return "subscribed";
+}
+
 const resubscribeData = {
   status: NEWSLETTER_STATUS_SUBSCRIBED,
   unsubscribedAt: null,
+  suppressedReason: null,
 } as const;
 
 export type NicheRecommendationEntry = {
@@ -234,7 +249,41 @@ export async function unsubscribeNewsletterByUid(
 export function isNewsletterSubscribed(
   row: Pick<NewsletterSubscriber, "status">,
 ): boolean {
-  return row.status !== NEWSLETTER_STATUS_UNSUBSCRIBED;
+  return row.status === NEWSLETTER_STATUS_SUBSCRIBED;
+}
+
+export async function suppressNewsletterByEmail(params: {
+  email: string;
+  status: typeof NEWSLETTER_STATUS_BOUNCED | typeof NEWSLETTER_STATUS_COMPLAINED;
+  reason: string;
+}): Promise<boolean> {
+  const normalized = params.email.trim().toLowerCase();
+  if (!normalized.includes("@")) return false;
+
+  const existing = await prisma.newsletterSubscriber.findUnique({
+    where: { email: normalized },
+    select: { id: true, status: true },
+  });
+  if (!existing) return false;
+
+  // Do not overwrite an explicit unsubscribe with bounce/complaint metadata alone.
+  if (existing.status === NEWSLETTER_STATUS_UNSUBSCRIBED) {
+    await prisma.newsletterSubscriber.update({
+      where: { id: existing.id },
+      data: { suppressedReason: params.reason },
+    });
+    return true;
+  }
+
+  await prisma.newsletterSubscriber.update({
+    where: { id: existing.id },
+    data: {
+      status: params.status,
+      suppressedReason: params.reason,
+      unsubscribedAt: existing.status === NEWSLETTER_STATUS_SUBSCRIBED ? new Date() : undefined,
+    },
+  });
+  return true;
 }
 
 export type ThreeFreeTipsVideoCtaClick = {

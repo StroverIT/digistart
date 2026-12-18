@@ -312,6 +312,7 @@ model NewsletterSubscriber {
   tipsEmailStage      Int?      @map("tips_email_stage")
   tipsLastEmailSentAt DateTime? @map("tips_last_email_sent_at")
   unsubscribedAt      DateTime? @map("unsubscribed_at")
+  suppressedReason    String?   @map("suppressed_reason")
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 

@@ -1,5 +1,3 @@
-import nodemailer from "nodemailer";
-import { google } from "googleapis";
 import { render } from "@react-email/render";
 import {
   getLastThreeFreeTipsStageNumber,
@@ -10,17 +8,16 @@ import {
 } from "@/lib/emails/three-free-tips-stages";
 import { prisma } from "@/lib/prisma";
 import {
-  resolveOutboundEmailDelivery,
-  withTestFrom,
-  withTestHtmlBody,
-  withTestSubject,
-  withTestTextBody,
-} from "@/lib/server/email-test";
+  isGmailConfigured,
+  sendGmailHtmlEmail,
+} from "@/lib/email/gmail";
+import { isSesThrottlingError, sendMarketingEmail } from "@/lib/email/ses";
 import {
   isNewsletterSubscribed,
   parseTipsVideoCtaClicks,
   THREE_FREE_TIPS_SOURCE,
 } from "@/lib/server/newsletter";
+import { isTipsWarmupAllowlistEmail } from "@/config/tips-warmup-allowlist";
 import {
   getTipsCampaignSendConfig,
   getTipsCampaignWarmupInfo,
@@ -28,65 +25,11 @@ import {
   tipsCampaignSendConfig,
   type TipsCampaignWarmupInfo,
 } from "@/config/tips-campaign-send";
-import { getUnsubscribePageUrl } from "@/lib/emails/unsubscribe";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-}
-
-function resolveGmailUser(): string | undefined {
-  const pairs = [
-    process.env.NEXT_PUBLIC_GOOGLE_EMAIL_USER,
-    process.env.GOOGLE_EMAIL_USER,
-    process.env.GMAIL_USER,
-    process.env.SMTP_USER,
-    process.env.CONSULTATION_NOTIFY_EMAIL,
-  ] as const;
-  return pairs.find(Boolean);
-}
-
-async function createOAuth2Transporter() {
-  const gmailUser = resolveGmailUser();
-  const googleClientId = process.env.GOOGLE_CLIENT_ID;
-  const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const googleRefreshToken = process.env.GOOGLE_REFRESH_TOKEN;
-  const redirectUri = process.env.REDIRECT_URI;
-  if (
-    !gmailUser ||
-    !googleClientId ||
-    !googleClientSecret ||
-    !googleRefreshToken ||
-    !redirectUri
-  ) {
-    return null;
-  }
-
-  const oauth2Client = new google.auth.OAuth2(
-    googleClientId,
-    googleClientSecret,
-    redirectUri,
-  );
-  oauth2Client.setCredentials({ refresh_token: googleRefreshToken });
-  const accessToken = await oauth2Client.getAccessToken();
-
-  return nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      type: "OAuth2",
-      user: gmailUser,
-      clientId: googleClientId,
-      clientSecret: googleClientSecret,
-      refreshToken: googleRefreshToken,
-      accessToken: accessToken.token ?? undefined,
-    },
-  });
-}
-
-function resolveFromAddress(): string | undefined {
-  const gmailUser = resolveGmailUser();
-  return process.env.SMTP_FROM ?? (gmailUser ? `DigiStart <${gmailUser}>` : undefined);
 }
 
 function isTipsSubscriber(row: {
@@ -180,6 +123,7 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
   const subscribers = await prisma.newsletterSubscriber.findMany({
     select: {
       id: true,
+      email: true,
       source: true,
       metadata: true,
       status: true,
@@ -252,6 +196,7 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
     }
 
     if (sentToday) continue;
+    if (isTipsWarmupAllowlistEmail(row.email)) continue;
 
     if (canSendTipsCampaignStage(stage, lastStage)) {
       eligibleUncappedCount += 1;
@@ -331,22 +276,20 @@ export type ThreeFreeTipsDailySendResult = {
   errors: Array<{ email: string; stage: number; message: string }>;
 };
 
-async function sendStageEmailToSubscriber(params: {
+export type TipsStageEmailTransport = "gmail" | "ses";
+
+export async function sendStageEmailToSubscriber(params: {
   email: string;
   uid: string;
   stage: number;
-  mailer: NonNullable<Awaited<ReturnType<typeof createOAuth2Transporter>>>;
-  from: string;
+  /** Admin campaign / test-send: gmail. SES warmup allowlist cron: ses. */
+  transport?: TipsStageEmailTransport;
 }): Promise<void> {
+  const transport = params.transport ?? "gmail";
   const def = getThreeFreeTipsStage(params.stage);
   if (!def) {
     throw new Error(`Няма шаблон за етап ${params.stage}`);
   }
-
-  const delivery = resolveOutboundEmailDelivery({
-    customerEmail: params.email,
-    adminEmail: "",
-  });
 
   const html = await render(
     def.render({
@@ -354,22 +297,29 @@ async function sendStageEmailToSubscriber(params: {
       stage: params.stage,
     }),
   );
-  const subject = withTestSubject(def.subject, delivery.testMode);
-  const text = withTestTextBody(
-    `${def.previewText}\n\nПоздрави,\nDigiStart`,
-    delivery.testMode,
-  );
-  const unsubscribeUrl = getUnsubscribePageUrl(params.uid);
+  const text = `${def.previewText}\n\nПоздрави,\nDigiStart`;
 
-  await params.mailer.sendMail({
-    from: withTestFrom(params.from, delivery.testMode),
-    to: delivery.customerTo,
-    subject,
-    html: withTestHtmlBody(html, delivery.testMode),
+  if (transport === "ses") {
+    await sendMarketingEmail({
+      to: params.email,
+      subject: def.subject,
+      html,
+      text,
+      uid: params.uid,
+      tags: {
+        campaign: "three-free-tips",
+        stage: params.stage,
+      },
+    });
+    return;
+  }
+
+  await sendGmailHtmlEmail({
+    to: params.email,
+    subject: def.subject,
+    html,
     text,
-    headers: {
-      "List-Unsubscribe": `<${unsubscribeUrl}>`,
-    },
+    uid: params.uid,
   });
 }
 
@@ -391,11 +341,9 @@ export async function sendTestThreeFreeTipsStageEmail(params: {
     throw new Error(`Няма шаблон за етап ${params.stage}`);
   }
 
-  const from = resolveFromAddress();
-  const mailer = await createOAuth2Transporter();
-  if (!mailer || !from) {
+  if (!isGmailConfigured()) {
     throw new Error(
-      "Имейл конфигурацията липсва (Gmail OAuth / SMTP_FROM). Проверете env променливите.",
+      "Gmail конфигурацията липсва (GOOGLE_* / NEXT_PUBLIC_GOOGLE_EMAIL_USER).",
     );
   }
 
@@ -408,8 +356,7 @@ export async function sendTestThreeFreeTipsStageEmail(params: {
     email: normalizedEmail,
     uid: existing?.id ?? THREE_FREE_TIPS_PREVIEW_UID,
     stage: params.stage,
-    mailer,
-    from,
+    transport: "gmail",
   });
 
   return {
@@ -422,12 +369,9 @@ export async function sendTestThreeFreeTipsStageEmail(params: {
 export async function sendDailyThreeFreeTipsStageEmails(
   options?: { limit?: number },
 ): Promise<ThreeFreeTipsDailySendResult> {
-  const from = resolveFromAddress();
-  const mailer = await createOAuth2Transporter();
-
-  if (!mailer || !from) {
+  if (!isGmailConfigured()) {
     throw new Error(
-      "Имейл конфигурацията липсва (Gmail OAuth / SMTP_FROM). Проверете env променливите.",
+      "Gmail конфигурацията липсва (GOOGLE_* / NEXT_PUBLIC_GOOGLE_EMAIL_USER).",
     );
   }
 
@@ -461,6 +405,8 @@ export async function sendDailyThreeFreeTipsStageEmails(
 
   const eligibleUncapped = subscribers
     .filter((row) => {
+      // Warmup allowlist is handled only by `/api/cron/tips-warmup-allowlist`.
+      if (isTipsWarmupAllowlistEmail(row.email)) return false;
       if (!isTipsSubscriber(row)) return false;
       if (!isNewsletterSubscribed(row)) return false;
       const stage = row.tipsEmailStage ?? 1;
@@ -523,8 +469,7 @@ export async function sendDailyThreeFreeTipsStageEmails(
         email: row.email,
         uid: row.id,
         stage,
-        mailer,
-        from,
+        transport: "gmail",
       });
       await prisma.newsletterSubscriber.update({
         where: { id: row.id },
@@ -542,7 +487,11 @@ export async function sendDailyThreeFreeTipsStageEmails(
         error instanceof Error ? error.message : "Неуспешно изпращане";
       result.errors.push({ email: row.email, stage, message });
 
-      if (isGmailRateLimitError(message)) {
+      if (
+        isGmailRateLimitError(message) ||
+        isSesThrottlingError(error) ||
+        isSesThrottlingError(message)
+      ) {
         result.rateLimited = true;
         break;
       }

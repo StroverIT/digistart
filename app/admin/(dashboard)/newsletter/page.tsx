@@ -1,5 +1,8 @@
 import { NewsletterSubscribersTable } from "@/components/admin/newsletter-subscribers-table";
-import { getNewsletterSubscribers } from "@/lib/server/newsletter";
+import {
+  getNewsletterSubscribers,
+  toNewsletterSubscriberStatus,
+} from "@/lib/server/newsletter";
 import type { NewsletterSubscriberRow } from "@/lib/types";
 
 export default async function AdminNewsletterPage() {
@@ -8,9 +11,10 @@ export default async function AdminNewsletterPage() {
     id: row.id,
     email: row.email,
     source: row.source,
-    status: row.status === "unsubscribed" ? "unsubscribed" : "subscribed",
+    status: toNewsletterSubscriberStatus(row.status),
     createdAt: row.createdAt.toISOString(),
     unsubscribedAt: row.unsubscribedAt?.toISOString() ?? null,
+    suppressedReason: row.suppressedReason ?? null,
     metadata: row.metadata,
   }));
 

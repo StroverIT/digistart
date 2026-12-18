@@ -295,7 +295,7 @@ export function ThreeFreeTipsCampaignPanel({
 
         if (data.rateLimited) {
           toast.error(
-            "Gmail ограничи изпращането. Изчакай 30–60 мин и продължи с бутона отново.",
+            "Gmail ограничи изпращането. Изчакай няколко минути и продължи с бутона отново.",
           );
           break;
         }
@@ -432,10 +432,11 @@ export function ThreeFreeTipsCampaignPanel({
                       1, после следващите). Днес вече: {sentToday}/{dailyLimit}.
                     </p>
                     <p>
-                      Не затваряй и не презареждай този таб. Vercel Hobby: 1
-                      имейл на заявка (лимит 10s). Пауза{" "}
+                      Не затваряй и не презареждай този таб. Gmail през Vercel
+                      Hobby: до {summary?.sendConfig.chunkSize ?? 5} имейла на
+                      заявка (лимит 10s). Пауза{" "}
                       {Math.round(chunkPauseMs / 1000)}s между заявките (~
-                      {chunkSeconds}s на имейл).
+                      {chunkSeconds}s на партида).
                     </p>
                     {hasSessionCap && eligible > sessionCap ? (
                       <p>
@@ -543,9 +544,11 @@ export function ThreeFreeTipsCampaignPanel({
                 : null}
               . Изпращаме първо етап 1, после 2, 3… - следващ етап само когато
               предишният е изчистен. Всеки абонат получава най-много един
-              кампаниен имейл на ден. Vercel Hobby: 1 имейл на заявка (10s
-              timeout), {Math.round(chunkPauseMs / 1000)}s пауза между
-              заявките. Дръж таба отворен.
+              кампаниен имейл на ден през Gmail (`digistartbg@gmail.com`).
+              SES warmup allowlist е отделен cron. Vercel Hobby: до{" "}
+              {summary.sendConfig.chunkSize} имейла на заявка (10s timeout),{" "}
+              {Math.round(chunkPauseMs / 1000)}s пауза между заявките. Дръж
+              таба отворен.
             </p>
 
             <div className="space-y-3 rounded-lg border border-border bg-muted/20 p-4">

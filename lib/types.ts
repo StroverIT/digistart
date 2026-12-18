@@ -231,14 +231,21 @@ export interface ThreeFreeTipsVideoCtaClickRow {
   clickedAt: string;
 }
 
+export type NewsletterSubscriberStatus =
+  | "subscribed"
+  | "unsubscribed"
+  | "bounced"
+  | "complained";
+
 export interface ThreeFreeTipsLeadRow {
   id: string;
   email: string;
   source: string;
-  status: "subscribed" | "unsubscribed";
+  status: NewsletterSubscriberStatus;
   tipsEmailStage: number | null;
   tipsLastEmailSentAt: string | null;
   unsubscribedAt: string | null;
+  suppressedReason: string | null;
   videoCtaClicks: ThreeFreeTipsVideoCtaClickRow[];
   createdAt: string;
 }
@@ -247,9 +254,10 @@ export interface NewsletterSubscriberRow {
   id: string;
   email: string;
   source: string;
-  status: "subscribed" | "unsubscribed";
+  status: NewsletterSubscriberStatus;
   createdAt: string;
   unsubscribedAt: string | null;
+  suppressedReason: string | null;
   metadata: unknown;
 }
 

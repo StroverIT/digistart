@@ -3,11 +3,11 @@
  *
  * Редактирай стойностите тук. Няма env променливи.
  *
- * Vercel Hobby: functionMaxDurationSeconds = 10, chunkSize = 1
- * Vercel Pro:   functionMaxDurationSeconds = 60, chunkSize = 8 (пример)
+ * Vercel Hobby: functionMaxDurationSeconds = 10, chunkSize = 5
+ * Vercel Pro:   functionMaxDurationSeconds = 60, chunkSize = 14 (пример)
  *
- * Warmup: седмица 1 = 15/ден, после +10 всеки следващ седмица
- * (15, 25, 35, 45, …). Календарни дни от warmupStartDate, Europe/Sofia.
+ * SES warmup: седмица 1 = 50/ден, после +50 всеки следващ седмица
+ * (50, 100, 150, …). Календарни дни от warmupStartDate, Europe/Sofia.
  */
 
 export type TipsCampaignSendConfig = {
@@ -18,9 +18,9 @@ export type TipsCampaignSendConfig = {
    * Hobby = 10, Pro = 60.
    */
   functionMaxDurationSeconds: number;
-  /** Имейли на една API заявка. На Hobby остави 1. */
+  /** Имейли на една API заявка. SES ~14/s; на Hobby дръж ≤5 заради 10s. */
   chunkSize: number;
-  /** Пауза между имейлите в една заявка (ms). При chunkSize = 1 не се ползва. */
+  /** Пауза между имейлите в една заявка (ms). */
   delayBetweenEmailsMs: number;
   /** Спри нови изпращания преди Vercel да убие функцията (ms). */
   timeBudgetMs: number;
@@ -28,26 +28,26 @@ export type TipsCampaignSendConfig = {
   fetchTimeoutMs: number;
   /**
    * Макс. имейли на един клик. 0 = без лимит - браузърът върти заявки
-   * докато remainingEligible стане 0 (или Gmail rate limit / дневен warmup лимит).
+   * докато remainingEligible стане 0 (или SES rate limit / дневен warmup лимит).
    */
   sessionCap: number;
-  /** Пауза между API заявките в UI (ms) - основен Gmail throttle. */
+  /** Пауза между API заявките в UI (ms). */
   chunkPauseMs: number;
 };
 
-/** Начало на седмица 1 (YYYY-MM-DD, Europe/Sofia). */
-export const tipsCampaignWarmupStartDate = "2026-09-08";
+/** Начало на SES warmup (YYYY-MM-DD, Europe/Sofia). */
+export const tipsCampaignWarmupStartDate = "2026-12-18";
 
 /** Дневен лимит в седмица 1. */
-export const tipsCampaignWarmupBaseDailyLimit = 15;
+export const tipsCampaignWarmupBaseDailyLimit = 50;
 
 /** Колко имейла се добавят към дневния лимит всяка следваща седмица. */
-export const tipsCampaignWarmupWeeklyIncrement = 10;
+export const tipsCampaignWarmupWeeklyIncrement = 50;
 
 export const tipsCampaignSendConfig: TipsCampaignSendConfig = {
   functionMaxDurationSeconds: 10,
-  chunkSize: 1,
-  delayBetweenEmailsMs: 0,
+  chunkSize: 5,
+  delayBetweenEmailsMs: 200,
   timeBudgetMs: 7_500,
   fetchTimeoutMs: 8_500,
   sessionCap: 0,
@@ -129,6 +129,7 @@ export function estimateChunkDurationSeconds(
   return Math.ceil((chunkSize * delayMs) / 1000 + 6);
 }
 
+/** @deprecated Prefer isSesThrottlingError from lib/email/ses.ts */
 export function isGmailRateLimitError(message: string): boolean {
   const normalized = message.toLowerCase();
   return (
