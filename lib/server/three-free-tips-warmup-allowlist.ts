@@ -3,8 +3,6 @@ import {
   TIPS_WARMUP_ALLOWLIST_EMAILS,
   isTipsWarmupAllowlistEmail,
   normalizeTipsWarmupAllowlistEmail,
-  tipsWarmupAllowlistDelayBetweenEmailsMs,
-  tipsWarmupAllowlistTimeBudgetMs,
 } from "@/config/tips-warmup-allowlist";
 import { isSesConfigured, isSesThrottlingError } from "@/lib/email/ses";
 import { getLastThreeFreeTipsStageNumber } from "@/lib/emails/three-free-tips-stages";
@@ -20,12 +18,6 @@ import {
   sendStageEmailToSubscriber,
   sofiaCalendarDate,
 } from "@/lib/server/three-free-tips-campaign";
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
 
 function wasSentTodaySofia(sentAt: Date | null | undefined): boolean {
   if (!sentAt) return false;
@@ -50,6 +42,15 @@ function buildAllowlistMetadata(
   };
 }
 
+function hasAllowlistFlag(metadata: Prisma.JsonValue | null | undefined): boolean {
+  return Boolean(
+    metadata &&
+      typeof metadata === "object" &&
+      !Array.isArray(metadata) &&
+      (metadata as Record<string, unknown>).tipsWarmupAllowlist === true,
+  );
+}
+
 /**
  * Ensures every allowlist address exists as a tips subscriber (no welcome email).
  * Does not resubscribe people who already unsubscribed / are suppressed.
@@ -58,53 +59,76 @@ export async function ensureTipsWarmupAllowlistSubscribers(): Promise<{
   ensured: number;
   skippedUnsubscribed: number;
 }> {
+  const allowlistEmails = TIPS_WARMUP_ALLOWLIST_EMAILS.map(
+    normalizeTipsWarmupAllowlistEmail,
+  );
+
+  const existingRows = await prisma.newsletterSubscriber.findMany({
+    where: { email: { in: [...allowlistEmails] } },
+    select: {
+      id: true,
+      email: true,
+      status: true,
+      source: true,
+      metadata: true,
+      tipsEmailStage: true,
+    },
+  });
+
+  const byEmail = new Map(
+    existingRows.map((row) => [normalizeTipsWarmupAllowlistEmail(row.email), row]),
+  );
+
   let ensured = 0;
   let skippedUnsubscribed = 0;
+  const creates: Prisma.NewsletterSubscriberCreateManyInput[] = [];
+  const updates: Array<Promise<unknown>> = [];
 
-  for (const raw of TIPS_WARMUP_ALLOWLIST_EMAILS) {
-    const email = normalizeTipsWarmupAllowlistEmail(raw);
-    const existing = await prisma.newsletterSubscriber.findUnique({
-      where: { email },
-      select: {
-        id: true,
-        status: true,
-        source: true,
-        metadata: true,
-        tipsEmailStage: true,
-      },
-    });
-
-    if (existing) {
-      if (!isNewsletterSubscribed(existing)) {
-        skippedUnsubscribed += 1;
-        continue;
-      }
-
-      await prisma.newsletterSubscriber.update({
-        where: { id: existing.id },
-        data: {
-          source:
-            existing.source === THREE_FREE_TIPS_SOURCE
-              ? existing.source
-              : THREE_FREE_TIPS_SOURCE,
-          tipsEmailStage: existing.tipsEmailStage ?? 1,
-          metadata: buildAllowlistMetadata(existing.metadata),
-        },
-      });
-      ensured += 1;
-      continue;
-    }
-
-    await prisma.newsletterSubscriber.create({
-      data: {
+  for (const email of allowlistEmails) {
+    const existing = byEmail.get(email);
+    if (!existing) {
+      creates.push({
         email,
         source: THREE_FREE_TIPS_SOURCE,
         status: NEWSLETTER_STATUS_SUBSCRIBED,
         tipsEmailStage: 1,
         metadata: buildAllowlistMetadata(null),
-      },
-    });
+      });
+      ensured += 1;
+      continue;
+    }
+
+    if (!isNewsletterSubscribed(existing)) {
+      skippedUnsubscribed += 1;
+      continue;
+    }
+
+    const needsSource = existing.source !== THREE_FREE_TIPS_SOURCE;
+    const needsStage = existing.tipsEmailStage == null;
+    const needsFlag = !hasAllowlistFlag(existing.metadata);
+    if (needsSource || needsStage || needsFlag) {
+      updates.push(
+        prisma.newsletterSubscriber.update({
+          where: { id: existing.id },
+          data: {
+            ...(needsSource ? { source: THREE_FREE_TIPS_SOURCE } : {}),
+            ...(needsStage ? { tipsEmailStage: 1 } : {}),
+            ...(needsFlag ? { metadata: buildAllowlistMetadata(existing.metadata) } : {}),
+          },
+        }),
+      );
+    }
     ensured += 1;
+  }
+
+  if (creates.length > 0) {
+    await prisma.newsletterSubscriber.createMany({
+      data: creates,
+      skipDuplicates: true,
+    });
+  }
+  if (updates.length > 0) {
+    await Promise.all(updates);
   }
 
   return { ensured, skippedUnsubscribed };
@@ -168,55 +192,58 @@ export async function sendDailyTipsWarmupAllowlistEmails(): Promise<TipsWarmupAl
     allowlistSize: allowlistEmails.length,
   };
 
-  const startedAt = Date.now();
-  const sendSafetyMs = 2_000;
+  // Parallel SES sends (shared quota ~14/s) — needed to finish under Vercel Hobby 10s.
+  const outcomes = await Promise.all(
+    eligible.map(async (row) => {
+      const stage = row.tipsEmailStage ?? 1;
+      try {
+        await sendStageEmailToSubscriber({
+          email: row.email,
+          uid: row.id,
+          stage,
+          transport: "ses",
+        });
+        await prisma.newsletterSubscriber.update({
+          where: { id: row.id },
+          data: {
+            tipsEmailStage: nextTipsCampaignStage(stage, lastStage),
+            tipsLastEmailSentAt: new Date(),
+          },
+        });
+        return { ok: true as const, email: row.email, stage };
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "Неуспешно изпращане";
+        return {
+          ok: false as const,
+          email: row.email,
+          stage,
+          message,
+          throttled: isSesThrottlingError(error) || isSesThrottlingError(message),
+        };
+      }
+    }),
+  );
 
-  for (let i = 0; i < eligible.length; i++) {
-    const elapsed = Date.now() - startedAt;
-    const nextDelay = i > 0 ? tipsWarmupAllowlistDelayBetweenEmailsMs : 0;
-    if (i > 0 && elapsed + nextDelay + sendSafetyMs >= tipsWarmupAllowlistTimeBudgetMs) {
-      result.timedOut = true;
-      break;
-    }
-
-    const row = eligible[i]!;
-    const stage = row.tipsEmailStage ?? 1;
-    const key = String(stage);
+  for (const outcome of outcomes) {
+    const key = String(outcome.stage);
     if (!result.byStage[key]) {
       result.byStage[key] = { sent: 0, failed: 0 };
     }
-
-    if (i > 0) {
-      await sleep(tipsWarmupAllowlistDelayBetweenEmailsMs);
-    }
-
-    try {
-      await sendStageEmailToSubscriber({
-        email: row.email,
-        uid: row.id,
-        stage,
-        transport: "ses",
-      });
-      await prisma.newsletterSubscriber.update({
-        where: { id: row.id },
-        data: {
-          tipsEmailStage: nextTipsCampaignStage(stage, lastStage),
-          tipsLastEmailSentAt: new Date(),
-        },
-      });
+    if (outcome.ok) {
       result.sent += 1;
       result.byStage[key].sent += 1;
-    } catch (error) {
-      result.failed += 1;
-      result.byStage[key].failed += 1;
-      const message =
-        error instanceof Error ? error.message : "Неуспешно изпращане";
-      result.errors.push({ email: row.email, stage, message });
-
-      if (isSesThrottlingError(error) || isSesThrottlingError(message)) {
-        result.rateLimited = true;
-        break;
-      }
+      continue;
+    }
+    result.failed += 1;
+    result.byStage[key].failed += 1;
+    result.errors.push({
+      email: outcome.email,
+      stage: outcome.stage,
+      message: outcome.message,
+    });
+    if (outcome.throttled) {
+      result.rateLimited = true;
     }
   }
 

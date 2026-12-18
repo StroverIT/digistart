@@ -31,12 +31,3 @@ export function normalizeTipsWarmupAllowlistEmail(email: string): string {
 export function isTipsWarmupAllowlistEmail(email: string): boolean {
   return ALLOWLIST_SET.has(normalizeTipsWarmupAllowlistEmail(email));
 }
-
-/** Pause between SES sends inside one cron invocation (ms). */
-export const tipsWarmupAllowlistDelayBetweenEmailsMs = 100;
-
-/**
- * Soft time budget inside the cron handler so Hobby's ~10s limit
- * does not kill mid-send. Remaining recipients retry on the next run.
- */
-export const tipsWarmupAllowlistTimeBudgetMs = 8_500;
