@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
+import ReviewsSection from "@/components/services/service-detail-google-business-v2/ReviewsSection";
 import { BookingForm } from "@/components/home/booking-form";
 import { CaseStudy } from "@/components/home/case-study";
 import { HomeHero } from "@/components/home/hero";
 import { LocalServicesSection } from "@/components/home/local-services-section";
+import { PasFaqSection } from "@/components/services/service-pas-landing/faq-section";
+import { buildHomeFaqJsonLd, HOME_FAQ } from "@/config/home-faq";
 import { PrioritiesSection } from "@/components/home/priorities-section";
 import { TargetAudiencesTeaser } from "@/components/home/target-audiences-teaser";
 // import { PathTabs } from "@/components/home/path-tabs";
@@ -65,12 +69,27 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <BookingForm showBadge={false} />
+      <ClientsLogosSection />
       <PrioritiesSection />
+      <BookingForm showBadge={false} />
       <LocalServicesSection />
       {/* <PathTabs /> */}
       <CaseStudy />
+      <ReviewsSection />
+      <PasFaqSection
+        items={HOME_FAQ}
+        eyebrow="Въпроси"
+        title="Често задавани въпроси"
+        headingFontClass="font-heading"
+        titleClassName="mb-3 mt-5 text-3xl font-bold tracking-tight md:text-5xl"
+        answerClassName="text-muted-foreground"
+        className="bg-transparent py-20 md:py-28"
+      />
       <TargetAudiencesTeaser />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildHomeFaqJsonLd()) }}
+      />
     </>
   );
 }

@@ -4,7 +4,7 @@ export const CONTENT = {
   ariaLabel: "Бизнеси с които работим",
   eyebrowLabel: "Бизнеси с които работим",
   screenReaderLabel:
-    "Някои от бизнесите, с които работим: Restyled, Anel Construction, GiftBg, Toner Center, Алгорис, HV Thassos, Gloss, Discount Airbags.",
+    "Някои от бизнесите, с които работим: Restyled (онлайн магазин за дрехи), Anel Construction (ремонт на бани, София), GiftBg (онлайн магазин за подаръци, София), Toner Center (тонер касети и мастила, Пловдив), Алгорис (учебен център, София), HV Thassos (ваканционна вила, остров Тасос), Gloss (маникюрно студио, София), Discount Airbags.",
 } as const;
 
 export const MARQUEE_DURATION_SECONDS = 38;
@@ -18,36 +18,42 @@ export const LOGO_SIZE_CLASS: Record<NonNullable<TClientLogo["size"]>, string> =
 export const CLIENT_LOGOS: readonly TClientLogo[] = [
   {
     name: "Restyled",
+    description: "онлайн магазин за дрехи",
     src: "/clients/restyled.webp",
     width: 1024,
     height: 352,
   },
   {
     name: "Anel Construction",
+    description: "ремонт на бани, София",
     src: "/clients/anel-construction.webp",
     width: 632,
     height: 395,
   },
   {
     name: "GiftBg.com",
+    description: "онлайн магазин за подаръци, София",
     src: "/clients/giftbg.png",
     width: 354,
     height: 130,
   },
   {
     name: "Toner Center",
+    description: "тонер касети и мастила, Пловдив",
     src: "/clients/toner-center.webp",
     width: 1024,
     height: 201,
   },
   {
     name: "Алгорис",
+    description: "учебен център, София",
     src: "/clients/algoris.png",
     width: 1024,
     height: 361,
   },
   {
     name: "HV Thassos",
+    description: "ваканционна вила, остров Тасос",
     src: "/clients/hv-thassos.webp",
     width: 1024,
     height: 464,
@@ -55,6 +61,7 @@ export const CLIENT_LOGOS: readonly TClientLogo[] = [
   },
   {
     name: "Gloss!",
+    description: "маникюрно студио, София",
     src: "/clients/gloss.webp",
     width: 1024,
     height: 1024,

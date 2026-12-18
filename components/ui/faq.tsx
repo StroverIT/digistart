@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 export type FaqItem = {
   question: string;
   answer: string;
+  /** Optional link shown after the answer (e.g. to the booking calendar). */
+  link?: { href: string; label: string };
 };
 
 const FAQ_ITEM_REVEAL_CLASS = "opacity-0 translate-y-10";
@@ -57,6 +59,17 @@ export function Faq({
           </AccordionTrigger>
           <AccordionContent className={cn("text-muted-foreground leading-relaxed whitespace-pre-line", answerClassName)}>
             {item.answer}
+            {item.link ? (
+              <>
+                {" "}
+                <a
+                  href={item.link.href}
+                  className="font-semibold text-accent underline underline-offset-4 hover:no-underline"
+                >
+                  {item.link.label}
+                </a>
+              </>
+            ) : null}
           </AccordionContent>
         </AccordionItem>
       ))}

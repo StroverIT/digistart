@@ -374,6 +374,53 @@
   }
 }
 
+/* Homepage hero: Strategy -> Execution -> Clients illustration */
+@keyframes flow-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes flow-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-float {
+  animation: flow-float 5s ease-in-out infinite;
+}
+
+.flow-grow {
+  transform-origin: bottom;
+  animation: flow-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.flow-dash {
+  animation: flow-dash 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-float,
+  .flow-grow,
+  .flow-dash {
+    animation: none !important;
+  }
+}
+
 /* Responsive adjustment for mobile screens */
 @media (max-width: 768px) {
   .glow-blob {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EcosystemVisual } from "@/components/home/ecosystem-visual";
+import { StrategyFlowVisual } from "@/components/home/strategy-flow-visual";
 
 const DEFAULT_HEADING = (
   <>
@@ -34,15 +34,15 @@ export function HomeHero({ heading = DEFAULT_HEADING }: HomeHeroProps) {
           </h1>
           <div className="mt-6 max-w-lg space-y-3 text-pretty">
             <p className="text-lg font-medium leading-snug text-foreground/90 md:text-xl">
-              Стратегия и инструменти, които карат бизнеса ти да процъфти.
+              Ние мислим стратегия и ние я изпълняваме.
             </p>
             <p className="text-base font-semibold text-foreground/90">
-              Ние вършим техническата работа. Ти продаваш.
+              За теб са клиентите.
             </p>
           </div>
         </div>
 
-        <EcosystemVisual />
+        <StrategyFlowVisual />
       </div>
     </section>
   );

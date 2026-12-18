@@ -22,7 +22,7 @@ const LogoItem: FC<{ logo: TClientLogo }> = ({ logo }) => (
   >
     <Image
       src={logo.src}
-      alt={logo.name}
+      alt={logo.description ? `${logo.name} - ${logo.description}` : logo.name}
       width={logo.width}
       height={logo.height}
       className={cn(

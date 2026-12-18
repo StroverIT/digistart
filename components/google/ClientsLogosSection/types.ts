@@ -2,6 +2,8 @@ export type TClientLogoSize = "default" | "square" | "wide";
 
 export type TClientLogo = {
   name: string;
+  /** What the client does and where - read by screen readers and search engines. */
+  description?: string;
   src: string;
   width: number;
   height: number;

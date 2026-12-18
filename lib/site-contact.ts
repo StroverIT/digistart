@@ -43,9 +43,17 @@ export const siteContact = {
   /** Public Google Maps place URL (GBP listing, not a raw pin) */
   googleMapsUrl:
     "https://www.google.com/maps/place/Digistart+-+%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%BD%D0%B0+%D0%B0%D0%B3%D0%B5%D0%BD%D1%86%D0%B8%D1%8F/@42.6463351,23.4088513,17z/data=!4m6!3m5!1s0x6de45c7a12e65d4d:0x34419d40aa2064bc!8m2!3d42.6463351!4d23.4088513!16s%2Fg%2F11j_1z1tcr",
-  /** Embeddable map (no API key) */
+  /**
+   * Embeddable map of the GBP listing itself (no API key). `ftid` is the
+   * place's feature id from `googleMapsUrl`, so the embed shows the business
+   * card (name, rating, reviews) instead of a bare coordinate pin.
+   */
   googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=42.6463351,23.4088513&z=16&hl=bg&output=embed",
+    "https://maps.google.com/maps?q=Digistart+-+%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%BD%D0%B0+%D0%B0%D0%B3%D0%B5%D0%BD%D1%86%D0%B8%D1%8F&ftid=0x6de45c7a12e65d4d:0x34419d40aa2064bc&z=16&hl=bg&output=embed",
+  /** GBP customer id (CID) - stable public link to the listing. */
+  googleMapsCidUrl: "https://maps.google.com/?cid=3765463664516162748",
+  /** Founding date shown in GBP ("Opening date"). */
+  foundingDate: "2020-02-07",
   facebook: "https://www.facebook.com/profile.php?id=61564485825627",
   instagram: "https://www.instagram.com/digistartbg/",
   /** Public company page; use this on the site, not the LinkedIn admin URL. */
