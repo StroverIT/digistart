@@ -3,13 +3,6 @@ import {
   SendEmailCommand,
   type SendEmailCommandInput,
 } from "@aws-sdk/client-sesv2";
-import {
-  resolveOutboundEmailDelivery,
-  withTestFrom,
-  withTestHtmlBody,
-  withTestSubject,
-  withTestTextBody,
-} from "@/lib/server/email-test";
 import { getOneClickUnsubscribeUrl, getSiteUrl } from "@/lib/emails/unsubscribe";
 
 const DEFAULT_MARKETING_FROM = "DigiStart <info@digistart.bg>";
@@ -94,19 +87,9 @@ export async function sendMarketingEmail(
     );
   }
 
-  const delivery = resolveOutboundEmailDelivery({
-    customerEmail: params.to,
-    adminEmail: "",
-  });
-
-  const from = withTestFrom(getMarketingFromAddress(), delivery.testMode);
-  const subject = withTestSubject(params.subject, delivery.testMode);
-  const html = withTestHtmlBody(params.html, delivery.testMode, {
-    originalTo: params.to,
-  });
-  const text = withTestTextBody(params.text, delivery.testMode, {
-    originalTo: params.to,
-  });
+  // SES marketing is always real delivery — no [TEST] banner / E2E redirect.
+  const to = params.to.trim().toLowerCase();
+  const from = getMarketingFromAddress();
 
   const emailTags: NonNullable<SendEmailCommandInput["EmailTags"]> = [];
   if (params.tags?.campaign) {
@@ -119,16 +102,16 @@ export async function sendMarketingEmail(
   const input: SendEmailCommandInput = {
     FromEmailAddress: from,
     Destination: {
-      ToAddresses: [delivery.customerTo],
+      ToAddresses: [to],
     },
     ReplyToAddresses: [getMarketingReplyTo()],
     ConfigurationSetName: getSesConfigurationSet(),
     Content: {
       Simple: {
-        Subject: { Data: subject, Charset: "UTF-8" },
+        Subject: { Data: params.subject, Charset: "UTF-8" },
         Body: {
-          Html: { Data: html, Charset: "UTF-8" },
-          Text: { Data: text, Charset: "UTF-8" },
+          Html: { Data: params.html, Charset: "UTF-8" },
+          Text: { Data: params.text, Charset: "UTF-8" },
         },
         Headers: [
           {
@@ -157,7 +140,7 @@ export async function sendMarketingEmail(
 
   return {
     messageId,
-    to: delivery.customerTo,
+    to,
   };
 }
 

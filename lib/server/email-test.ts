@@ -63,11 +63,24 @@ export function buildE2eCheckoutEmail(scenario: string): string {
 export function resolveOutboundEmailDelivery(params: {
   customerEmail: string;
   adminEmail: string;
+  /**
+   * When true, always deliver to the real addresses with no [TEST] banner.
+   * Used for SES warmup allowlist (may include the E2E checkout email).
+   */
+  forceRealDelivery?: boolean;
 }): {
   testMode: boolean;
   customerTo: string;
   adminTo: string;
 } {
+  if (params.forceRealDelivery) {
+    return {
+      testMode: false,
+      customerTo: params.customerEmail,
+      adminTo: params.adminEmail,
+    };
+  }
+
   const testMode = isEmailTestMode(params.customerEmail);
   const inbox = getTestEmailInbox();
 
