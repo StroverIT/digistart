@@ -94,7 +94,7 @@ export function nextTipsCampaignStage(
 export type ThreeFreeTipsCampaignSummary = {
   stages: Array<{ stage: number; subject: string; count: number }>;
   completedCount: number;
-  /** Eligible subscribers still within today's warmup daily quota. */
+  /** Eligible subscribers still within today's campaign daily quota. */
   eligibleTodayCount: number;
   /** All eligible subscribers not yet emailed today (ignores daily quota). */
   eligibleUncappedCount: number;
@@ -180,7 +180,7 @@ export async function getThreeFreeTipsCampaignSummary(): Promise<ThreeFreeTipsCa
     const stage = row.tipsEmailStage ?? 1;
     const sentToday = wasSentTodaySofia(row.tipsLastEmailSentAt);
 
-    if (sentToday) {
+    if (sentToday && !isTipsWarmupAllowlistEmail(row.email)) {
       sentTodayCount += 1;
     }
 
@@ -398,6 +398,7 @@ export async function sendDailyThreeFreeTipsStageEmails(
   for (const row of subscribers) {
     if (!isTipsSubscriber(row)) continue;
     if (!isNewsletterSubscribed(row)) continue;
+    if (isTipsWarmupAllowlistEmail(row.email)) continue;
     if (wasSentTodaySofia(row.tipsLastEmailSentAt)) {
       sentTodayCount += 1;
     }

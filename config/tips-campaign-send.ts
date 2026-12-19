@@ -6,8 +6,8 @@
  * Vercel Hobby: functionMaxDurationSeconds = 10, chunkSize = 5
  * Vercel Pro:   functionMaxDurationSeconds = 60, chunkSize = 14 (пример)
  *
- * SES warmup: седмица 1 = 50/ден, после +50 всеки следващ седмица
- * (50, 100, 150, …). Календарни дни от warmupStartDate, Europe/Sofia.
+ * Дневен лимит за кампанията: фиксирано 80/ден (засега).
+ * SES warmup allowlist (14 адреса) е отделен cron и не влиза в този лимит.
  */
 
 export type TipsCampaignSendConfig = {
@@ -35,14 +35,17 @@ export type TipsCampaignSendConfig = {
   chunkPauseMs: number;
 };
 
-/** Начало на SES warmup (YYYY-MM-DD, Europe/Sofia). */
+/** Начало на кампанията (YYYY-MM-DD, Europe/Sofia). */
 export const tipsCampaignWarmupStartDate = "2026-12-18";
 
-/** Дневен лимит в седмица 1. */
-export const tipsCampaignWarmupBaseDailyLimit = 50;
+/** Фиксиран дневен лимит за кампанията (без SES allowlist). */
+export const tipsCampaignDailyLimit = 80;
+
+/** Дневен лимит в седмица 1. Засега съвпада с фиксирания лимит. */
+export const tipsCampaignWarmupBaseDailyLimit = tipsCampaignDailyLimit;
 
 /** Колко имейла се добавят към дневния лимит всяка следваща седмица. */
-export const tipsCampaignWarmupWeeklyIncrement = 50;
+export const tipsCampaignWarmupWeeklyIncrement = 0;
 
 export const tipsCampaignSendConfig: TipsCampaignSendConfig = {
   functionMaxDurationSeconds: 10,
@@ -83,14 +86,10 @@ export function getTipsCampaignWarmupWeek(
   return Math.floor(dayIndex / 7) + 1;
 }
 
-/** Дневен лимит: base + (week - 1) * increment. 0 преди старта. */
+/** Дневен лимит: фиксирано 80 след старта. 0 преди старта. */
 export function getTipsCampaignDailyLimit(week: number): number {
   if (week <= 0) return 0;
-  const safeWeek = Math.max(week, 1);
-  return (
-    tipsCampaignWarmupBaseDailyLimit +
-    (safeWeek - 1) * tipsCampaignWarmupWeeklyIncrement
-  );
+  return tipsCampaignDailyLimit;
 }
 
 export type TipsCampaignWarmupInfo = {

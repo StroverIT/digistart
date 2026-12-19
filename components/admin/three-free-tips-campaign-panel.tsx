@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import {
   estimateChunkDurationSeconds,
+  tipsCampaignDailyLimit,
   type TipsCampaignSendConfig,
   type TipsCampaignWarmupInfo,
 } from "@/config/tips-campaign-send";
@@ -349,8 +350,7 @@ export function ThreeFreeTipsCampaignPanel({
   const eligibleUncapped = summary?.eligibleUncappedCount ?? eligible;
   const sentToday = summary?.sentTodayCount ?? 0;
   const warmup = summary?.warmup;
-  const dailyLimit = warmup?.dailyLimit ?? 15;
-  const warmupWeek = warmup?.week ?? 1;
+  const dailyLimit = warmup?.dailyLimit ?? tipsCampaignDailyLimit;
   const campaignDay = warmup?.campaignDay ?? 0;
   const daysUntilStart = warmup?.daysUntilStart ?? 0;
   const warmupStarted = warmup?.started ?? true;
@@ -364,8 +364,6 @@ export function ThreeFreeTipsCampaignPanel({
   const sessionTarget = hasSessionCap ? Math.min(eligible, sessionCap) : eligible;
   const chunkSeconds = estimateChunkDurationSeconds(chunkSize, delayBetweenEmailsMs);
   const dailyQuotaReached = sentToday >= dailyLimit;
-  const baseDailyLimit = warmup?.baseDailyLimit ?? 15;
-  const weeklyIncrement = warmup?.weeklyIncrement ?? 10;
 
   return (
     <Card>
@@ -425,9 +423,8 @@ export function ThreeFreeTipsCampaignPanel({
                 <AlertDialogDescription asChild>
                   <div className="space-y-2 text-sm text-muted-foreground">
                     <p>
-                      <strong>Седмица {warmupWeek}</strong> - дневен лимит{" "}
-                      <strong>{dailyLimit}</strong> имейла. Ще се изпратят до{" "}
-                      <strong>{sessionTarget}</strong>{" "}
+                      Дневен лимит <strong>{dailyLimit}</strong> имейла. Ще се
+                      изпратят до <strong>{sessionTarget}</strong>{" "}
                       {sessionTarget === 1 ? "абонат" : "абоната"} (първо етап
                       1, после следващите). Днес вече: {sentToday}/{dailyLimit}.
                     </p>
@@ -485,7 +482,7 @@ export function ThreeFreeTipsCampaignPanel({
                   <span className="font-medium">Ден {campaignDay}</span>
                   <span className="text-muted-foreground">
                     {" "}
-                    · седмица {warmupWeek} · {dailyLimit}/ден
+                    · {dailyLimit}/ден
                   </span>
                 </div>
               )}
@@ -532,10 +529,7 @@ export function ThreeFreeTipsCampaignPanel({
               </div>
             </div>
             <p className="text-xs text-muted-foreground">
-              Warmup от {startDate}: седмица 1 = {baseDailyLimit}/ден, после +{weeklyIncrement}{" "}
-              всеки следващ седмица ({baseDailyLimit},{" "}
-              {baseDailyLimit + weeklyIncrement},{" "}
-              {baseDailyLimit + weeklyIncrement * 2}, …)
+              Дневен лимит: {dailyLimit} имейла
               {!warmupStarted
                 ? ` · кампанията започва след ${daysUntilStart} ${daysUntilStart === 1 ? "ден" : "дни"}`
                 : null}
@@ -545,10 +539,10 @@ export function ThreeFreeTipsCampaignPanel({
               . Изпращаме първо етап 1, после 2, 3… - следващ етап само когато
               предишният е изчистен. Всеки абонат получава най-много един
               кампаниен имейл на ден през Gmail (`digistartbg@gmail.com`).
-              SES warmup allowlist е отделен cron. Vercel Hobby: до{" "}
-              {summary.sendConfig.chunkSize} имейла на заявка (10s timeout),{" "}
-              {Math.round(chunkPauseMs / 1000)}s пауза между заявките. Дръж
-              таба отворен.
+              SES warmup allowlist е отделен cron и не влиза в „Изпратени
+              днес“. Vercel Hobby: до {summary.sendConfig.chunkSize} имейла на
+              заявка (10s timeout), {Math.round(chunkPauseMs / 1000)}s пауза
+              между заявките. Дръж таба отворен.
             </p>
 
             <div className="space-y-3 rounded-lg border border-border bg-muted/20 p-4">
