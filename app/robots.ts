@@ -13,7 +13,9 @@ export default function robots(): MetadataRoute.Robots {
         "/checkout",
         "/marketing",
         "/onboarding",
-        "/preview/",
+        // /preview/* is NOT disallowed on purpose: those pages send
+        // `X-Robots-Tag: noindex` (next.config.ts), and Google must be able
+        // to crawl them to see it and drop them from the index.
         "/services/online-store/stop-being-techie",
         "/sign-in",
         "/sign-up",
