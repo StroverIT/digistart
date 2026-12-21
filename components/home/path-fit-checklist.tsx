@@ -118,7 +118,7 @@ export function PathFitChecklist({ fitTitle, fits }: PathFitChecklistProps) {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={cn(
-                        "text-[10px] font-bold uppercase tracking-[0.18em]",
+                        "text-xs font-bold uppercase tracking-[0.18em]",
                         isSelected ? "text-accent" : "text-muted-foreground",
                       )}
                     >

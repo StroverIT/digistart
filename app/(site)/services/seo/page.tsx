@@ -29,7 +29,7 @@ const ServiceBuyConsultationFormSection = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: "SEO оптимизация в София",
+  title: "SEO оптимизация",
   description:
     "SEO оптимизация на сайтове и онлайн магазини: технически одит, ключови думи, съдържание и локално SEO в Google. Безплатен SEO одит от DigiStart, София.",
   alternates: { canonical: SEO_PAGE_PATH },
@@ -71,7 +71,7 @@ export default function SeoPage() {
   return (
     <section>
       <SeoJsonLd />
-      <HeroSection hero={SEO_HERO} ctaHref="#consultation" />
+      <HeroSection hero={SEO_HERO} ctaHref="#consultation" eyebrowAsH1 />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <SeoInnerNavigation />
         <SeoProblem />

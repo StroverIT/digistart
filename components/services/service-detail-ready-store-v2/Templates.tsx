@@ -28,18 +28,18 @@ const Templates = () => {
 
   return (
     <LandingSection ref={sectionRef} id="templates">
-      <div className="flex flex-col md:flex-row justify-between text-center">
+      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
         <div className="flex justify-start">
           <h2
             data-animate-reveal
-            className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} md:text-left ${LANDING_REVEAL_CLASS}`}
+            className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
           >
             Темплейта е старт, а не финал
           </h2>
         </div>
         <p
           data-animate-reveal
-          className={`mt-4 max-w-lg md:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Избери един от доказаните ни стартиращи темплейти по твой вкус. След това го адаптираме спрямо твоя бизнес.
         </p>

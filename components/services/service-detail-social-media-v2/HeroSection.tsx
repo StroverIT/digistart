@@ -33,12 +33,12 @@ const HeroSection = () => {
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 lg:items-center lg:gap-16">
         <div className="flex w-full flex-col items-center text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-            Социални мрежи и съдържание
-          </p>
-          <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            Ние намираме клиентите, ти ги обслужваш
+          <h1 className="font-sans text-sm font-semibold uppercase tracking-widest text-accent">
+            Управление на социални мрежи
           </h1>
+          <p className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            Ние намираме клиентите, ти ги обслужваш
+          </p>
           <p className={cn("mt-4 max-w-2xl", LANDING_BODY_CLASS)}>
             Превръщаме хаотичните профили във Facebook и Instagram в магнит за клиенти. Ние
             мислим текстовете, обработваме снимките и публикуваме.

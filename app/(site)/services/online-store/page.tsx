@@ -46,7 +46,7 @@ const ServiceBuyConsultationFormSection = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: "Онлайн магазин по поръчка",
+  title: "Изработка на онлайн магазин по поръчка",
   description:
     "Изработка на онлайн магазин по поръчка: написан на код или на WordPress, WooCommerce, Shopify и Magento. Плащания, куриери и проследяване. Безплатна консултация.",
   ...ogImageMetadata("onlineStore", "DigiStart – Онлайн магазин"),
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 export default function OnlineStorePage() {
   return (
     <section>
-      <HeroSection hero={CUSTOM_STORE_HERO} ctaHref="#consultation" />
+      <HeroSection hero={CUSTOM_STORE_HERO} ctaHref="#consultation" eyebrowAsH1 />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <InnerNavigation items={CUSTOM_STORE_SECTION_NAV} />
         <Platforms />

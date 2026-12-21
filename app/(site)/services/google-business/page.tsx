@@ -21,9 +21,9 @@ const PasFaqSection = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: "Google Business · локална видимост",
+  title: "Оптимизация на Google Business профил",
   description:
-    "Стани видим в Google Maps и локалното търсене. Верификация, локално SEO и дигитална витрина",
+    "Оптимизация на Google Business профил от DigiStart, София: верификация, категории, снимки, отзиви и локално SEO, за да те намират в Google Карти.",
   ...ogImageMetadata("googleBusiness", "DigiStart – Google Business"),
 };
 

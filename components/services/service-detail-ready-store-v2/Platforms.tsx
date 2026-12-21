@@ -47,16 +47,16 @@ const Platforms = ({ ctaHref = "#consultation" }: { ctaHref?: string }) => {
 
   return (
     <LandingSection ref={sectionRef} id="platforms">
-      <div className="flex flex-col justify-between text-center md:flex-row">
+      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
         <h2
           data-animate-reveal
-          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} md:text-left ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
         >
           Инструментът зависи от бизнеса
         </h2>
         <p
           data-animate-reveal
-          className={`mt-4 max-w-lg md:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Не продаваме една платформа на всички. Избираме технологията според продуктите, обема и
           плановете ти, а после изграждаме магазина по мярка.

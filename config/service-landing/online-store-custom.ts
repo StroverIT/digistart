@@ -4,7 +4,7 @@ import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
 /** Content for /services/online-store: custom-built stores (code or platform). */
 
 export const CUSTOM_STORE_HERO: ReadyStoreV2HeroConfig = {
-  eyebrow: "Онлайн магазин по поръчка",
+  eyebrow: "Изработка на онлайн магазин",
   title: "Онлайн магазин, направен за твоя бизнес",
   subtitle:
     "Ние сме софтуерни инженери. Пишем магазина на код или го изграждаме на WordPress, WooCommerce, Shopify или Magento. Инструментът зависи от това какво продаваш.",

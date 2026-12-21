@@ -37,9 +37,9 @@ const ServiceBuyConsultationFormSection = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: "Изработка на уебсайтове в София",
+  title: "Изработка на сайт",
   description:
-    "Изработка на бързи сайтове по поръчка: дизайн, версия за телефон, SEO основа и форми за запитвания. На код или на WordPress. Безплатна консултация от DigiStart.",
+    "Изработка на сайт по поръчка от DigiStart, София: бърз дизайн, версия за телефон, SEO основа и форми за запитвания. На код или на WordPress. Безплатна консултация.",
   alternates: { canonical: WEBSITES_PAGE_PATH },
   ...ogImageMetadata("generic", "DigiStart – Изработка на уебсайтове"),
 };
@@ -79,7 +79,7 @@ export default function WebsitesPage() {
   return (
     <section>
       <WebsitesJsonLd />
-      <HeroSection hero={WEBSITES_HERO} ctaHref="#consultation" />
+      <HeroSection hero={WEBSITES_HERO} ctaHref="#consultation" eyebrowAsH1 />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <WebsitesInnerNavigation />
         <WebsitesProblem />

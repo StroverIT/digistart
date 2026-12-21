@@ -40,9 +40,9 @@ const CaseStudy = dynamic(
 // );
 
 export const metadata: Metadata = {
-  title: "Социални мрежи · съдържание и стратегия",
+  title: "Управление на социални мрежи",
   description:
-    "Професионална витрина във Facebook и Instagram: текстове, визии и редовни публикации. Ти обслужваш поръчките - ние поемаме профила.",
+    "Управление на социални мрежи от DigiStart, София: стратегия, текстове, визии и редовни публикации във Facebook и Instagram, които носят клиенти.",
   ...ogImageMetadata("socialMedia", "DigiStart – Социални мрежи"),
 };
 

@@ -40,6 +40,8 @@ const defaultHeroConfig: ReadyStoreV2HeroConfig = {
 };
 
 type HeroSectionProps = {
+  /** Render the small eyebrow as the page H1 (keyword) and the big slogan as a <p>. */
+  eyebrowAsH1?: boolean;
   hero?: ReadyStoreV2HeroConfig;
   contentClassName?: string;
   funnelId?: string;
@@ -64,6 +66,7 @@ const HeroSection = ({
   contentClassName = "pt-site-header",
   funnelId,
   ctaHref = "#buy-section",
+  eyebrowAsH1 = false,
 }: HeroSectionProps) => {
   const config = hero ?? defaultHeroConfig;
   const { answer } = useCompetitorPlatformSelection(funnelId);
@@ -83,12 +86,24 @@ const HeroSection = ({
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 lg:items-center lg:gap-16">
         <div className="flex w-full flex-col items-center text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+          {eyebrowAsH1 ? (
+            <h1 className="font-sans text-sm font-semibold uppercase tracking-widest text-accent">
+              {config.eyebrow}
+            </h1>
+          ) : (
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent">
             {config.eyebrow}
           </p>
-          <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+          )}
+          {eyebrowAsH1 ? (
+            <p className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            {config.title}
+          </p>
+          ) : (
+            <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
             {config.title}
           </h1>
+          )}
           <p className={cn("mt-4 max-w-lg", LANDING_BODY_CLASS)}>{config.subtitle}</p>
 
           <div className="mt-8 w-full max-w-3xl overflow-hidden rounded-2xl border border-primary/20 bg-card shadow-[var(--shadow-soft)]">

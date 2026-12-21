@@ -129,13 +129,13 @@ export function ServiceInnerNavigation({
       ref={sectionRef}
       aria-label={ariaLabel}
       className={cn(
-        "sticky z-40 w-full max-w-full sm:mx-auto sm:w-fit sm:max-w-[calc(100%-2rem)]",
+        "sticky z-40 w-full max-w-full lg:mx-auto lg:w-fit lg:max-w-[calc(100%-2rem)]",
         isFunnelBannerOffset
           ? "top-(--site-slots-banner-height) -mt-14"
           : "top-[calc(var(--site-header-height)+var(--site-slots-banner-height))] md:top-[calc(var(--site-header-height-md)+var(--site-slots-banner-height))] -mt-14",
       )}
     >
-      <div ref={mobileMenuRef} className="flex justify-center px-4 sm:hidden">
+      <div ref={mobileMenuRef} className="flex justify-center px-4 lg:hidden">
         <div
           className={cn(
             "border border-accent-foreground/15 bg-accent text-accent-foreground shadow-lg",
@@ -198,7 +198,7 @@ export function ServiceInnerNavigation({
 
       <div
         className={cn(
-          "hidden overflow-hidden rounded-none border border-x-0 border-accent-foreground/15 bg-accent text-accent-foreground sm:block sm:rounded-full sm:border-x",
+          "hidden overflow-hidden rounded-full border border-accent-foreground/15 bg-accent text-accent-foreground lg:block",
         )}
       >
         <div

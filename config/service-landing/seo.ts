@@ -5,7 +5,7 @@ import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
 export const SEO_PAGE_PATH = "/services/seo";
 
 export const SEO_HERO: ReadyStoreV2HeroConfig = {
-  eyebrow: "SEO оптимизация · София",
+  eyebrow: "SEO оптимизация",
   title: "Бъди намерен. Бъди избран.",
   subtitle:
     "Клиентите ти вече търсят в Google. Ние правим така, че да намират теб, а не конкуренцията.",

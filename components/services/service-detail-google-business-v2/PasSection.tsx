@@ -59,18 +59,18 @@ const PasSection = () => {
 
   return (
     <LandingSection ref={sectionRef} id="creatives">
-      <div className="flex flex-col md:flex-row justify-between text-center">
+      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
         <div className="flex justify-start">
           <h2
             data-animate-reveal
-            className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} md:text-left ${LANDING_REVEAL_CLASS}`}
+            className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
           >
             Защо клиентите не те намират?
           </h2>
         </div>
         <p
           data-animate-reveal
-          className={`mt-4 max-w-lg md:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Без Google профил губиш клиенти, преди да стигнат до обекта
           ти.

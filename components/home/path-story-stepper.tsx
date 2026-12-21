@@ -84,7 +84,7 @@ export function PathStoryStepper({ problem, agitate, solution }: PathStorySteppe
               >
                 <span
                   className={cn(
-                    "text-[10px] font-bold uppercase tracking-[0.15em]",
+                    "text-xs font-bold uppercase tracking-[0.15em]",
                     isActive ? "text-primary-foreground/70" : "text-muted-foreground",
                   )}
                 >

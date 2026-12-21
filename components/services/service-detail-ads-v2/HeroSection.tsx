@@ -46,12 +46,12 @@ const HeroSection = () => {
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 lg:items-center lg:gap-16">
         <div className="flex w-full flex-col items-center text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-            Google Ads и Meta реклами
-          </p>
-          <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            Търсене. Откриване. Продажби.
+          <h1 className="font-sans text-sm font-semibold uppercase tracking-widest text-accent">
+            Google и Facebook реклами
           </h1>
+          <p className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            Търсене. Откриване. Продажби.
+          </p>
           <p className={cn("mt-4 max-w-lg", LANDING_BODY_CLASS)}>
             Meta Ads създават интерес. Google Ads правят директните продажби. Ние управляваме и двете.
           </p>

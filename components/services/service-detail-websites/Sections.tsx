@@ -34,16 +34,16 @@ export function WebsitesProblem() {
 
   return (
     <LandingSection ref={sectionRef} id="problem">
-      <div className="flex flex-col justify-between text-center md:flex-row">
+      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
         <h2
           data-animate-reveal
-          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} md:text-left ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
         >
           Красив сайт, който не носи нищо
         </h2>
         <p
           data-animate-reveal
-          className={`mt-4 max-w-lg md:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Много сайтове изглеждат добре, но не носят запитвания. Зареждат бавно, не се виждат в
           Google и не казват ясно какво да направи посетителят. Той просто затваря страницата.

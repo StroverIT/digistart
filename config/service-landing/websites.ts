@@ -5,7 +5,7 @@ import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
 export const WEBSITES_PAGE_PATH = "/services/websites";
 
 export const WEBSITES_HERO: ReadyStoreV2HeroConfig = {
-  eyebrow: "Изработка на уебсайтове · София",
+  eyebrow: "Изработка на сайт",
   title: "Сайт, който носи клиенти",
   subtitle:
     "Ние сме софтуерни инженери. Правим бързи сайтове, които казват ясно какво предлагаш и водят към обаждане или запитване. На код или на WordPress, според нуждите ти.",

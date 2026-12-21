@@ -67,7 +67,7 @@ function StepCard({
           <Icon className="h-5 w-5" strokeWidth={2.2} />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             {step} · {who}
           </p>
           <p className="font-heading text-base font-bold leading-tight text-foreground sm:text-lg">

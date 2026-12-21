@@ -37,7 +37,7 @@ const CaseStudy = dynamic(() => import("@/components/services/service-detail-ads
 // const BuySection = dynamic(() => import("@/components/services/service-detail-ads-v2/BuySection"));
 
 export const metadata: Metadata = {
-  title: "Реклами за онлайн магазини · Google Ads и Meta",
+  title: "Google и Facebook реклами за онлайн магазини",
   description:
     `Google и Meta реклами за e-commerce: повече хора към продуктите, повече колички и повече онлайн поръчки. Управление от ${formatEuroPrice(ADS_PRICING.channelManagementMonthly)}/мес на канал.`,
   ...ogImageMetadata("ads", "DigiStart – Google и Meta реклами"),

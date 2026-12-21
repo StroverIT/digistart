@@ -26,13 +26,22 @@ const HeroSection = () => {
         <h1
           data-animate-reveal
           className={cn(
-            "font-heading w-full text-balance text-4xl font-medium leading-[1.15] tracking-tight text-foreground sm:text-5xl sm:leading-[1.15] md:text-5xl lg:text-6xl lg:leading-[1.1]",
+            "font-sans text-sm font-semibold uppercase tracking-widest text-accent",
             LANDING_REVEAL_CLASS,
           )}
         >
-          <span className="font-extrabold">Единствените две неща</span>
-          , които трябва да знаете за маркетинга
+          Оптимизация на Google Business профил
         </h1>
+        <p
+          data-animate-reveal
+          className={cn(
+            "font-heading -mt-2 w-full text-balance text-4xl font-medium leading-[1.15] tracking-tight text-foreground sm:-mt-4 sm:text-5xl sm:leading-[1.15] md:text-5xl lg:text-6xl lg:leading-[1.1]",
+            LANDING_REVEAL_CLASS,
+          )}
+        >
+          <span className="font-extrabold">Единствените две неща</span>, които трябва да
+          знаете за маркетинга
+        </p>
         <div data-animate-reveal className={cn("w-full", LANDING_REVEAL_CLASS)}>
           <HeroVideo
             videoId="8t4u-QhVE60"

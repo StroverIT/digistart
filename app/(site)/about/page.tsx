@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "За нас и контакти",
+  title: "За нас",
   description:
     "Запознай се с екипа на DigiStart в София и се свържи с нас за онлайн магазин, реклами, SEO и Google Business без излишна сложност.",
 };
