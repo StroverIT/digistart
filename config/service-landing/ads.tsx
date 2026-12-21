@@ -1,9 +1,25 @@
-import { Megaphone, Rocket, ShoppingCart, Target } from "lucide-react";
+import { BarChart3, Megaphone, Rocket, Search, ShoppingCart, Sparkles, Target } from "lucide-react";
+import type { ServiceHeroConfig } from "@/components/services/service-hero";
 import type { ServicePasLandingContent } from "@/components/services/service-pas-landing/types";
 import { ADS_PRICING, formatEuroPrice } from "@/lib/data/ads-pricing";
 
 const channelPriceLabel = formatEuroPrice(ADS_PRICING.channelManagementMonthly);
 const minBudgetLabel = formatEuroPrice(ADS_PRICING.minAdBudgetMonthly);
+
+export const ADS_HERO: ServiceHeroConfig = {
+  eyebrow: "Google и Facebook реклами",
+  title: "Търсене. Откриване. Продажби.",
+  subtitle: "Meta Ads създават интерес. Google Ads правят директните продажби. Ние управляваме и двете.",
+  includedLabel: "Управление на двата канала",
+  includedItems: [
+    { title: "Google Ads", hint: "Търсене и Shopping", icon: Search },
+    { title: "Meta Ads", hint: "Facebook и Instagram", icon: Sparkles },
+    { title: "Анализи и отчети", hint: "Седмични резултати", icon: BarChart3 },
+  ],
+  ctaLabel: "Стартирай реклами",
+  ctaHref: "#booking",
+  secondaryCta: { label: "Как помагат", href: "#benefits" },
+};
 
 export const ADS_LANDING: ServicePasLandingContent = {
   pagePath: "/services/ads",

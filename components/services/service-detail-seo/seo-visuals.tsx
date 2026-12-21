@@ -39,37 +39,57 @@ export function Window({ className, children }: { className?: string; children: 
 }
 
 /** Google results page: competitors on top, "your site" pushed down. */
-export function SerpMockup({ highlightYou = "bottom" }: { highlightYou?: "top" | "bottom" }) {
-  const competitors = ["konkurent-1.bg", "konkurent-2.bg", "konkurent-3.bg"];
+export function SerpMockup({
+  highlightYou = "bottom",
+  compact = false,
+}: {
+  highlightYou?: "top" | "bottom";
+  compact?: boolean;
+}) {
+  const competitors = compact
+    ? ["konkurent-1.bg", "konkurent-2.bg"]
+    : ["konkurent-1.bg", "konkurent-2.bg", "konkurent-3.bg"];
+  const youStatus =
+    highlightYou === "top"
+      ? compact
+        ? "Позиция 1"
+        : "Позиция 1 · клиентите идват при теб"
+      : compact
+        ? "Страница 2"
+        : "Страница 2 · почти никой не стига дотук";
   const you = (
     <div
       key="you"
       className={cn(
-        "rounded-xl border-2 p-3",
+        "rounded-xl border-2",
+        compact ? "p-2.5" : "p-3",
         highlightYou === "top" ? "border-primary bg-primary/10" : "border-dashed border-red-300 bg-red-50",
       )}
     >
       <p className="text-[11px] text-muted-foreground">tvoyat-sait.bg</p>
       <p className="text-sm font-semibold text-[#1a0dab]">Твоят бизнес · Услуга в София</p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {highlightYou === "top" ? "Позиция 1 · клиентите идват при теб" : "Страница 2 · почти никой не стига дотук"}
-      </p>
+      <p className="mt-1 text-xs text-muted-foreground">{youStatus}</p>
     </div>
   );
   const rows = competitors.map((domain, index) => (
-    <div key={domain} className="rounded-xl p-3">
+    <div key={domain} className={cn("rounded-xl", compact ? "p-2.5" : "p-3")}>
       <p className="text-[11px] text-muted-foreground">{domain}</p>
       <p className="text-sm font-semibold text-[#1a0dab]">Конкурент {index + 1} · Услуга в София</p>
       <div className="mt-2 h-1.5 w-4/5 rounded-full bg-muted" />
-      <div className="mt-1.5 h-1.5 w-3/5 rounded-full bg-muted" />
+      {compact ? null : <div className="mt-1.5 h-1.5 w-3/5 rounded-full bg-muted" />}
     </div>
   ));
 
   return (
-    <Frame>
+    <Frame className={compact ? "p-3 sm:p-4" : undefined}>
       <Window>
-        <div className="space-y-2 p-4 sm:p-5">
-          <div className="mb-3 flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm">
+        <div className={cn(compact ? "space-y-1.5 p-3" : "space-y-2 p-4 sm:p-5")}>
+          <div
+            className={cn(
+              "flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm",
+              compact ? "mb-2" : "mb-3",
+            )}
+          >
             <Search className="size-4 text-muted-foreground" aria-hidden />
             <span>услуга софия</span>
           </div>

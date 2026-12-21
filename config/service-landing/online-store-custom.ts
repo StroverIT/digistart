@@ -16,7 +16,6 @@ export const CUSTOM_STORE_HERO: ServiceHeroConfig = {
     { title: "Готов за продажби", hint: "Плащания, куриери и проследяване", icon: PackageCheck },
   ],
   ctaLabel: "Безплатна консултация",
-  ctaHint: "Цената и срокът зависят от проекта. Казваме ги в офертата.",
   secondaryCta: { label: "Виж пример", href: "#real-shop" },
 };
 

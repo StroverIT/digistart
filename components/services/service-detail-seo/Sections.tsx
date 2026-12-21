@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { FileText, LineChart, MessageSquare, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { ServiceInnerNavigation } from "@/components/services/service-inner-navigation";
 import { LandingSection } from "@/components/services/service-detail-ready-store-v2/shared";
 import {
@@ -37,11 +38,17 @@ export function SeoProblem() {
   useLandingScrollAnimations(sectionRef, { staggerReveal: 0.12, staggerCard: 0.16 });
 
   return (
-    <LandingSection ref={sectionRef} id="problem">
+    <LandingSection ref={sectionRef} id="problem" className="scroll-mt-40 md:scroll-mt-44">
       <div className={LANDING_SPLIT_HEADER_CLASS}>
         <h2
           data-animate-reveal
-          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} ${LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={cn(
+            LANDING_HEADING_CLASS,
+            LANDING_SECTION_TITLE_LEFT_CLASS,
+            LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS,
+            LANDING_REVEAL_CLASS,
+            "max-w-none",
+          )}
         >
           Клиентите търсят. Намират конкурента.
         </h2>
@@ -54,17 +61,19 @@ export function SeoProblem() {
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 md:grid-cols-2">
         <figure data-animate-card className={`space-y-3 ${LANDING_CARD_CLASS}`}>
-          <SerpMockup highlightYou="bottom" />
-          <figcaption className="text-center font-heading text-sm font-bold text-muted-foreground">
-            Сега: страница 2, никой не те вижда
+          <p className="text-center font-heading text-sm font-bold text-muted-foreground">Сега</p>
+          <SerpMockup compact highlightYou="bottom" />
+          <figcaption className="text-center text-sm text-muted-foreground">
+            Страница 2, никой не те вижда
           </figcaption>
         </figure>
         <figure data-animate-card className={`space-y-3 ${LANDING_CARD_CLASS}`}>
-          <SerpMockup highlightYou="top" />
-          <figcaption className="text-center font-heading text-sm font-bold text-accent">
-            Целта: първите резултати, клиентите идват при теб
+          <p className="text-center font-heading text-sm font-bold text-accent">Целта</p>
+          <SerpMockup compact highlightYou="top" />
+          <figcaption className="text-center text-sm text-accent">
+            Първите резултати, клиентите идват при теб
           </figcaption>
         </figure>
       </div>

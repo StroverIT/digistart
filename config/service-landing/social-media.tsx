@@ -1,8 +1,34 @@
 import type { ServicePasLandingContent } from "@/components/services/service-pas-landing/types";
+import { Camera, PenLine, Sparkles } from "lucide-react";
+import type { ServiceHeroConfig } from "@/components/services/service-hero";
 
 export const SOCIAL_MEDIA_BUY_SECTION = {
   basePackageSubtitle: "Instagram и Facebook (Meta)",
 } as const;
+
+export const SOCIAL_MEDIA_HERO: ServiceHeroConfig = {
+  eyebrow: "Управление на социални мрежи",
+  title: "Ние намираме клиентите, ти ги обслужваш",
+  subtitle:
+    "Превръщаме хаотичните профили във Facebook и Instagram в магнит за клиенти. Ние мислим текстовете, обработваме снимките и публикуваме.",
+  includedLabel: "Включено още от старта",
+  includedItems: [
+    { title: "Професионална визия", hint: "Единен бранд и дизайн", icon: Sparkles },
+    {
+      title: "Регулярно съдържание",
+      hint: "Без дупки от по 3 месеца без пост",
+      icon: Camera,
+    },
+    {
+      title: "Ангажиращи текстове",
+      hint: "Не ни интересуват лайковете, ние гоним оборот",
+      icon: PenLine,
+    },
+  ],
+  ctaLabel: "Увеличи продажбите си сега",
+  ctaHref: "#booking",
+  secondaryCta: { label: "Как помагаме", href: "#benefits" },
+};
 
 export const SOCIAL_MEDIA_LANDING: ServicePasLandingContent = {
   pagePath: "/services/social-media",

@@ -17,7 +17,6 @@ export const WEBSITES_HERO: ServiceHeroConfig = {
     { title: "Готов за Google", hint: "SEO основа от първия ден", icon: Search },
   ],
   ctaLabel: "Безплатна консултация",
-  ctaHint: "Цената и срокът зависят от проекта. Казваме ги в офертата.",
   secondaryCta: { label: "Как работим", href: "#process" },
 };
 

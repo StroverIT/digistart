@@ -17,7 +17,6 @@ export const SEO_HERO: ServiceHeroConfig = {
     { title: "Локално SEO", hint: "Google Карти и твоя район", icon: MapPin },
   ],
   ctaLabel: "Безплатен SEO одит",
-  ctaHint: "Без ангажимент. Отговаряме в рамките на деня.",
   secondaryCta: { label: "Какво включва", href: "#benefits" },
 };
 
