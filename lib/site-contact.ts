@@ -27,6 +27,8 @@ export const siteContact = {
   phoneHref: "tel:+359877187271",
   /** Display for BG mobile */
   phoneLabel: "+359 877 187 271",
+  /** Opens a Viber chat with the business number. */
+  viberHref: "viber://chat?number=%2B359877187271",
   /** Single-line address for schema / citations */
   addressSingleLine: "ж.к. Дружба 2, бл. 321, 1582 София",
   /** Business address lines for footer / local SEO */

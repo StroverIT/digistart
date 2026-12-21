@@ -21,7 +21,7 @@
   --secondary-foreground: var(--foreground); /* #32003E */
 
   --muted: oklch(0.95 0.015 330); /* #F5EBF3 */
-  --muted-foreground: oklch(0.45 0.06 320); /* #644A6A */
+  --muted-foreground: oklch(0.36 0.07 320); /* #4A3051 - darker for readability */
 
   --accent: oklch(0.32 0.16 320); /* #530063 */
   --accent-foreground: oklch(0.985 0.012 330); /* #FFF7FE */

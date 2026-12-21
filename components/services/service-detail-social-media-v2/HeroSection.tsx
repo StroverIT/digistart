@@ -37,11 +37,11 @@ const HeroSection = () => {
             Социални мрежи и съдържание
           </p>
           <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            Професионална витрина. Повече доверие. Повече продажби.
+            Ние намираме клиентите, ти ги обслужваш
           </h1>
           <p className={cn("mt-4 max-w-2xl", LANDING_BODY_CLASS)}>
             Превръщаме хаотичните профили във Facebook и Instagram в магнит за клиенти. Ние
-            мислим текстовете, обработваме снимките и публикуваме. Ти само обслужваш поръчките.
+            мислим текстовете, обработваме снимките и публикуваме.
           </p>
 
           <div className="mt-8 w-full max-w-3xl overflow-hidden rounded-2xl border border-primary/20 bg-card shadow-[var(--shadow-soft)]">

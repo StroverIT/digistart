@@ -14,7 +14,7 @@ export const OG_COVER = {
   homePhysical: "/sending-covers/og-home-physical.png",
   homeOnline: "/sending-covers/og-home-online.png",
   homeHybrid: "/sending-covers/og-home-hybrid.png",
-  onlineStore: "/sending-covers/og-online-store.png",
+  onlineStore: "/sending-covers/og-online-store-custom.png",
   googleBusiness: "/sending-covers/og-google-business.png",
   socialMedia: "/sending-covers/og-social-media.png",
   ads: "/sending-covers/og-ads.png",

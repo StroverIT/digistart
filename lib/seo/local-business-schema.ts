@@ -10,6 +10,8 @@ const SERVICES: ReadonlyArray<{ name: string; path: string; price?: string }> = 
     path: "/services/google-business",
     price: "250",
   },
+  { name: "SEO оптимизация", path: "/services/seo" },
+  { name: "Изработка на уебсайтове", path: "/services/websites" },
   { name: "Изработка на онлайн магазини", path: "/services/online-store" },
   { name: "Управление на социални мрежи", path: "/services/social-media" },
   { name: "AI автоматизации за бизнеса", path: "/services/ai-automation" },

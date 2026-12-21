@@ -8,11 +8,12 @@ import {
 
 type InnerNavigationProps = {
   funnelLayout?: boolean;
+  items?: readonly { id: string; label: string }[];
 };
 
-const InnerNavigation = ({ funnelLayout = false }: InnerNavigationProps) => (
+const InnerNavigation = ({ funnelLayout = false, items }: InnerNavigationProps) => (
   <ServiceInnerNavigation
-    items={funnelLayout ? READY_STORE_FUNNEL_SECTION_NAV : READY_STORE_SECTION_NAV}
+    items={items ?? (funnelLayout ? READY_STORE_FUNNEL_SECTION_NAV : READY_STORE_SECTION_NAV)}
     ariaLabel="Навигация по секции"
     capitalizeLinks
     ctaHref="#consultation"

@@ -73,8 +73,8 @@ const AdminPanel = ({ ctaHref = "#buy-section" }: AdminPanelProps) => {
             <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
               <feature.icon className="size-5" aria-hidden />
             </span>
-            <h3 className="font-heading text-sm font-bold">{feature.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-xs">
+            <h3 className="font-heading text-lg font-bold">{feature.title}</h3>
+            <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               {feature.description}
             </p>
           </li>

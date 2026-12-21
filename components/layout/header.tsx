@@ -44,6 +44,8 @@ const serviceNavLinks = [
     label: "Google Business",
     paths: ["/услуги/google-business", "/services/google-business"],
   },
+  { href: "/services/seo", label: "SEO", paths: ["/services/seo"] },
+  { href: "/services/websites", label: "Сайтове", paths: ["/services/websites"] },
 ] as const;
 
 const usefulNavLinks = [
@@ -54,6 +56,7 @@ const usefulNavLinks = [
   },
   { href: "/videos", label: "Видеа", paths: ["/videos"] },
   { href: "/about", label: "За нас", paths: ["/about"] },
+  { href: "/contacts", label: "Контакти", paths: ["/contacts"] },
   { href: "/blog", label: "Блог", paths: ["/blog"] },
 ] as const;
 

@@ -32,6 +32,8 @@ const services = [
   { href: "/services/google-business", label: "Google Business" },
   { href: "/services/social-media", label: "Социални мрежи" },
   { href: "/services/ads", label: "Реклами" },
+  { href: "/services/seo", label: "SEO оптимизация" },
+  { href: "/services/websites", label: "Изработка на сайтове" },
 ];
 
 const quickLinks = [
@@ -39,6 +41,7 @@ const quickLinks = [
   { href: "/business-consultation", label: "Безплатна консултация" },
   { href: "/#services", label: "Услуги" },
   { href: "/about", label: "За нас" },
+  { href: "/contacts", label: "Контакти" },
   { href: "/templates", label: "Шаблони" },
   { href: "/blog", label: "Блог" },
 ];
@@ -321,7 +324,7 @@ export function Footer() {
 
               <p className="mb-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 Рекламна агенция в София - онлайн магазини, Google Ads, Meta, SEO и
-                Google Business за малки бизнеси, ясно и без излишен риск.
+                Google Business за местни бизнеси и онлайн магазини.
               </p>
 
               <div className="flex items-center gap-2">
