@@ -12,34 +12,31 @@ const adminFeatures = [
   {
     icon: ClipboardList,
     title: "Обработка на поръчки",
-    description:
-      "Управлявай всяка стъпка от поръчките си - от преглед и приемане на плащания до откази и възстановяване на суми.",
+    description: "Приемаш, отказваш и възстановяваш суми за всяка поръчка от едно място.",
   },
   {
     icon: Users,
     title: "Управление на клиенти",
-    description:
-      "Разглеждай детайлно клиентските профили, проследявай индивидуалната история на покупките и организирай базата си с контакти на едно място.",
+    description: "Виждаш профила и историята на покупките на всеки клиент.",
   },
   {
     icon: Package,
     title: "Управление на наличности",
-    description:
-      "Следи количествата на склад в реално време, управлявай продуктовия си каталог и откривай кои артикули са най-печеливши.",
+    description: "Следиш наличностите в реално време и виждаш кои продукти продават най-добре.",
   },
   {
     icon: LineChart,
     title: "Анализ на данните",
-    description:
-      "Следи в реално време как адаптираме магазина ти и използвай данните за потребителското поведение за по-успешни маркетинг кампании.",
+    description: "Виждаш как пазаруват клиентите и ползваш данните за по-добри кампании.",
   },
 ] as const;
 
 type AdminPanelProps = {
   ctaHref?: string;
+  ctaLabel?: string;
 };
 
-const AdminPanel = ({ ctaHref = "#buy-section" }: AdminPanelProps) => {
+const AdminPanel = ({ ctaHref = "#buy-section", ctaLabel = "Започни сега" }: AdminPanelProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   useLandingScrollAnimations(sectionRef, { staggerReveal: 0.1, staggerCard: 0.12 });
 
@@ -58,25 +55,27 @@ const AdminPanel = ({ ctaHref = "#buy-section" }: AdminPanelProps) => {
             size="sm"
             className="shrink-0 self-center rounded-full px-8 text-sm font-semibold shadow-lg shadow-primary/20"
           >
-            <a href={ctaHref}>Започни сега</a>
+            <a href={ctaHref}>{ctaLabel}</a>
           </Button>
         </div>
       </div>
 
-      <ul className="mt-12 grid list-none gap-10 p-0 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0">
+      <ul className="mt-12 grid list-none gap-x-12 gap-y-10 p-0 sm:grid-cols-2 lg:mt-14">
         {adminFeatures.map((feature) => (
           <li
             key={feature.title}
             data-animate-card
-            className={`flex flex-col lg:border-l lg:px-10 ${LANDING_CARD_CLASS}`}
+            className={`flex gap-4 ${LANDING_CARD_CLASS}`}
           >
-            <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
               <feature.icon className="size-5" aria-hidden />
             </span>
-            <h3 className="font-heading text-lg font-bold">{feature.title}</h3>
-            <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-              {feature.description}
-            </p>
+            <div>
+              <h3 className="font-heading text-lg font-bold">{feature.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>

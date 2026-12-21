@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import HeroSection from "@/components/services/service-detail-ready-store-v2/HeroSection";
+import { ServiceHero } from "@/components/services/service-hero";
+import { SerpMockup } from "@/components/services/service-detail-seo/seo-visuals";
 import { SeoInnerNavigation, SeoProblem } from "@/components/services/service-detail-seo/Sections";
 import { SEO_CONSULTATION, SEO_FAQ, SEO_HERO, SEO_PAGE_PATH } from "@/config/service-landing/seo";
 import { SITE_METADATA_BASE, ogImageMetadata } from "@/lib/seo/open-graph";
@@ -71,7 +72,7 @@ export default function SeoPage() {
   return (
     <section>
       <SeoJsonLd />
-      <HeroSection hero={SEO_HERO} ctaHref="#consultation" eyebrowAsH1 />
+      <ServiceHero config={SEO_HERO} visual={<SerpMockup highlightYou="top" />} />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <SeoInnerNavigation />
         <SeoProblem />

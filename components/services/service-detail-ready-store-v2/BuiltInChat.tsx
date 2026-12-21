@@ -42,21 +42,28 @@ function OnlineStatusVisual() {
 }
 
 /** Short question → answer exchange with the team. */
-function ConversationVisual() {
+export type SupportExample = { question: string; answer: string };
+
+const DEFAULT_EXAMPLE: SupportExample = {
+  question: "Може ли да сменим снимката на рекламата?",
+  answer: "Готово ✅ Пуснахме я преди 10 минути.",
+};
+
+function ConversationVisual({ example }: { example: SupportExample }) {
   return (
     <div className="w-full max-w-sm space-y-3" aria-hidden>
       <div className="mr-10 rounded-3xl rounded-bl-md bg-muted px-5 py-4 text-base text-foreground">
-        Може ли да сменим снимката на рекламата?
+        {example.question}
       </div>
       <div className="ml-10 rounded-3xl rounded-br-md bg-primary px-5 py-4 text-base font-medium text-primary-foreground">
-        Готово ✅ Пуснахме я преди 10 минути.
+        {example.answer}
       </div>
       <p className="pr-2 text-right text-xs text-muted-foreground">Екипът на DigiStart</p>
     </div>
   );
 }
 
-const BuiltInChat = () => {
+const BuiltInChat = ({ example = DEFAULT_EXAMPLE }: { example?: SupportExample } = {}) => {
   const sectionRef = useRef<HTMLElement>(null);
   useLandingScrollAnimations(sectionRef, { staggerReveal: 0.12, staggerCard: 0.18 });
 
@@ -102,7 +109,7 @@ const BuiltInChat = () => {
           className={`flex flex-col overflow-hidden rounded-2xl border border-black bg-white ${LANDING_CARD_CLASS}`}
         >
           <div className="flex min-h-56 items-center justify-center p-6 sm:min-h-[20rem]">
-            <ConversationVisual />
+            <ConversationVisual example={example} />
           </div>
           <div className="flex flex-1 flex-col px-6 py-8 sm:px-10">
             <h3 className="font-heading text-xl font-bold text-black sm:text-2xl">

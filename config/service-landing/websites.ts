@@ -1,22 +1,24 @@
 import type { FaqItem } from "@/components/ui/faq";
 import type { ServiceBuyConsultationConfig } from "@/components/services/service-buy-consultation-section";
-import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
+import { PenTool, Search, Smartphone } from "lucide-react";
+import type { ServiceHeroConfig } from "@/components/services/service-hero";
 
 export const WEBSITES_PAGE_PATH = "/services/websites";
 
-export const WEBSITES_HERO: ReadyStoreV2HeroConfig = {
+export const WEBSITES_HERO: ServiceHeroConfig = {
   eyebrow: "Изработка на сайт",
   title: "Сайт, който носи клиенти",
   subtitle:
-    "Ние сме софтуерни инженери. Правим бързи сайтове, които казват ясно какво предлагаш и водят към обаждане или запитване. На код или на WordPress, според нуждите ти.",
+    "Ние сме софтуерни инженери. Правим бързи сайтове на код или на WordPress, които водят към обаждане или запитване.",
   includedLabel: "Какво получаваш",
   includedItems: [
-    { title: "Дизайн по поръчка", hint: "Без готови шаблони" },
-    { title: "Бърз и удобен на телефон", hint: "Зарежда бързо навсякъде" },
-    { title: "Готов за Google", hint: "SEO основа от първия ден" },
+    { title: "Дизайн по поръчка", hint: "Без готови шаблони", icon: PenTool },
+    { title: "Бърз и удобен на телефон", hint: "Зарежда бързо навсякъде", icon: Smartphone },
+    { title: "Готов за Google", hint: "SEO основа от първия ден", icon: Search },
   ],
   ctaLabel: "Безплатна консултация",
   ctaHint: "Цената и срокът зависят от проекта. Казваме ги в офертата.",
+  secondaryCta: { label: "Как работим", href: "#process" },
 };
 
 export const WEBSITES_SECTION_NAV = [

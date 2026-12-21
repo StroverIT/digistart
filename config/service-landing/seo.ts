@@ -1,22 +1,24 @@
 import type { FaqItem } from "@/components/ui/faq";
 import type { ServiceBuyConsultationConfig } from "@/components/services/service-buy-consultation-section";
-import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
+import { FileSearch, Gauge, MapPin } from "lucide-react";
+import type { ServiceHeroConfig } from "@/components/services/service-hero";
 
 export const SEO_PAGE_PATH = "/services/seo";
 
-export const SEO_HERO: ReadyStoreV2HeroConfig = {
+export const SEO_HERO: ServiceHeroConfig = {
   eyebrow: "SEO оптимизация",
   title: "Бъди намерен. Бъди избран.",
   subtitle:
     "Клиентите ти вече търсят в Google. Ние правим така, че да намират теб, а не конкуренцията.",
   includedLabel: "Започваме с безплатен одит",
   includedItems: [
-    { title: "Технически одит", hint: "Скорост, индексиране и грешки" },
-    { title: "Ключови думи", hint: "Какво точно търсят клиентите ти" },
-    { title: "Локално SEO", hint: "Google Карти и твоя район" },
+    { title: "Технически одит", hint: "Скорост, индексиране и грешки", icon: Gauge },
+    { title: "Ключови думи", hint: "Какво точно търсят клиентите ти", icon: FileSearch },
+    { title: "Локално SEO", hint: "Google Карти и твоя район", icon: MapPin },
   ],
   ctaLabel: "Безплатен SEO одит",
   ctaHint: "Без ангажимент. Отговаряме в рамките на деня.",
+  secondaryCta: { label: "Какво включва", href: "#benefits" },
 };
 
 export const SEO_SECTION_NAV = [

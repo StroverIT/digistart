@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import HeroSection from "@/components/services/service-detail-ready-store-v2/HeroSection";
+import { ServiceHero } from "@/components/services/service-hero";
+import { SiteMockup } from "@/components/services/service-detail-websites/website-visuals";
 import {
   WebsitesInnerNavigation,
   WebsitesProblem,
@@ -79,12 +80,17 @@ export default function WebsitesPage() {
   return (
     <section>
       <WebsitesJsonLd />
-      <HeroSection hero={WEBSITES_HERO} ctaHref="#consultation" eyebrowAsH1 />
+      <ServiceHero config={WEBSITES_HERO} visual={<SiteMockup variant="after" />} />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <WebsitesInnerNavigation />
         <WebsitesProblem />
         <WebsitesBenefits />
-        <BuiltInChat />
+        <BuiltInChat
+          example={{
+            question: "Може ли да сменим текста на началната страница?",
+            answer: "Готово ✅ Сменихме го преди 10 минути.",
+          }}
+        />
         <WebsitesProcess />
       </div>
 

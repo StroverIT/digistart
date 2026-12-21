@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import HeroSection from "@/components/services/service-detail-ready-store-v2/HeroSection";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
+import { ServiceHero } from "@/components/services/service-hero";
+import { ServiceCtaBand } from "@/components/services/service-cta-band";
+import {
+  PlatformsStrip,
+  StoreHeroVisual,
+} from "@/components/services/service-detail-ready-store-v2/store-hero-visual";
 import { ONLINE_STORE_CONSULTATION } from "@/config/service-landing/online-store";
 import {
   CUSTOM_STORE_BENEFITS_TITLE,
@@ -55,15 +61,25 @@ export const metadata: Metadata = {
 export default function OnlineStorePage() {
   return (
     <section>
-      <HeroSection hero={CUSTOM_STORE_HERO} ctaHref="#consultation" eyebrowAsH1 />
+      <ServiceHero config={CUSTOM_STORE_HERO} visual={<StoreHeroVisual />} footer={<PlatformsStrip />} />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <InnerNavigation items={CUSTOM_STORE_SECTION_NAV} />
         <Platforms />
-        <Benefits title={CUSTOM_STORE_BENEFITS_TITLE} />
-        <BuiltInChat />
-        <MarketingTools />
-        <AdminPanel ctaHref="#consultation" />
         <RealShop />
+        <ServiceCtaBand
+          title="Искаш магазин, който продава така?"
+          description="Разкажи ни какво продаваш. След безплатната консултация получаваш ясна оферта с цена и срок, без скрити такси."
+        />
+        <Benefits title={CUSTOM_STORE_BENEFITS_TITLE} />
+        <AdminPanel ctaHref="#consultation" ctaLabel="Безплатна консултация" />
+        <MarketingTools />
+        <BuiltInChat
+          example={{
+            question: "Може ли да добавим нов размер на продукт?",
+            answer: "Готово ✅ Добавихме го преди 10 минути.",
+          }}
+        />
       </div>
 
       <ServiceBuyConsultationFormSection consultation={ONLINE_STORE_CONSULTATION} />

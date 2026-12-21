@@ -54,7 +54,12 @@ export default function SocialMediaPage() {
         <InnerNavigation />
         <PasSection />
         <Benefits />
-        <BuiltInChat />
+        <BuiltInChat
+          example={{
+            question: "Може ли да пуснем пост за намалението?",
+            answer: "Готово ✅ Публикувахме го преди 10 минути.",
+          }}
+        />
         <ContentIncludes />
         <CaseStudy />
       </div>

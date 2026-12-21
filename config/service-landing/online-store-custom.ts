@@ -1,30 +1,32 @@
 import type { FaqItem } from "@/components/ui/faq";
-import type { ReadyStoreV2HeroConfig } from "@/config/service-funnels/types";
+import { Code2, PackageCheck, PenTool } from "lucide-react";
+import type { ServiceHeroConfig } from "@/components/services/service-hero";
 
 /** Content for /services/online-store: custom-built stores (code or platform). */
 
-export const CUSTOM_STORE_HERO: ReadyStoreV2HeroConfig = {
+export const CUSTOM_STORE_HERO: ServiceHeroConfig = {
   eyebrow: "Изработка на онлайн магазин",
   title: "Онлайн магазин, направен за твоя бизнес",
   subtitle:
-    "Ние сме софтуерни инженери. Пишем магазина на код или го изграждаме на WordPress, WooCommerce, Shopify или Magento. Инструментът зависи от това какво продаваш.",
+    "Ние сме софтуерни инженери. Изграждаме магазина на код или на WordPress, Shopify и Magento, според това какво продаваш.",
   includedLabel: "Какво получаваш",
   includedItems: [
-    { title: "Изцяло по поръчка", hint: "Без готови шаблони" },
-    { title: "Правилната технология", hint: "Код, WooCommerce, Shopify, Magento" },
-    { title: "Готов за продажби", hint: "Плащания, куриери и проследяване" },
+    { title: "Изцяло по поръчка", hint: "Без готови шаблони", icon: PenTool },
+    { title: "Код или платформа", hint: "Избираме според бизнеса ти", icon: Code2 },
+    { title: "Готов за продажби", hint: "Плащания, куриери и проследяване", icon: PackageCheck },
   ],
   ctaLabel: "Безплатна консултация",
   ctaHint: "Цената и срокът зависят от проекта. Казваме ги в офертата.",
+  secondaryCta: { label: "Виж пример", href: "#real-shop" },
 };
 
 export const CUSTOM_STORE_SECTION_NAV = [
   { id: "platforms", label: "платформи" },
-  { id: "benefits", label: "какво включва" },
-  { id: "support", label: "помощ" },
-  { id: "marketing", label: "маркетинг" },
-  { id: "admin", label: "табло" },
   { id: "real-shop", label: "пример" },
+  { id: "benefits", label: "какво включва" },
+  { id: "admin", label: "табло" },
+  { id: "marketing", label: "маркетинг" },
+  { id: "support", label: "помощ" },
 ] as const;
 
 export const CUSTOM_STORE_BENEFITS_TITLE = "Всичко, от което магазинът ти има нужда, за да продава";

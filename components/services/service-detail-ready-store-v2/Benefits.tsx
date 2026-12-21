@@ -11,7 +11,8 @@ import { useLandingScrollAnimations } from "./use-landing-scroll-animations";
 const benefits = [
   {
     title: "Онлайн плащания",
-    description: "Клиентите ти имат възможност да плащат с абсолютно всичко което пожелаеш",
+    description:
+      "Карта, Apple Pay, Google Pay, PayPal или наложен платеж, според това какво предпочитат клиентите ти.",
     image: "/benefits/онлайн-плащания.webp",
   },
   {

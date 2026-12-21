@@ -1,18 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { Clock3 } from "lucide-react";
 import ConsultationBookingForm from "@/components/consultation/consultation-booking-form";
 import { Price } from "@/components/ui/price";
 import { LANDING_REVEAL_CLASS } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
 import { useSectionScrollAnimations } from "@/components/services/service-pas-landing/use-section-scroll-animations";
-import {
-  SITE_LOGO_HEIGHT,
-  SITE_LOGO_SIZES,
-  SITE_LOGO_SRC,
-  SITE_LOGO_WIDTH,
-} from "@/lib/site-brand";
 import { cn } from "@/lib/utils";
 
 type BookingFormProps = {
@@ -91,26 +84,7 @@ export function BookingForm({
         <div className="relative grid gap-10 p-6 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:items-stretch lg:p-12">
           <div className="flex min-h-full flex-col">
             <div className="flex flex-1 flex-col px-5 py-2 md:px-6 lg:px-8">
-              <div className="flex flex-col items-center">
-                <div
-                  data-animate-reveal={animateReveals ? "" : undefined}
-                  className={cn(
-                    "flex h-20 w-20 items-center justify-center rounded-2xl bg-card shadow-lg ring-1 ring-border/60",
-                    revealClass,
-                  )}
-                >
-                  <Image
-                    src={SITE_LOGO_SRC}
-                    alt="DigiStart logo"
-                    width={SITE_LOGO_WIDTH}
-                    height={SITE_LOGO_HEIGHT}
-                    sizes={SITE_LOGO_SIZES}
-                    className="h-14 w-auto"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col gap-5">
+              <div className="flex flex-col gap-5">
                 <p
                   data-animate-reveal={animateReveals ? "" : undefined}
                   className={cn(
