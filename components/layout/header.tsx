@@ -1,7 +1,7 @@
 "use client";
 
 import TransitionLink from "@/components/transitions/TransitionLink";
-import { useState, useEffect, useRef, useCallback, useLayoutEffect } from "react";
+import { useState, useEffect, useRef, useCallback, useLayoutEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -160,7 +160,7 @@ function DesktopMoreMenu({
   }, [pathname]);
 
   const itemClass =
-    "block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/15";
+    "group/item block px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent";
 
   return (
     <div ref={rootRef} className="relative">
@@ -170,10 +170,10 @@ function DesktopMoreMenu({
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
         className={cn(
-          "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition-colors xl:px-2.5",
+          "inline-flex items-center gap-1 whitespace-nowrap px-2 py-1.5 text-sm font-medium transition-colors duration-300 xl:px-2.5 relative after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out xl:after:inset-x-2.5",
           isActive || open
-            ? "bg-primary/25 text-accent"
-            : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+            ? "text-accent after:scale-x-100"
+            : "text-muted-foreground after:scale-x-0 hover:text-foreground hover:after:scale-x-100",
         )}
       >
         Още
@@ -190,9 +190,9 @@ function DesktopMoreMenu({
               href={link.href}
               role="menuitem"
               aria-current={isPathActive(pathname, link.paths) ? "page" : undefined}
-              className={cn(itemClass, isPathActive(pathname, link.paths) && "bg-primary/25 text-accent")}
+              className={cn(itemClass, isPathActive(pathname, link.paths) && "text-accent")}
             >
-              {link.label}
+              <MenuItemLabel active={isPathActive(pathname, link.paths)}>{link.label}</MenuItemLabel>
             </TransitionLink>
           ))}
           <div className="my-2 border-t border-border" />
@@ -200,7 +200,7 @@ function DesktopMoreMenu({
             <>
               {isCustomer ? (
                 <TransitionLink href="/user" role="menuitem" className={itemClass}>
-                  Моят панел
+                  <MenuItemLabel>Моят панел</MenuItemLabel>
                 </TransitionLink>
               ) : null}
               <button
@@ -209,17 +209,30 @@ function DesktopMoreMenu({
                 className={cn(itemClass, "w-full text-left")}
                 onClick={() => void signOut({ callbackUrl: "/" })}
               >
-                Изход
+                <MenuItemLabel>Изход</MenuItemLabel>
               </button>
             </>
           ) : (
             <TransitionLink href="/sign-in" role="menuitem" className={itemClass}>
-              Вход
+              <MenuItemLabel>Вход</MenuItemLabel>
             </TransitionLink>
           )}
         </div>
       ) : null}
     </div>
+  );
+}
+
+function MenuItemLabel({ children, active = false }: { children: ReactNode; active?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "relative inline-block after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out",
+        active ? "after:scale-x-100" : "after:scale-x-0 group-hover/item:after:scale-x-100 group-focus-visible/item:after:scale-x-100",
+      )}
+    >
+      {children}
+    </span>
   );
 }
 
@@ -576,10 +589,10 @@ export function Header() {
                           href={link.href}
                           aria-current={isActive ? "page" : undefined}
                           className={cn(
-                            "inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition-colors xl:px-2.5",
+                            "inline-flex items-center whitespace-nowrap px-2 py-1.5 text-sm font-medium transition-colors duration-300 xl:px-2.5 relative after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out xl:after:inset-x-2.5",
                             isActive
-                              ? "bg-primary/25 text-accent"
-                              : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+                              ? "text-accent after:scale-x-100"
+                              : "text-muted-foreground after:scale-x-0 hover:text-foreground hover:after:scale-x-100",
                           )}
                         >
                           {link.label}

@@ -95,18 +95,18 @@ export default async function GoogleThankYouPage({
     <div className="bg-linear-to-b from-white via-background to-primary/30">
       <main className="mx-auto w-full max-w-[1100px] px-4 pb-16 pt-20 sm:px-6 md:px-10 md:pb-24 md:pt-28">
         {/* Confirmation + next steps (kept compact so the services are visible) */}
-        <section className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)] sm:gap-5 sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)] sm:p-6 lg:rounded-3xl lg:p-10">
           <div className="min-w-0 flex-1">
-            <h1 className={cn(LANDING_HEADING_CLASS, "text-xl leading-tight sm:text-2xl")}>
+            <h1 className={cn(LANDING_HEADING_CLASS, "text-xl leading-tight sm:text-2xl lg:text-4xl")}>
               Благодарим! {message.title}
             </h1>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground sm:text-base lg:mt-3 lg:text-lg">
               {message.description}
             </p>
-            <ol className="mt-3 grid gap-1.5 md:grid-cols-3 md:gap-4">
+            <ol className="mt-3 grid gap-1.5 md:grid-cols-3 md:gap-4 lg:mt-8 lg:gap-8">
               {message.steps.map((step, index) => (
-                <li key={step} className="flex gap-2 text-sm leading-snug text-foreground">
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-accent-foreground">
+                <li key={step} className="flex gap-2 text-sm leading-snug text-foreground lg:gap-3 lg:text-base lg:leading-relaxed">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-accent-foreground lg:size-8 lg:text-sm">
                     {index + 1}
                   </span>
                   {step}
