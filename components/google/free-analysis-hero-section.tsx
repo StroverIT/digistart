@@ -78,7 +78,7 @@ export function FreeAnalysisHeroSection() {
         <HeroVideo
           videoId="0WO_NNJefIA"
           title="Безплатен Google анализ"
-          thumbnailSrc="/video-thumbnail.png"
+          thumbnailSrc="/video-thumbnail.webp"
           muteOnPlay
         />
       </div>

@@ -150,7 +150,7 @@ export function ThreeFreeTipsHeroSection() {
         <HeroVideo
           videoId="ZP2hyyjgenI"
           title="3 безплатни съвета за по-високо класиране в Google"
-          thumbnailSrc="/video-thumbnail.png"
+          thumbnailSrc="/video-thumbnail.webp"
           muteOnPlay
         />
       </div>

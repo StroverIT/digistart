@@ -57,7 +57,7 @@ export function Analysis3TipsHeroSection() {
         <HeroVideo
           videoId="_yCuk-GYlzo"
           title="Безплатен анализ: 3 неща за по-високо класиране в Google"
-          thumbnailSrc="/video-thumbnail.png"
+          thumbnailSrc="/video-thumbnail.webp"
           muteOnPlay
         />
       </div>

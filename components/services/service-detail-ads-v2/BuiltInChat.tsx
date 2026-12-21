@@ -32,7 +32,7 @@ const BuiltInChat = () => {
           <div className="relative flex items-center justify-center p-6">
             <div className="relative h-56 w-full sm:h-80">
               <Image
-                src="/people/emil.png"
+                src="/people/emil.webp"
                 alt="Екип за поддръжка на реклами"
                 fill
                 className="object-contain"
@@ -57,7 +57,7 @@ const BuiltInChat = () => {
           <div className="relative flex items-center justify-center p-6">
             <div className="relative h-56 w-full sm:h-80">
               <Image
-                src="/people/nia.png"
+                src="/people/nia.webp"
                 alt="Консултация за Google и Meta реклами"
                 fill
                 className="object-contain"

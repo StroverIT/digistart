@@ -147,7 +147,7 @@ const MarketingTools = () => {
           <ImageRightCard
             title="Пазим магазина в движение"
             description="Не плащаш просто за рекламна кампания. Плащаш за стратегия, намиране на нови клиенти и подтикване на сегашните да купят пак."
-            image="/services/ads/marketing-tools/movement.png"
+            image="/services/ads/marketing-tools/movement.webp"
           />
         </li>
 
@@ -169,7 +169,7 @@ const MarketingTools = () => {
           <ImageRightCard
             title="Избираме правилния канал"
             description="Google за търсене на продукти. Meta за откриване, връщане и импулсни покупки."
-            image="/services/ads/marketing-tools/right-channel.png"
+            image="/services/ads/marketing-tools/right-channel.webp"
           />
         </li>
 
@@ -180,7 +180,7 @@ const MarketingTools = () => {
           <ImageLeftCard
             title="Засилваме продаващите продукти"
             description="Следим кои артикули носят поръчки и местим бюджета натам."
-            image="/services/ads/marketing-tools/boosting.png"
+            image="/services/ads/marketing-tools/boosting.webp"
           />
         </li>
       </ul>

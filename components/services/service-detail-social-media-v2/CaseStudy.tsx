@@ -46,7 +46,7 @@ const CaseStudy = ({ compact = false }: CaseStudyProps) => {
           className={`relative order-2 w-full min-h-80 sm:min-h-96 lg:min-h-[32rem] xl:min-h-[36rem] lg:order-1 ${LANDING_CARD_CLASS}`}
         >
           <Image
-            src="/what-we-offer/restyled-mock-up.png"
+            src="/what-we-offer/restyled-mock-up.webp"
             alt="Restyled - Instagram витрина преди и след"
             fill
             className="object-contain object-center"

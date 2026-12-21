@@ -17,18 +17,18 @@ const benefits = [
     title: "Повече нови клиенти от Meta и Google",
     description:
       "Показваме магазина на хора, които още не те познават, но търсят или биха купили такъв артикул.",
-    image: "/services/ads/benefits/shop-1.png",
+    image: "/services/ads/benefits/shop-1.webp",
   },
   {
     title: "Повече видимост в каталога и търсенето",
     description:
       "В Google Shopping продуктите излизат с цена и снимка точно когато някой сравнява или търси подобни артикули.",
-    image: "/services/ads/benefits/visibility.png",
+    image: "/services/ads/benefits/visibility.webp",
   },
   {
     title: "Повече бюджет към печелившите артикули",
     description: "Спираме слабите реклами и засилваме продуктите, които носят поръчки.",
-    image: "/services/ads/benefits/budget.png",
+    image: "/services/ads/benefits/budget.webp",
   },
 ] as const;
 

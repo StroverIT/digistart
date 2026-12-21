@@ -18,21 +18,21 @@ const PAS_ITEMS = [
     title: "Разчиташ на минувачи и препоръки",
     description:
       "Имаш страхотен продукт или услуга, но когато някой чуе за теб и те потърси в Google или на картата, не намира нищо, или по-лошо – попада на объркваща и стара информация.",
-    image: "/services/google-business/pas/recomendations.png",
+    image: "/services/google-business/pas/recomendations.webp",
     imageFirst: false,
   },
   {
     title: "Губиш сигурни клиенти, защото си невидим",
     description:
       "Добрият продукт и локацията вече не са достатъчни. 78% от локалните мобилни търсения водят до действие в рамките на същия ден. Ако нямаш официален профил със снимки, работно време и отзиви, клиентът приема покупката за рискова. Докато ти разчиташ на случайни минувачи, конкурентите ти с по-добра дигитална следа обират хората, които активно търсят точно това, което ти предлагаш.",
-    image: "/services/google-business/pas/invisible.png",
+    image: "/services/google-business/pas/invisible.webp",
     imageFirst: true,
   },
   {
     title: "Дигитализираме твоята витрина и доверието",
     description:
       "Създаваме безупречен Google Business профил, който излиза първи при локално търсене. Ние поемаме черната работа онлайн, за да можеш ти да обслужваш хората в обекта си.",
-    image: "/services/google-business/pas/trust.png",
+    image: "/services/google-business/pas/trust.webp",
     imageFirst: false,
   },
 ] as const;

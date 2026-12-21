@@ -33,7 +33,7 @@ export const CLIENT_LOGOS: readonly TClientLogo[] = [
   {
     name: "GiftBg.com",
     description: "онлайн магазин за подаръци, София",
-    src: "/clients/giftbg.png",
+    src: "/clients/giftbg.webp",
     width: 354,
     height: 130,
   },
@@ -47,7 +47,7 @@ export const CLIENT_LOGOS: readonly TClientLogo[] = [
   {
     name: "Алгорис",
     description: "учебен център, София",
-    src: "/clients/algoris.png",
+    src: "/clients/algoris.webp",
     width: 1024,
     height: 361,
   },
@@ -69,7 +69,7 @@ export const CLIENT_LOGOS: readonly TClientLogo[] = [
   },
   {
     name: "Discount Airbags",
-    src: "/clients/discount-airbags.png",
+    src: "/clients/discount-airbags.webp",
     width: 300,
     height: 41,
   },

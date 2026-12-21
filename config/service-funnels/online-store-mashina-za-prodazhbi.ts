@@ -5,8 +5,8 @@ import type {
   ServiceFunnelWhoIsItFor,
 } from "@/config/service-funnels/types";
 
-const PAS_PROBLEM_IMAGE = "/funnel/online-store/start-selling-online/problem.png";
-const PAS_AGITATE_IMAGE = "/funnel/online-store/start-selling-online/agitate.png";
+const PAS_PROBLEM_IMAGE = "/funnel/online-store/start-selling-online/problem.webp";
+const PAS_AGITATE_IMAGE = "/funnel/online-store/start-selling-online/agitate.webp";
 
 const MASHINA_WHO_IS_IT_FOR: ServiceFunnelWhoIsItFor = {
   title: "Какво предлагаме",
@@ -64,7 +64,7 @@ const MASHINA_SHARED = {
       provider: "youtube" as const,
       youtubeId: "nefQSJ6FRxA",
       title: "DigiStart – Денонощна машина за продажби",
-      thumbnailSrc: "/funnel/ако-не-ти-се-чеете(1080-1920).png",
+      thumbnailSrc: "/funnel/ако-не-ти-се-чеете(1080-1920).webp",
       format: "short" as const,
     },
   },

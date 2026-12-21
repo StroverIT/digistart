@@ -49,7 +49,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Осигуряваме пълно постоянство и пазим профила ти в движение. Витрината ти се обновява редовно, което показва на клиентите, че бизнесът ти е жив, активен и могат да ти се доверят.",
     layout: "image-bottom" as const,
-    image: "/services/social-media/business/active.png",
+    image: "/services/social-media/business/active.webp",
     imageWidth: 938,
     imageHeight: 938,
     gridArea: "consistency",
@@ -70,7 +70,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Спираш да се чудиш какво да напишеш под снимката. Създаваме ангажиращи описания, които винаги завършват с ясно упътване къде клиентът да кликне, за да разгледа или да поръча.",
     layout: "image-right" as const,
-    image: "/services/social-media/business/cta.png",
+    image: "/services/social-media/business/cta.webp",
     imageWidth: 938,
     imageHeight: 938,
     gridArea: "cta",
@@ -82,7 +82,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Зад всеки проект в DigiStart стои реален човек, когото го е грижа за твоя бизнес, а не безличен AI. Не използваме роботизиран език и изтъркани шаблони, а говорим на клиентите ти по човешки, градейки реално доверие.",
     layout: "image-left" as const,
-    image: "/services/social-media/business/ai.png",
+    image: "/services/social-media/business/ai.webp",
     imageWidth: 1250,
     imageHeight: 625,
     gridArea: "human",

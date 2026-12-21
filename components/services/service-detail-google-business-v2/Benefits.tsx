@@ -49,7 +49,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Настройваме процеси за лесно събиране на ревюта. Когато новите клиенти видят висок рейтинг и доволни мнения, те избират теб пред конкуренцията, без да се замислят.",
     layout: "image-bottom" as const,
-    image: "/services/google-business/benefits/trust.png",
+    image: "/services/google-business/benefits/trust.webp",
     imageWidth: 640,
     imageHeight: 480,
     gridArea: "reviews",
@@ -70,7 +70,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Слагаме край на изгубените клиенти, които идват пред затворена врата. Въвеждаме точно работно време, почивни дни за празниците, точен адрес и телефон за резервации или въпроси.",
     layout: "image-right" as const,
-    image: "/services/google-business/benefits/latest-information.png",
+    image: "/services/google-business/benefits/latest-information.webp",
     imageWidth: 800,
     imageHeight: 640,
     gridArea: "info",
@@ -82,7 +82,7 @@ const HOW_WE_HELP_BLOCKS = [
     description:
       "Ти си експерт в твоята сфера, а ние в нашата. Поемаме целия процес по изграждането на профила, за да можеш ти да вложиш енергията си в посрещането на новите клиенти в обекта.",
     layout: "image-left" as const,
-    image: "/services/google-business/benefits/time.png",
+    image: "/services/google-business/benefits/time.webp",
     imageWidth: 960,
     imageHeight: 540,
     gridArea: "time",

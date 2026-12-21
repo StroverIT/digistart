@@ -15,28 +15,28 @@ import { useCreativesAnimations } from "@/components/services/service-detail-ads
 
 const FEATURED_CREATIVES = [
   {
-    src: "/ads/searching.png",
+    src: "/ads/searching.webp",
     alt: "Клиентите намират продуктите ти",
     label: "Клиентите намират продуктите",
     description:
       "Search и Shopping реклами показват артикулите ти, когато някой активно търси подобни продукти в Google.",
   },
   {
-    src: "/ads/catalog.png",
+    src: "/ads/catalog.webp",
     alt: "Каталогът ти се вижда ясно",
     label: "Каталогът ти се вижда",
     description:
       "Dynamic ads изваждат целия каталог във Facebook и Instagram – всеки продукт с цена и снимка.",
   },
   {
-    src: "/ads/remembering.png",
+    src: "/ads/remembering.webp",
     alt: "Хората запомнят артикулите",
     label: "Хората запомнят артикулите",
     description:
       "Retargeting напомня на посетителите артикулите, които разгледаха, но не купиха.",
   },
   {
-    src: "/ads/returning-back-to-cart.png",
+    src: "/ads/returning-back-to-cart.webp",
     alt: "Връщаме изоставените колички",
     label: "Връщаме изоставените колички",
     description:

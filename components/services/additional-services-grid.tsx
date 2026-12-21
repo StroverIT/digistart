@@ -5,11 +5,11 @@ import { additionalServicePrompts } from "@/lib/cart/additional-services";
 import type { Service } from "@/lib/types";
 
 const serviceStickerMap: Record<string, string> = {
-  "ai-automation": "/stickers/social-media.png",
-  "ready-store": "/stickers/online-shop.png",
-  "google-business": "/stickers/my-business.png",
-  "social-media": "/stickers/social-media.png",
-  ads: "/stickers/social-media.png",
+  "ai-automation": "/stickers/social-media.webp",
+  "ready-store": "/stickers/online-shop.webp",
+  "google-business": "/stickers/my-business.webp",
+  "social-media": "/stickers/social-media.webp",
+  ads: "/stickers/social-media.webp",
 };
 
 function visibleAdditionalServices(services: Service[]) {

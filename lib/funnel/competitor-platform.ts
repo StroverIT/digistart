@@ -30,10 +30,10 @@ export const COMPETITOR_PLATFORM_OPTIONS: Array<{
   label: string;
   logoSrc?: string;
 }> = [
-  { id: "shopify", label: "Shopify", logoSrc: "/competitors-logo/shopify.png" },
+  { id: "shopify", label: "Shopify", logoSrc: "/competitors-logo/shopify.webp" },
   { id: "woocommerce", label: "WooCommerce", logoSrc: "/competitors-logo/woocommerce.svg" },
-  { id: "wordpress", label: "WordPress", logoSrc: "/competitors-logo/wordpress.jpg" },
-  { id: "cloudcart", label: "CloudCart", logoSrc: "/competitors-logo/cloudcart.png" },
+  { id: "wordpress", label: "WordPress", logoSrc: "/competitors-logo/wordpress.webp" },
+  { id: "cloudcart", label: "CloudCart", logoSrc: "/competitors-logo/cloudcart.webp" },
   { id: "other", label: "Други" },
 ];
 

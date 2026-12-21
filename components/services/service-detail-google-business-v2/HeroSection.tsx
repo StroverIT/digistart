@@ -37,7 +37,7 @@ const HeroSection = () => {
           <HeroVideo
             videoId="8t4u-QhVE60"
             title="Единствените две неща, които трябва да знаете за маркетинга"
-            thumbnailSrc="/video-thumbnail.png"
+            thumbnailSrc="/video-thumbnail.webp"
             muteOnPlay
           />
         </div>

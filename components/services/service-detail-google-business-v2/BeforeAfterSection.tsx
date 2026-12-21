@@ -128,7 +128,7 @@ function RankMap({ mode }: { mode: ViewMode }) {
       )}
     >
       <Image
-        src="/services/google-business/sofia-rank-map.png"
+        src="/services/google-business/sofia-rank-map.webp"
         alt="Карта на София с локални позиции в Google"
         fill
         className="object-cover"

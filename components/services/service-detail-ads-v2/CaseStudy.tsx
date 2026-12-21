@@ -37,7 +37,7 @@ const CaseStudy = () => {
           className={`relative order-2 aspect-[4/3] w-full lg:order-1 ${LANDING_CARD_CLASS}`}
         >
           <Image
-            src="/what-we-offer/restyled-mock-up.png"
+            src="/what-we-offer/restyled-mock-up.webp"
             alt="Restyled - онлайн магазин с реклами"
             fill
             className="object-contain p-4"

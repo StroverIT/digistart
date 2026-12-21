@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * data or invented results.
  */
 
-function Frame({ className, children }: { className?: string; children: React.ReactNode }) {
+export function Frame({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     <div
       className={cn(
@@ -20,7 +20,7 @@ function Frame({ className, children }: { className?: string; children: React.Re
   );
 }
 
-function Window({ className, children }: { className?: string; children: React.ReactNode }) {
+export function Window({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     <div
       className={cn(
@@ -178,7 +178,7 @@ export function LocalPackMockup() {
     <Frame>
       <Window>
         <div
-          className="relative h-32 bg-[url('/services/google-business/sofia-rank-map.png')] bg-cover bg-center sm:h-40"
+          className="relative h-32 bg-[url('/services/google-business/sofia-rank-map.webp')] bg-cover bg-center sm:h-40"
           aria-hidden
         >
           <MapPin className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-full fill-primary text-accent" />

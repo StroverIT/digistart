@@ -40,7 +40,7 @@ export const ONLINE_STORE_START_SELLING_FUNNEL: ServiceFunnelDefinition = {
       provider: "google-drive",
       fileId: "1VeV2RJqhtWhxzY7iOZc6RGY9big9aflY",
       title: "DigiStart – Започни да продаваш онлайн",
-      thumbnailSrc: "/dont-read-thumbnail.png",
+      thumbnailSrc: "/dont-read-thumbnail.webp",
       format: "short",
     },
   },
@@ -54,7 +54,7 @@ export const ONLINE_STORE_START_SELLING_FUNNEL: ServiceFunnelDefinition = {
         title: "За да продаваш онлайн, трябва да разбираш от дизайн, маркетинг и техника",
         description:
           "Искаш собствен магазин, но не знаеш откъде да започнеш – платформа, плащания, куриери, реклами. Всичко изглежда сложно и скъпо, още преди първата поръчка.",
-        image: "/funnel/online-store/start-selling-online/problem.png",
+        image: "/funnel/online-store/start-selling-online/problem.webp",
         imageFirst: false,
       },
       {
@@ -62,7 +62,7 @@ export const ONLINE_STORE_START_SELLING_FUNNEL: ServiceFunnelDefinition = {
         title: "Докато чакаш, някой друг вече продава",
         description:
           "В твоята ниша вече има хора с онлайн магазин. Всяка седмица без действие е клиент, който отива при тях. Печели този, който е първи – не задължително този с най-добрата идея.",
-        image: "/funnel/online-store/start-selling-online/agitate.png",
+        image: "/funnel/online-store/start-selling-online/agitate.webp",
         imageFirst: true,
       },
       {
@@ -70,7 +70,7 @@ export const ONLINE_STORE_START_SELLING_FUNNEL: ServiceFunnelDefinition = {
         title: "Ние правим всичко техническо – ти се фокусираш върху продукта",
         description:
           "Създаваме и поддържаме магазина ти – дизайн, плащания, доставка, реклами.\n\nИмаш интегриран чат с нас: не те пускаме сами, следим как върви и даваме обратна връзка, за да продаваш по-добре.",
-        image: "/funnel/online-store/start-selling-online/solution.png",
+        image: "/funnel/online-store/start-selling-online/solution.webp",
         imageFirst: false,
       },
     ],

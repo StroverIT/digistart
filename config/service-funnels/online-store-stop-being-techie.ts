@@ -79,7 +79,7 @@ export const ONLINE_STORE_STOP_BEING_TECHIE_FUNNEL: ServiceFunnelDefinition = {
             "С Shopify, WooCommerce, CloudCart и WordPress ставаш дизайнер, програмист и IT поддръжка",
           description:
             "Плъгини, теми, актуализации, плащания, куриери, скорост на сайта – всичко е на теб. Един проблем с касата или доставката и продажбите спират, докато ти ровиш в настройки.",
-          image: "/funnel/online-store/start-selling-online/problem.png",
+          image: "/funnel/online-store/start-selling-online/problem.webp",
           imageFirst: false,
         },
         {
@@ -87,7 +87,7 @@ export const ONLINE_STORE_STOP_BEING_TECHIE_FUNNEL: ServiceFunnelDefinition = {
           title: "Докато оправяш платформата, конкурентите взимат клиентите ти",
           description:
             "Всяка седмица без работеща система е поръчки, изгубени в чат. Клиентът не чака да оправиш WooCommerce или да намериш правилния Shopify app – просто купува от другаде.",
-          image: "/funnel/online-store/start-selling-online/agitate.png",
+          image: "/funnel/online-store/start-selling-online/agitate.webp",
           imageFirst: true,
         },
         {
@@ -95,7 +95,7 @@ export const ONLINE_STORE_STOP_BEING_TECHIE_FUNNEL: ServiceFunnelDefinition = {
           title: "Ние поемаме техническото – ти качваш продукти и изпращаш",
           description:
             "Безплатна миграция от Shopify, WooCommerce, WordPress и CloudCart. Адаптираме магазина, плащанията и доставката – ти имаш човек на линия всеки ден от 9:00 до 22:00.\n\nАко липсва нещо, го добавяме. Твоята работа е да продаваш.",
-          image: "/funnel/online-store/start-selling-online/solution.png",
+          image: "/funnel/online-store/start-selling-online/solution.webp",
           imageFirst: false,
         },
       ],

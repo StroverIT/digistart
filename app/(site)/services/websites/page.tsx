@@ -1,110 +1,95 @@
 import type { Metadata } from "next";
-import { Gauge, LayoutTemplate, MousePointerClick, Search, ShieldCheck, Smartphone } from "lucide-react";
-import { SimpleServicePage } from "@/components/services/simple-service-page";
-import { ogImageMetadata } from "@/lib/seo/open-graph";
+import dynamic from "next/dynamic";
+import HeroSection from "@/components/services/service-detail-ready-store-v2/HeroSection";
+import {
+  WebsitesInnerNavigation,
+  WebsitesProblem,
+} from "@/components/services/service-detail-websites/Sections";
+import {
+  WEBSITES_CONSULTATION,
+  WEBSITES_FAQ,
+  WEBSITES_HERO,
+  WEBSITES_PAGE_PATH,
+} from "@/config/service-landing/websites";
+import { SITE_METADATA_BASE, ogImageMetadata } from "@/lib/seo/open-graph";
+import { siteContact } from "@/lib/site-contact";
+
+const WebsitesBenefits = dynamic(
+  () => import("@/components/services/service-detail-websites/Benefits"),
+);
+const BuiltInChat = dynamic(
+  () => import("@/components/services/service-detail-ready-store-v2/BuiltInChat"),
+);
+const WebsitesProcess = dynamic(() =>
+  import("@/components/services/service-detail-websites/Sections").then((mod) => ({
+    default: mod.WebsitesProcess,
+  })),
+);
+const PasFaqSection = dynamic(() =>
+  import("@/components/services/service-pas-landing/faq-section").then((mod) => ({
+    default: mod.PasFaqSection,
+  })),
+);
+const ServiceBuyConsultationFormSection = dynamic(() =>
+  import("@/components/services/service-buy-consultation-section").then((mod) => ({
+    default: mod.ServiceBuyConsultationFormSection,
+  })),
+);
 
 export const metadata: Metadata = {
   title: "Изработка на уебсайтове в София",
   description:
-    "Изработка на бързи и модерни уебсайтове за фирми: дизайн, адаптивна версия за телефон, SEO основа и форма за запитвания. Безплатна консултация от DigiStart.",
-  alternates: { canonical: "/services/websites" },
+    "Изработка на бързи сайтове по поръчка: дизайн, версия за телефон, SEO основа и форми за запитвания. На код или на WordPress. Безплатна консултация от DigiStart.",
+  alternates: { canonical: WEBSITES_PAGE_PATH },
   ...ogImageMetadata("generic", "DigiStart – Изработка на уебсайтове"),
 };
 
+function WebsitesJsonLd() {
+  const siteUrl = SITE_METADATA_BASE.origin;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Изработка на уебсайтове",
+      serviceType: "Изработка на уебсайтове",
+      url: `${siteUrl}${WEBSITES_PAGE_PATH}`,
+      description: metadata.description,
+      areaServed: { "@type": "City", name: siteContact.areaServed },
+      provider: { "@id": `${siteUrl}/#localbusiness` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: WEBSITES_FAQ.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ];
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
 export default function WebsitesPage() {
   return (
-    <SimpleServicePage
-      path="/services/websites"
-      serviceName="Изработка на уебсайтове"
-      analyticsCtaId="websites_booking_submit"
-      eyebrow="Изработка на сайтове · София"
-      title="Уебсайт, който носи запитвания, а не просто изглежда добре"
-      intro="Правим бързи и ясни сайтове за фирми и услуги, с които клиентът разбира какво предлагаш и как да се свърже с теб. Всеки сайт е готов за Google, за реклами и за телефон от първия ден."
-      features={[
-        {
-          title: "Дизайн за твоя бизнес",
-          description:
-            "Структура и текстове, които водят посетителя към обаждане или запитване, а не готов шаблон със сменено лого.",
-          icon: LayoutTemplate,
-        },
-        {
-          title: "Удобен на телефон",
-          description:
-            "Повечето посетители идват от телефон, затова сайтът се проектира първо за мобилни устройства.",
-          icon: Smartphone,
-        },
-        {
-          title: "Бързо зареждане",
-          description:
-            "Оптимизирани снимки и код, за да се отваря бързо. Бавният сайт губи посетители и позиции в Google.",
-          icon: Gauge,
-        },
-        {
-          title: "SEO основа",
-          description:
-            "Правилни заглавия, описания, структурирани данни, sitemap и Google Search Console още при пускането.",
-          icon: Search,
-        },
-        {
-          title: "Запитвания и проследяване",
-          description:
-            "Форми, бутони за обаждане и проследяване в Google Analytics, за да знаеш откъде идват клиентите.",
-          icon: MousePointerClick,
-        },
-        {
-          title: "Поддръжка",
-          description:
-            "Обновления, архиви и сигурност след пускането, за да не мислиш за техниката.",
-          icon: ShieldCheck,
-        },
-      ]}
-      steps={[
-        {
-          title: "Безплатна консултация",
-          description: "Разбираме какво предлагаш, кои са клиентите ти и какво трябва да прави сайтът.",
-        },
-        {
-          title: "Структура и дизайн",
-          description: "Подготвяме страниците и дизайна и ги одобряваш, преди да започнем изработката.",
-        },
-        {
-          title: "Изработка и текстове",
-          description: "Изработваме сайта, добавяме съдържанието и настройваме формите и проследяването.",
-        },
-        {
-          title: "Пускане и поддръжка",
-          description: "Пускаме сайта, свързваме го с Google и оставаме на разположение за промени.",
-        },
-      ]}
-      faq={[
-        {
-          question: "Колко време отнема изработката на сайт?",
-          answer:
-            "Зависи от броя страници и съдържанието. Сайт с няколко страници за фирма обикновено е готов за няколко седмици, след като получим текстовете и снимките.",
-        },
-        {
-          question: "Мога ли сам да променям съдържанието после?",
-          answer:
-            "Да. Показваме ти как да сменяш текстове и снимки, а за по-големи промени можеш да разчиташ на нас.",
-        },
-        {
-          question: "Правите ли и онлайн магазини?",
-          answer:
-            "Да. За магазини виж услугата ни за онлайн магазин, с плащания, доставка и управление на поръчките.",
-          link: { href: "/services/online-store", label: "Онлайн магазин" },
-        },
-        {
-          question: "Включено ли е SEO?",
-          answer:
-            "Всеки сайт получава SEO основа при пускането. За по-високи позиции по конкурентни търсения предлагаме отделна SEO услуга.",
-          link: { href: "/services/seo", label: "SEO оптимизация" },
-        },
-      ]}
-      relatedLinks={[
-        { href: "/services/online-store", label: "Онлайн магазин" },
-        { href: "/services/seo", label: "SEO оптимизация" },
-        { href: "/services/ads", label: "Реклами" },
-      ]}
-    />
+    <section>
+      <WebsitesJsonLd />
+      <HeroSection hero={WEBSITES_HERO} ctaHref="#consultation" />
+      <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
+        <WebsitesInnerNavigation />
+        <WebsitesProblem />
+        <WebsitesBenefits />
+        <BuiltInChat />
+        <WebsitesProcess />
+      </div>
+
+      <ServiceBuyConsultationFormSection consultation={WEBSITES_CONSULTATION} />
+      <PasFaqSection {...WEBSITES_FAQ} />
+    </section>
   );
 }

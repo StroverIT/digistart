@@ -295,7 +295,7 @@ export function SocialProofSection({
               )}
             >
               <Image
-                src="/what-we-offer/restyled-mock-up.png"
+                src="/what-we-offer/restyled-mock-up.webp"
                 alt="Restyled - mock-up на онлайн магазин"
                 fill
                 className={cn(
