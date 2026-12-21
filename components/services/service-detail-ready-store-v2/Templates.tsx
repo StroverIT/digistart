@@ -7,7 +7,7 @@ import { LandingSection } from "./shared";
 import { TrackedCtaLink } from "@/components/analytics/tracked-cta-link";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
-import { LANDING_CARD_CLASS, LANDING_HEADING_CLASS, LANDING_REVEAL_CLASS, LANDING_SECTION_TITLE_LEFT_CLASS, LANDING_BODY_CLASS } from "./landing-animation-classes";
+import { LANDING_CARD_CLASS, LANDING_HEADING_CLASS, LANDING_REVEAL_CLASS, LANDING_SECTION_TITLE_LEFT_CLASS, LANDING_BODY_CLASS, LANDING_SPLIT_HEADER_BODY_CLASS, LANDING_SPLIT_HEADER_CLASS, LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS } from "./landing-animation-classes";
 import { useLandingScrollAnimations } from "./use-landing-scroll-animations";
 
 const FEATURED_TEMPLATE_IDS = ["1", "2", "5", "9"];
@@ -28,18 +28,16 @@ const Templates = () => {
 
   return (
     <LandingSection ref={sectionRef} id="templates">
-      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
-        <div className="flex justify-start">
-          <h2
-            data-animate-reveal
-            className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
-          >
-            Темплейта е старт, а не финал
-          </h2>
-        </div>
+      <div className={LANDING_SPLIT_HEADER_CLASS}>
+        <h2
+          data-animate-reveal
+          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} ${LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS} ${LANDING_REVEAL_CLASS}`}
+        >
+          Темплейта е старт, а не финал
+        </h2>
         <p
           data-animate-reveal
-          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_SPLIT_HEADER_BODY_CLASS} ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Избери един от доказаните ни стартиращи темплейти по твой вкус. След това го адаптираме спрямо твоя бизнес.
         </p>

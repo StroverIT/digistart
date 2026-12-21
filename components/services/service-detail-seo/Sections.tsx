@@ -12,6 +12,9 @@ import {
   LANDING_REVEAL_CLASS,
   LANDING_SECTION_TITLE_CENTER_CLASS,
   LANDING_SECTION_TITLE_LEFT_CLASS,
+  LANDING_SPLIT_HEADER_BODY_CLASS,
+  LANDING_SPLIT_HEADER_CLASS,
+  LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS,
 } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
 import { useLandingScrollAnimations } from "@/components/services/service-detail-ready-store-v2/use-landing-scroll-animations";
 import { SEO_SECTION_NAV } from "@/config/service-landing/seo";
@@ -35,16 +38,16 @@ export function SeoProblem() {
 
   return (
     <LandingSection ref={sectionRef} id="problem">
-      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
+      <div className={LANDING_SPLIT_HEADER_CLASS}>
         <h2
           data-animate-reveal
-          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} ${LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Клиентите търсят. Намират конкурента.
         </h2>
         <p
           data-animate-reveal
-          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_SPLIT_HEADER_BODY_CLASS} ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Повечето хора не стигат до втората страница в Google. Ако сайтът ти не е в първите
           резултати, за тях просто не съществуваш, колкото и добра да е услугата ти.

@@ -11,6 +11,9 @@ import {
   LANDING_HEADING_CLASS,
   LANDING_REVEAL_CLASS,
   LANDING_SECTION_TITLE_LEFT_CLASS,
+  LANDING_SPLIT_HEADER_BODY_CLASS,
+  LANDING_SPLIT_HEADER_CLASS,
+  LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS,
 } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
 import { useLandingScrollAnimations } from "@/components/services/service-detail-ready-store-v2/use-landing-scroll-animations";
 import { WEBSITES_SECTION_NAV } from "@/config/service-landing/websites";
@@ -34,16 +37,16 @@ export function WebsitesProblem() {
 
   return (
     <LandingSection ref={sectionRef} id="problem">
-      <div className="flex flex-col justify-between gap-4 text-center lg:flex-row lg:gap-12">
+      <div className={LANDING_SPLIT_HEADER_CLASS}>
         <h2
           data-animate-reveal
-          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} mx-auto lg:mx-0 lg:text-left ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_HEADING_CLASS} ${LANDING_SECTION_TITLE_LEFT_CLASS} ${LANDING_SPLIT_HEADER_TITLE_ALIGN_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Красив сайт, който не носи нищо
         </h2>
         <p
           data-animate-reveal
-          className={`mx-auto max-w-lg lg:mx-0 lg:mt-4 lg:text-left ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
+          className={`${LANDING_SPLIT_HEADER_BODY_CLASS} ${LANDING_BODY_CLASS} ${LANDING_REVEAL_CLASS}`}
         >
           Много сайтове изглеждат добре, но не носят запитвания. Зареждат бавно, не се виждат в
           Google и не казват ясно какво да направи посетителят. Той просто затваря страницата.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
 import { SerpMockup } from "@/components/services/service-detail-seo/seo-visuals";
 import { SeoInnerNavigation, SeoProblem } from "@/components/services/service-detail-seo/Sections";
@@ -73,6 +74,7 @@ export default function SeoPage() {
     <section>
       <SeoJsonLd />
       <ServiceHero config={SEO_HERO} visual={<SerpMockup highlightYou="top" />} />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <SeoInnerNavigation />
         <SeoProblem />

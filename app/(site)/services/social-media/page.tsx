@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { BookingForm } from "@/components/home/booking-form";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import HeroSection from "@/components/services/service-detail-social-media-v2/HeroSection";
 import { SOCIAL_MEDIA_LANDING } from "@/config/service-landing/social-media";
 import { ogImageMetadata } from "@/lib/seo/open-graph";
@@ -50,6 +51,7 @@ export default function SocialMediaPage() {
   return (
     <section>
       <HeroSection />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <InnerNavigation />
         <PasSection />

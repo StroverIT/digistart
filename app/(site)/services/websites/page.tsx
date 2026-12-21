@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
 import { SiteMockup } from "@/components/services/service-detail-websites/website-visuals";
 import {
@@ -81,6 +82,7 @@ export default function WebsitesPage() {
     <section>
       <WebsitesJsonLd />
       <ServiceHero config={WEBSITES_HERO} visual={<SiteMockup variant="after" />} />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <WebsitesInnerNavigation />
         <WebsitesProblem />
