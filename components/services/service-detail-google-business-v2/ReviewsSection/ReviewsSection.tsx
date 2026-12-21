@@ -131,7 +131,7 @@ const ReviewCard: FC<{ review: TGoogleReview; toneIndex: number }> = ({
   );
 };
 
-export const ReviewsSection: FC<TReviewsSectionProps> = ({ className }) => {
+export const ReviewsSection: FC<TReviewsSectionProps> = ({ className, containerClassName = gbContainerClass }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const featuredReviews = GOOGLE_REVIEWS.filter((review) => review.featured);
   const compactReviews = GOOGLE_REVIEWS.filter((review) => !review.featured);
@@ -162,7 +162,7 @@ export const ReviewsSection: FC<TReviewsSectionProps> = ({ className }) => {
         className="pointer-events-none absolute -right-16 bottom-10 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
       />
 
-      <div className={gbContainerClass}>
+      <div className={containerClassName}>
         <div className="mx-auto max-w-2xl text-center">
           <span data-animate-reveal className={cn(gbLabelClass, LANDING_REVEAL_CLASS)}>
             {CONTENT.eyebrowLabel}

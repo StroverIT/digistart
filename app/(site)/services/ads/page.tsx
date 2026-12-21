@@ -4,6 +4,7 @@ import { BookingForm } from "@/components/home/booking-form";
 import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
 import AdsHeroVisual from "@/components/services/service-detail-ads-v2/AdsHeroVisual";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { ADS_HERO, ADS_LANDING } from "@/config/service-landing/ads";
 import { ADS_PRICING, formatEuroPrice } from "@/lib/data/ads-pricing";
 import { ogImageMetadata } from "@/lib/seo/open-graph";
@@ -49,7 +50,7 @@ export default function AdsPage() {
   return (
     <section>
       <ServiceHero config={ADS_HERO} visual={<AdsHeroVisual />} />
-      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" containerClassName={landingContainerClass} />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <InnerNavigation />
         <Creatives />

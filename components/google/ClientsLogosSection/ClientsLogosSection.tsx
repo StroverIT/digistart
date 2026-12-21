@@ -33,7 +33,10 @@ const LogoItem: FC<{ logo: TClientLogo }> = ({ logo }) => (
   </li>
 );
 
-export const ClientsLogosSection: FC<TClientsLogosSectionProps> = ({ className }) => {
+export const ClientsLogosSection: FC<TClientsLogosSectionProps> = ({
+  className,
+  containerClassName = "mx-auto mb-6 w-full max-w-[1200px] px-4 text-center sm:px-6 md:px-12",
+}) => {
   const loopedLogos = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
@@ -41,7 +44,7 @@ export const ClientsLogosSection: FC<TClientsLogosSectionProps> = ({ className }
       aria-label={CONTENT.ariaLabel}
       className={cn("relative overflow-hidden border-y border-border bg-card py-10", className)}
     >
-      <div className="mx-auto mb-6 w-full max-w-[1200px] px-4 text-center sm:px-6 md:px-12">
+      <div className={cn(containerClassName, "mb-6 text-center")}>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:text-sm">
           {CONTENT.eyebrowLabel}
         </p>

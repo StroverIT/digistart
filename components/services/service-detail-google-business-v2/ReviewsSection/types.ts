@@ -7,4 +7,5 @@ export type TGoogleReview = {
 
 export type TReviewsSectionProps = {
   className?: string;
+  containerClassName?: string;
 };

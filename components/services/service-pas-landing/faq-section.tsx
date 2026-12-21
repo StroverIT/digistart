@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { Faq, type FaqItem } from "@/components/ui/faq";
 import { useCompetitorPlatformSelection } from "@/components/services/funnel/use-competitor-platform-selection";
 import {
@@ -14,6 +15,10 @@ import {
 } from "@/components/services/service-section-buy-cta";
 import { PasSectionIntro } from "./section-intro";
 import { useSectionScrollAnimations } from "./use-section-scroll-animations";
+import {
+  landingContainerClass,
+  usesLandingPageContainer,
+} from "@/components/services/service-detail-ready-store-v2/shared";
 import { cn } from "@/lib/utils";
 
 export interface PasFaqSectionProps {
@@ -44,6 +49,10 @@ export function PasFaqSection({
   funnelId,
 }: PasFaqSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const containerClass = usesLandingPageContainer(pathname)
+    ? landingContainerClass
+    : "container mx-auto px-4";
   const { answer, hydrated } = useCompetitorPlatformSelection(funnelId);
   const contentReady = !funnelId || hydrated;
   const faqItems = useMemo(() => {
@@ -78,7 +87,7 @@ export function PasFaqSection({
   if (!contentReady) {
     return (
       <section id="faq" className={cn("bg-card/40 py-8 md:py-14", className)}>
-        <div className="container mx-auto px-4">
+        <div className={containerClass}>
           <div className="mx-auto max-w-4xl min-h-48" aria-busy="true" />
         </div>
       </section>
@@ -87,7 +96,7 @@ export function PasFaqSection({
 
   return (
     <section ref={sectionRef} id="faq" className={cn("bg-card/40 py-8 md:py-14", className)}>
-      <div className="container mx-auto px-4">
+      <div className={containerClass}>
         <PasSectionIntro
           eyebrow={eyebrow}
           eyebrowClassName={eyebrowClassName}

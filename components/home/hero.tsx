@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Star } from "lucide-react";
 import { StrategyFlowVisual } from "@/components/home/strategy-flow-visual";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { siteContact } from "@/lib/site-contact";
+import { cn } from "@/lib/utils";
 
 const DEFAULT_HEADING = (
   <>
@@ -57,7 +59,7 @@ export function HomeHero({
         className="absolute inset-0 -z-10"
         style={{ background: "var(--gradient-soft)" }}
       />
-      <div className="container mx-auto grid gap-12 px-4 pt-28 pb-24 md:px-8 md:pt-36 md:pb-32 lg:grid-cols-2 lg:items-center lg:pt-40 lg:pb-36">
+      <div className={cn(landingContainerClass, "grid gap-12 pt-28 pb-24 md:pt-36 md:pb-32 lg:grid-cols-2 lg:items-center lg:pt-40 lg:pb-36")}>
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
           <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-5xl lg:text-6xl">
             {heading}

@@ -15,6 +15,10 @@ import { ServiceSlotsBanner } from "@/components/layout/service-slots-banner";
 import { FunnelSlotsBanner } from "@/components/layout/funnel-slots-banner";
 import { SiteLogo } from "@/components/layout/site-logo";
 import { gbContainerClass } from "@/components/services/service-detail-google-business-v2/shared";
+import {
+  landingContainerClass,
+  usesLandingPageContainer,
+} from "@/components/services/service-detail-ready-store-v2/shared";
 import { isServiceFunnelPath } from "@/lib/service-funnels/path";
 
 let gsapModule: Promise<typeof import("gsap")> | null = null;
@@ -450,7 +454,11 @@ export function Header() {
         >
           <div
             className={cn(
-              isGoogleBusinessPage ? gbContainerClass : "container mx-auto px-4",
+              isGoogleBusinessPage
+                ? gbContainerClass
+                : usesLandingPageContainer(pathnameDecoded)
+                  ? landingContainerClass
+                  : "container mx-auto px-4",
             )}
           >
             <div className="flex h-16 items-center justify-between md:h-20">

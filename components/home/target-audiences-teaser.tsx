@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { TrackedCtaLink } from "@/components/analytics/tracked-cta-link";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
+import { cn } from "@/lib/utils";
 import { googleFreeAnalysisContent } from "@/lib/data/google-free-analysis-content";
 import {
   SITE_LOGO_HEIGHT,
@@ -13,7 +15,7 @@ import {
 
 export function TargetAudiencesTeaser() {
   return (
-    <section id="target-audiences" className="container mx-auto px-4 py-20 md:px-8 md:py-28">
+    <section id="target-audiences" className={cn(landingContainerClass, "py-20 md:py-28")}>
       <div className="relative mt-8 overflow-visible rounded-[2.5rem] bg-card px-6 py-12 text-center shadow-[var(--shadow-glow)] ring-1 ring-foreground/[0.04] md:mt-10 md:px-10 md:py-16">
         <div
           aria-hidden

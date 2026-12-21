@@ -25,6 +25,10 @@ import {
   SITE_LOGO_WIDTH,
 } from "@/lib/site-brand";
 import { isServiceFunnelPath } from "@/lib/service-funnels/path";
+import {
+  landingContainerClass,
+  usesLandingPageContainer,
+} from "@/components/services/service-detail-ready-store-v2/shared";
 import { cn } from "@/lib/utils";
 
 const services = [
@@ -291,7 +295,14 @@ export function Footer() {
         />
         <div className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
 
-        <div className="container relative mx-auto px-4 py-8 md:px-8 md:py-10">
+        <div
+          className={cn(
+            "relative py-8 md:py-10",
+            usesLandingPageContainer(pathname)
+              ? landingContainerClass
+              : "container mx-auto px-4 md:px-8",
+          )}
+        >
           <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 lg:grid-cols-12 lg:gap-x-8">
             {/* Brand */}
             <div

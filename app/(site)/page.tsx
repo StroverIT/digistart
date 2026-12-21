@@ -8,6 +8,7 @@ import { LocalServicesSection } from "@/components/home/local-services-section";
 import { PasFaqSection } from "@/components/services/service-pas-landing/faq-section";
 import { buildHomeFaqJsonLd, HOME_FAQ } from "@/config/home-faq";
 import { PrioritiesSection } from "@/components/home/priorities-section";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { TargetAudiencesTeaser } from "@/components/home/target-audiences-teaser";
 // import { PathTabs } from "@/components/home/path-tabs";
 import { HOME_PATHS, parsePathKey } from "@/lib/data/home-paths";
@@ -69,13 +70,13 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ClientsLogosSection />
+      <ClientsLogosSection containerClassName={landingContainerClass} />
       <PrioritiesSection />
       <BookingForm showBadge={false} />
       <LocalServicesSection />
       {/* <PathTabs /> */}
       <CaseStudy />
-      <ReviewsSection />
+      <ReviewsSection containerClassName={landingContainerClass} />
       <PasFaqSection
         items={HOME_FAQ}
         eyebrow="Въпроси"

@@ -4,6 +4,7 @@ import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
 import { SerpMockup } from "@/components/services/service-detail-seo/seo-visuals";
 import { SeoInnerNavigation, SeoProblem } from "@/components/services/service-detail-seo/Sections";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { SEO_CONSULTATION, SEO_FAQ, SEO_HERO, SEO_PAGE_PATH } from "@/config/service-landing/seo";
 import { SITE_METADATA_BASE, ogImageMetadata } from "@/lib/seo/open-graph";
 import { siteContact } from "@/lib/site-contact";
@@ -74,7 +75,7 @@ export default function SeoPage() {
     <section>
       <SeoJsonLd />
       <ServiceHero config={SEO_HERO} visual={<SerpMockup highlightYou="top" />} />
-      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" containerClassName={landingContainerClass} />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <SeoInnerNavigation />
         <SeoProblem />

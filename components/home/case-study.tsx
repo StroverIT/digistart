@@ -17,6 +17,7 @@ import {
   LANDING_CARD_CLASS,
   LANDING_REVEAL_CLASS,
 } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { useSectionScrollAnimations } from "@/components/services/service-pas-landing/use-section-scroll-animations";
 import { cn } from "@/lib/utils";
 
@@ -113,7 +114,7 @@ export function CaseStudy({ className }: CaseStudyProps) {
     <section
       ref={sectionRef}
       id="results"
-      className={cn("container mx-auto px-4 py-20 md:px-8 md:py-28", className)}
+      className={cn(landingContainerClass, "py-20 md:py-28", className)}
     >
       <div className="mx-auto max-w-2xl text-center">
         <span

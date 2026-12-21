@@ -14,4 +14,5 @@ export type TClientLogo = {
 
 export type TClientsLogosSectionProps = {
   className?: string;
+  containerClassName?: string;
 };

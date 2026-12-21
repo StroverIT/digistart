@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { SiteMockup } from "@/components/services/service-detail-websites/website-visuals";
 import {
   WebsitesInnerNavigation,
@@ -82,7 +83,7 @@ export default function WebsitesPage() {
     <section>
       <WebsitesJsonLd />
       <ServiceHero config={WEBSITES_HERO} visual={<SiteMockup variant="after" />} />
-      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
+      <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" containerClassName={landingContainerClass} />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <WebsitesInnerNavigation />
         <WebsitesProblem />

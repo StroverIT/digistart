@@ -7,6 +7,18 @@ export const landingSectionClass =
 
 export const landingContainerClass = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
+const LANDING_PAGE_PATHS = new Set([
+  "/",
+  "/marketing",
+  "/services/online-store",
+  "/services/ads",
+  "/services/seo",
+  "/services/websites",
+  "/services/social-media",
+]);
+
+export const usesLandingPageContainer = (pathname: string) => LANDING_PAGE_PATHS.has(pathname);
+
 export const landingDarkSurfaceClass = "relative overflow-hidden bg-foreground text-background";
 
 export function LandingSectionGradients() {

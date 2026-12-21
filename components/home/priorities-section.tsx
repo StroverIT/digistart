@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { AlertTriangle, ArrowRight, Compass, Target, Wrench } from "lucide-react";
 import { LANDING_REVEAL_CLASS } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { useSectionScrollAnimations } from "@/components/services/service-pas-landing/use-section-scroll-animations";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export function PrioritiesSection() {
         className="pointer-events-none absolute -left-20 bottom-32 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
       />
 
-      <div className="container mx-auto px-4 md:px-8">
+      <div className={landingContainerClass}>
         <div className="mx-auto max-w-2xl text-center">
           <span
             data-animate-reveal

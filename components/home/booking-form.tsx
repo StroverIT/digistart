@@ -1,10 +1,15 @@
 "use client";
 
 import { useRef } from "react";
+import { usePathname } from "next/navigation";
 import { Clock3 } from "lucide-react";
 import ConsultationBookingForm from "@/components/consultation/consultation-booking-form";
 import { Price } from "@/components/ui/price";
 import { LANDING_REVEAL_CLASS } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
+import {
+  landingContainerClass,
+  usesLandingPageContainer,
+} from "@/components/services/service-detail-ready-store-v2/shared";
 import { useSectionScrollAnimations } from "@/components/services/service-pas-landing/use-section-scroll-animations";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +69,7 @@ export function BookingForm({
   successRedirectPath,
 }: BookingFormProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
   const showNotesField = Boolean(notesLabel);
   const revealClass = animateReveals ? LANDING_REVEAL_CLASS : undefined;
 
@@ -73,7 +79,12 @@ export function BookingForm({
     <section
       ref={sectionRef}
       id={sectionId}
-      className={cn("container mx-auto scroll-mt-24 px-4 py-20 md:scroll-mt-28 md:px-8 md:py-28", className)}
+      className={cn(
+        usesLandingPageContainer(pathname)
+          ? cn(landingContainerClass, "scroll-mt-24 py-20 md:scroll-mt-28 md:py-28")
+          : "container mx-auto scroll-mt-24 px-4 py-20 md:scroll-mt-28 md:px-8 md:py-28",
+        className,
+      )}
     >
       {introTitle ? (
         <h2 className="mx-auto mb-8 max-w-3xl text-center font-heading text-3xl font-bold tracking-tight text-foreground md:mb-10 md:text-4xl">
