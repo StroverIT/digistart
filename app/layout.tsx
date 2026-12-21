@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | DigiStart",
   },
   description:
-    "Рекламна агенция в София: онлайн магазини, Google Ads, Meta Ads, SEO, Google Business и социални мрежи за малки бизнеси.",
+    "Рекламна агенция в София: онлайн магазини, Google Ads, Meta Ads, SEO, Google Business и социални мрежи за местни бизнеси и онлайн магазини.",
   alternates: {
     canonical: "./",
     languages: {

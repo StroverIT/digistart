@@ -65,6 +65,7 @@ const EXCLUDED_PATH_PREFIXES = [
   "/google/free-analysis",
   "/google/analysis-3-tips",
   "/google/newsletter",
+  "/google/thank-you",
 ] as const;
 
 const PAGES_WITH_OWN_BOOKING = [

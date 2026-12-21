@@ -35,6 +35,7 @@ export function FreeAnalysisFormSection() {
           <FreeAnalysisForm
             submitLabel={googleFreeAnalysisContent.formPage.submit}
             consentText={googleFreeAnalysisContent.formPage.consent}
+            successRedirect="/google/thank-you?from=analysis"
           />
         </Suspense>
       </div>

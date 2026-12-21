@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ThreeFreeTipsPage() {
   return (
     <div className="min-h-screen bg-linear-to-b from-white via-background to-primary/30">
-      <main className="w-full pb-16 pt-24 md:pb-24 md:pt-28">
+      <main className="w-full pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:px-12">
           <ThreeFreeTipsHeroSection />
         </div>

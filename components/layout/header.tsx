@@ -65,6 +65,9 @@ const usefulNavLinks = [
 
 const navLinks = [{ href: "/", label: "Начало", paths: ["/"] }] as const;
 
+/** Lead-magnet landing pages: no site menu, so visitors focus on the form. */
+const HEADERLESS_PATHS = ["/google/three-free-tips", "/google/free-analysis"] as const;
+
 function isPathActive(pathname: string, paths: readonly string[]) {
   const decoded = (() => {
     try {
@@ -120,6 +123,103 @@ function AnimatedNavLink({
         </span>
       </span>
     </TransitionLink>
+  );
+}
+
+function DesktopMoreMenu({
+  pathname,
+  isSignedIn,
+  isCustomer,
+}: {
+  pathname: string;
+  isSignedIn: boolean;
+  isCustomer: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const isActive = isUsefulNavActive(pathname);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const itemClass =
+    "block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/15";
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className={cn(
+          "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition-colors xl:px-2.5",
+          isActive || open
+            ? "bg-primary/25 text-accent"
+            : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+        )}
+      >
+        Още
+        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {open ? (
+        <div
+          role="menu"
+          className="absolute right-0 top-full z-70 mt-2 w-56 rounded-2xl border border-border bg-card p-2 shadow-[var(--shadow-soft)]"
+        >
+          {usefulNavLinks.map((link) => (
+            <TransitionLink
+              key={link.href}
+              href={link.href}
+              role="menuitem"
+              aria-current={isPathActive(pathname, link.paths) ? "page" : undefined}
+              className={cn(itemClass, isPathActive(pathname, link.paths) && "bg-primary/25 text-accent")}
+            >
+              {link.label}
+            </TransitionLink>
+          ))}
+          <div className="my-2 border-t border-border" />
+          {isSignedIn ? (
+            <>
+              {isCustomer ? (
+                <TransitionLink href="/user" role="menuitem" className={itemClass}>
+                  Моят панел
+                </TransitionLink>
+              ) : null}
+              <button
+                type="button"
+                role="menuitem"
+                className={cn(itemClass, "w-full text-left")}
+                onClick={() => void signOut({ callbackUrl: "/" })}
+              >
+                Изход
+              </button>
+            </>
+          ) : (
+            <TransitionLink href="/sign-in" role="menuitem" className={itemClass}>
+              Вход
+            </TransitionLink>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -313,6 +413,7 @@ export function Header() {
     }
   })();
   const isFunnelPage = isServiceFunnelPath(pathname);
+  const isHeaderlessPage = HEADERLESS_PATHS.some((path) => pathname === path || pathname === `${path}/`);
   const isGoogleBusinessPage =
     pathname === "/services/google-business" ||
     pathnameDecoded === "/services/google-business";
@@ -430,6 +531,10 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen, closeMenu]);
 
+  if (isHeaderlessPage) {
+    return null;
+  }
+
   if (isFunnelPage) {
     return (
       <div className="sticky top-0 z-50">
@@ -473,7 +578,7 @@ export function Header() {
                           className={cn(
                             "inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition-colors xl:px-2.5",
                             isActive
-                              ? "bg-primary/10 text-primary"
+                              ? "bg-primary/25 text-accent"
                               : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
                           )}
                         >
@@ -482,12 +587,29 @@ export function Header() {
                       </li>
                     );
                   })}
+                  <li>
+                    <DesktopMoreMenu
+                      pathname={pathname}
+                      isSignedIn={Boolean(session?.user)}
+                      isCustomer={session?.user?.role === "customer"}
+                    />
+                  </li>
                 </ul>
               </nav>
 
               <div className="relative z-60 flex shrink-0 items-center gap-2">
                 <AnalyticsToolbar />
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card">
+                <TrackedCtaLink
+                  href="/business-consultation"
+                  ctaId="header_free_consultation"
+                  className="hidden lg:inline-flex"
+                >
+                  <Button size="sm" className="rounded-full px-5 font-semibold shadow-[var(--shadow-glow)]">
+                    <span className="xl:hidden">Консултация</span>
+                    <span className="hidden xl:inline">Безплатна консултация</span>
+                  </Button>
+                </TrackedCtaLink>
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card lg:hidden">
                   <Hamburger
                     toggled={isOpen}
                     toggle={toggleMenu}

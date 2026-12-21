@@ -31,7 +31,7 @@ export default function BlogPage() {
           </p>
           <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">
             Пишем за Google Business, реклами, оферти, организация и продажби -
-            винаги с фокус върху малки бизнеси, които нямат време за маркетингови
+            винаги с фокус върху местни бизнеси и онлайн магазини, които нямат време за маркетингови
             „стратегии“, но искат реални резултати от следващата седмица.
           </p>
           <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">

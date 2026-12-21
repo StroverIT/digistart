@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import HeroVideo from "@/components/services/service-detail-ready-store-v2/HeroVideo";
@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 export function ThreeFreeTipsHeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -70,6 +71,7 @@ export function ThreeFreeTipsHeroSection() {
         toast.success("Готово! Проверете пощата си за клипа с 3-те съвета.");
       }
       setEmail("");
+      router.push("/google/thank-you?from=tips");
     } catch {
       toast.error("Мрежова грешка. Опитайте отново.");
     } finally {

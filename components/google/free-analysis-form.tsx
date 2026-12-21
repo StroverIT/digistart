@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { readMetaAttribution } from "@/lib/analytics/source";
 import { META_LEAD_VALUE, trackMetaLead } from "@/lib/analytics/meta-pixel";
@@ -40,6 +40,8 @@ type FreeAnalysisFormProps = {
   submitLabel?: string;
   consentText?: string;
   className?: string;
+  /** When set, the visitor is sent here after a successful submit. */
+  successRedirect?: string;
 };
 
 const inputClassName =
@@ -52,9 +54,11 @@ export function FreeAnalysisForm({
   analyticsCtaId = "google_free_analysis_submit",
   submitLabel,
   consentText,
+  successRedirect,
   className,
 }: FreeAnalysisFormProps = {}) {
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const source =
     sourceProp?.trim() ||
@@ -158,6 +162,7 @@ export function FreeAnalysisForm({
         toast.success("Готово! Ще получиш анализа на имейл.");
       }
       setSubmitted(true);
+      if (successRedirect) router.push(successRedirect);
     } catch {
       toast.error("Възникна грешка. Опитай отново.");
     } finally {
