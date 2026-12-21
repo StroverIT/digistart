@@ -3,9 +3,8 @@
 import TransitionLink from "@/components/transitions/TransitionLink";
 import { useState, useEffect, useRef, useCallback, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ShoppingCart } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getCartItemCount } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 import Hamburger from "hamburger-react";
 import { useSession, signOut } from "next-auth/react";
@@ -297,7 +296,6 @@ function UsefulNavGroup({
 export function Header() {
   const pathname = usePathname();
   const { data: session } = useSession();
-  const [cartCount, setCartCount] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [usefulExpanded, setUsefulExpanded] = useState(false);
@@ -314,20 +312,15 @@ export function Header() {
       return pathname;
     }
   })();
-  const isCartPage = pathname === "/cart" || pathnameDecoded === "/cart";
   const isFunnelPage = isServiceFunnelPath(pathname);
   const isGoogleBusinessPage =
     pathname === "/services/google-business" ||
     pathnameDecoded === "/services/google-business";
 
   useEffect(() => {
-    setCartCount(getCartItemCount());
-    const handleCartUpdate = () => setCartCount(getCartItemCount());
-    window.addEventListener("cart-updated", handleCartUpdate);
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => {
-      window.removeEventListener("cart-updated", handleCartUpdate);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -461,61 +454,47 @@ export function Header() {
                   : "container mx-auto px-4",
             )}
           >
-            <div className="flex h-16 items-center justify-between md:h-20">
-              <SiteLogo className="relative z-60" />
+            <div className="flex h-16 items-center justify-between gap-4 md:h-20">
+              <SiteLogo className="relative z-60 shrink-0" />
 
-              <div className="relative z-60 flex items-center gap-2">
+              <nav
+                aria-label="Услуги"
+                className="hidden min-w-0 flex-1 items-center justify-center lg:flex"
+              >
+                <ul className="flex items-center gap-0.5 xl:gap-1">
+                  {serviceNavLinks.map((link) => {
+                    const isActive = isPathActive(pathname, link.paths);
+
+                    return (
+                      <li key={link.href}>
+                        <TransitionLink
+                          href={link.href}
+                          aria-current={isActive ? "page" : undefined}
+                          className={cn(
+                            "inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition-colors xl:px-2.5",
+                            isActive
+                              ? "bg-primary/10 text-primary"
+                              : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+                          )}
+                        >
+                          {link.label}
+                        </TransitionLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="relative z-60 flex shrink-0 items-center gap-2">
                 <AnalyticsToolbar />
-                <div className="flex items-center gap-4">
-                  {isCartPage ? (
-                    <Button
-                      variant="ghost"
-                      size="icon-xl"
-                      className="relative rounded-xl bg-primary/10 ring-2 ring-primary/25 pointer-events-none"
-                      tabIndex={-1}
-                      aria-current="page"
-                    >
-                      <ShoppingCart className="size-6" />
-                      {cartCount > 0 && (
-                        <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                          {cartCount}
-                        </span>
-                      )}
-                      <span className="sr-only">Кошница (текуща страница)</span>
-                    </Button>
-                  ) : (
-                    <TransitionLink href="/cart">
-                      <Button
-                        variant="ghost"
-                        size="icon-xl"
-                        className={cn(
-                          "relative group rounded-xl transition-all duration-200 ease-out",
-                          "text-muted-foreground hover:text-primary",
-                          "hover:bg-primary/10 hover:ring-1 hover:ring-primary/20",
-                          "hover:shadow-[0_0_24px_-8px] hover:shadow-primary/30",
-                          "active:scale-[0.96] motion-reduce:active:scale-100"
-                        )}
-                      >
-                        <ShoppingCart className="size-6 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" />
-                        {cartCount > 0 && (
-                          <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                            {cartCount}
-                          </span>
-                        )}
-                        <span className="sr-only">Кошница</span>
-                      </Button>
-                    </TransitionLink>
-                  )}
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card">
-                    <Hamburger
-                      toggled={isOpen}
-                      toggle={toggleMenu}
-                      size={18}
-                      rounded
-                      label={isOpen ? "Затвори менюто" : "Отвори менюто"}
-                    />
-                  </div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card">
+                  <Hamburger
+                    toggled={isOpen}
+                    toggle={toggleMenu}
+                    size={18}
+                    rounded
+                    label={isOpen ? "Затвори менюто" : "Отвори менюто"}
+                  />
                 </div>
               </div>
             </div>
@@ -555,39 +534,15 @@ export function Header() {
         <div className="relative flex min-h-full flex-col px-6 pb-10">
           <div className="sticky top-0 -mx-6 z-10 bg-foreground/95 px-6 backdrop-blur-md">
             <div className="flex h-16 items-center justify-end md:h-20">
-              <div className="flex items-center gap-5">
-                <TransitionLink href="/cart" onClick={() => void closeMenu()}>
-                  <Button
-                    variant="ghost"
-                    size="icon-xl"
-                    className={cn(
-                      "relative group rounded-xl transition-all duration-200 ease-out",
-                      "text-background hover:text-primary",
-                      "hover:bg-primary/10 hover:ring-1 hover:ring-primary/20",
-                      "hover:shadow-[0_0_24px_-8px] hover:shadow-primary/30",
-                      "active:scale-[0.96] motion-reduce:active:scale-100"
-                    )}
-                    aria-label="Кошница"
-                  >
-                    <ShoppingCart className="size-6 transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                        {cartCount}
-                      </span>
-                    )}
-                  </Button>
-                </TransitionLink>
-
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-background/20 bg-background/10">
-                  <Hamburger
-                    toggled={isOpen}
-                    toggle={toggleMenu}
-                    size={18}
-                    rounded
-                    color="#fafafa"
-                    label={isOpen ? "Затвори менюто" : "Отвори менюто"}
-                  />
-                </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-background/20 bg-background/10">
+                <Hamburger
+                  toggled={isOpen}
+                  toggle={toggleMenu}
+                  size={18}
+                  rounded
+                  color="#fafafa"
+                  label={isOpen ? "Затвори менюто" : "Отвори менюто"}
+                />
               </div>
             </div>
           </div>

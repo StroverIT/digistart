@@ -15,6 +15,7 @@ const LANDING_PAGE_PATHS = new Set([
   "/services/seo",
   "/services/websites",
   "/services/social-media",
+  "/about",
 ]);
 
 export const usesLandingPageContainer = (pathname: string) => LANDING_PAGE_PATHS.has(pathname);

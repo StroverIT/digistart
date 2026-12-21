@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import ConsultationBookingForm from "@/components/consultation/consultation-booking-form";
 import { GoogleMapsEmbed } from "@/components/seo/google-maps-embed";
+import {
+  LANDING_HEADING_CLASS,
+} from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
+import { landingContainerClass } from "@/components/services/service-detail-ready-store-v2/shared";
 import { siteContact } from "@/lib/site-contact";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import {
+  ArrowRight,
   BrainCircuit,
   Clock3,
   Mail,
@@ -26,7 +32,11 @@ type TeamMember = {
   role: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  portrait?: boolean;
 };
+
+const BOOKING_HREF = "#booking";
 
 const teamMembers: TeamMember[] = [
   {
@@ -34,7 +44,9 @@ const teamMembers: TeamMember[] = [
     role: "CEO, Програмист и Дизайнер",
     description:
       "Техническият двигател на агенцията. Емил превръща сложния код и дизайн в красиви, бързи и лесни за управление онлайн магазини. Той е човекът, който се грижи сайтът ти да работи перфектно, докато ти спиш.",
-    image: "/people/emil.webp",
+    image: "/people/emil-studio-polo.webp",
+    imageAlt: "Емил",
+    portrait: true,
   },
   {
     name: "Ния",
@@ -42,6 +54,7 @@ const teamMembers: TeamMember[] = [
     description:
       "Гласът и стратегията. Ния знае точно как да представи продуктите ти пред правилните хора. Тя създава съдържанието и рекламите, които превръщат случайните посетители в лоялни клиенти.",
     image: "/people/nia.webp",
+    imageAlt: "Илюстрация на Ния",
   },
 ];
 
@@ -66,68 +79,105 @@ const whyChooseUs = [
   },
 ] as const;
 
+const socials = [
+  { href: siteContact.facebook, label: "Facebook", icon: Facebook },
+  { href: siteContact.instagram, label: "Instagram", icon: Instagram },
+  { href: siteContact.linkedin, label: "LinkedIn", icon: Linkedin },
+] as const;
+
 export default function AboutPage() {
   return (
-    <div className="pt-24 pb-16 md:pt-28 md:pb-24">
-      <div className="container mx-auto px-4 space-y-16 md:space-y-20">
-        <section className="max-w-4xl mx-auto text-center space-y-5">
+    <div className="pb-16 md:pb-24">
+      <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+        <div
+          className="absolute inset-0 -z-10"
+          style={{ background: "var(--gradient-soft)" }}
+        />
+        <div className={cn(landingContainerClass, "mx-auto max-w-3xl text-center")}>
           <p className="text-sm font-medium tracking-wide uppercase text-accent">
             Без сложни термини. Само реални хора.
           </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            Кои сме ние и как да се свържеш с нас? ⚡
+          <h1
+            className={cn(
+              LANDING_HEADING_CLASS,
+              "mt-4 text-4xl leading-[1.08] text-balance md:text-5xl",
+            )}
+          >
+            Кои сме ние и как да се свържеш с нас?
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Ние сме екипът, който помага на малки бизнеси, странични проекти и създатели да
             стартират онлайн без излишна сложност.
           </p>
-        </section>
+          <a
+            href={BOOKING_HREF}
+            className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.02] motion-reduce:hover:scale-100"
+          >
+            Безплатна консултация
+            <ArrowRight className="size-4" aria-hidden />
+          </a>
+        </div>
+      </section>
 
-        <section className="max-w-4xl mx-auto rounded-2xl border border-border bg-card p-6 sm:p-8 md:p-10 space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-semibold">Нашата мисия 🚀</h2>
-          <p className="text-muted-foreground leading-relaxed">
+      <div className={cn(landingContainerClass, "space-y-16 md:space-y-24")}>
+        <section className="grid gap-6 rounded-[1.75rem] border border-white/70 bg-white p-6 shadow-[var(--shadow-soft)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:items-center md:gap-10 md:p-10">
+          <div>
+            <p className="text-sm font-medium tracking-wide uppercase text-accent">Мисия</p>
+            <h2 className={cn(LANDING_HEADING_CLASS, "mt-3 text-3xl md:text-4xl")}>
+              Нашата мисия
+            </h2>
+          </div>
+          <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
             Вярваме, че добра идея не трябва да чака бюджет от хиляди евро, за да стигне до
             първите си клиенти. Нашата цел е да ти дадем бърз, ясен и бюджетен онлайн старт, за да
             тестваш пазара, да намалиш ръчната работа и да продаваш по-спокойно.
           </p>
         </section>
 
-        <section className="space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center">
-            Хората зад кода и рекламите
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <section className="space-y-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-medium tracking-wide uppercase text-accent">Екип</p>
+            <h2 className={cn(LANDING_HEADING_CLASS, "mt-3 text-3xl md:text-4xl")}>
+              Хората зад кода и рекламите
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
             {teamMembers.map((member) => (
               <article
                 key={member.name}
-                className="rounded-2xl border border-border bg-white p-6 md:p-7"
+                className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-white shadow-[var(--shadow-soft)]"
               >
-                <div className="flex flex-col gap-4 md:gap-5">
-                  <div
-                    className="relative mx-auto h-40 w-40 lg:h-96 lg:w-96"
-                    aria-hidden={member.image ? undefined : true}
-                  >
-                    {member.image ? (
-                      <Image
-                        src={member.image}
-                        alt={`Илюстрация на ${member.name}`}
-                        fill
-                        sizes="(max-width: 1024px) 160px, 384px"
-                        className="object-contain object-top"
-                      />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-3xl font-semibold text-accent">
-                        {member.name.charAt(0)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1 space-y-3 text-center sm:text-left">
-                    <h3 className="text-xl font-semibold">{member.name}</h3>
-                    <p className="text-sm font-medium text-accent">{member.role}</p>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                      {member.description}
-                    </p>
-                  </div>
+                <div
+                  className={cn(
+                    "relative h-72 sm:h-80 md:h-[26rem]",
+                    member.portrait ? "bg-[#f3f0f2]" : "bg-secondary",
+                  )}
+                  aria-hidden={member.image ? undefined : true}
+                >
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.imageAlt ?? member.name}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 520px"
+                      className={
+                        member.portrait
+                          ? "object-cover object-[center_18%]"
+                          : "object-contain p-8 sm:p-10"
+                      }
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center text-3xl font-semibold text-accent">
+                      {member.name.charAt(0)}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-6 md:p-7">
+                  <h3 className={cn(LANDING_HEADING_CLASS, "text-2xl")}>{member.name}</h3>
+                  <p className="text-sm font-medium text-accent">{member.role}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {member.description}
+                  </p>
                 </div>
               </article>
             ))}
@@ -135,27 +185,28 @@ export default function AboutPage() {
         </section>
 
         <section className="space-y-8">
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-semibold">
-              Защо да ни се довериш? 🤝
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-medium tracking-wide uppercase text-accent">Защо ние</p>
+            <h2 className={cn(LANDING_HEADING_CLASS, "mt-3 text-3xl md:text-4xl")}>
+              Защо да ни се довериш?
             </h2>
-            <p className="text-muted-foreground">
+            <p className="mt-3 text-muted-foreground">
               Ние сме нова агенция, но далеч не сме нови в занаята.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {whyChooseUs.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-border bg-card p-6 space-y-4"
+                  className="rounded-[1.75rem] border border-white/70 bg-white p-6 shadow-[var(--shadow-soft)]"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/35 text-accent">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="text-lg font-semibold leading-tight">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h3 className="mt-4 text-lg font-semibold leading-tight">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </article>
@@ -164,13 +215,16 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="booking" className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-start">
-          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 space-y-6">
+        <section
+          id="booking"
+          className="grid scroll-mt-28 grid-cols-1 items-start gap-6 md:gap-8 lg:grid-cols-2"
+        >
+          <div className="space-y-6 rounded-[1.75rem] border border-white/70 bg-white p-6 shadow-[var(--shadow-soft)] md:p-8">
             <div className="space-y-3">
               <p className="text-sm font-medium tracking-wide uppercase text-accent">
                 Контакти
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold">
+              <h2 className={cn(LANDING_HEADING_CLASS, "text-2xl md:text-3xl")}>
                 Пиши ни, ако искаш ясен план за растеж
               </h2>
               <p className="text-muted-foreground">
@@ -181,30 +235,30 @@ export default function AboutPage() {
 
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <a
                   href={`mailto:${siteContact.email}`}
-                  className="text-sm sm:text-base text-muted-foreground hover:text-accent transition-colors"
+                  className="text-sm text-muted-foreground transition-colors hover:text-accent sm:text-base"
                 >
                   {siteContact.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <a
                   href={siteContact.phoneHref}
-                  className="text-sm sm:text-base text-muted-foreground hover:text-accent transition-colors"
+                  className="text-sm text-muted-foreground transition-colors hover:text-accent sm:text-base"
                 >
                   {siteContact.phoneLabel}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <a
                   href={siteContact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm sm:text-base text-muted-foreground hover:text-accent transition-colors"
+                  className="text-sm text-muted-foreground transition-colors hover:text-accent sm:text-base"
                 >
                   <span className="block font-medium text-foreground">
                     {siteContact.businessName}
@@ -218,38 +272,24 @@ export default function AboutPage() {
               </li>
             </ul>
 
-            <div className="pt-2">
-              <GoogleMapsEmbed className="max-w-full" />
-            </div>
+            <GoogleMapsEmbed className="max-w-full" compact />
 
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href={siteContact.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href={siteContact.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href={siteContact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
+            <div className="flex items-center gap-3">
+              {socials.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                    aria-label={social.label}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
