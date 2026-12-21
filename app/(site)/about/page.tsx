@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ConsultationBookingForm from "@/components/consultation/consultation-booking-form";
-import { GoogleMapsEmbed } from "@/components/seo/google-maps-embed";
+import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import {
   LANDING_HEADING_CLASS,
 } from "@/components/services/service-detail-ready-store-v2/landing-animation-classes";
@@ -8,9 +8,16 @@ import { landingContainerClass } from "@/components/services/service-detail-read
 import { siteContact } from "@/lib/site-contact";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BrainCircuit,
+  Code2,
+  Megaphone,
+  Search,
+  ShoppingBag,
+  Store,
+  Users,
   Clock3,
   Mail,
   MapPin,
@@ -24,7 +31,7 @@ import {
 export const metadata: Metadata = {
   title: "За нас",
   description:
-    "Запознай се с екипа на DigiStart в София и се свържи с нас за онлайн магазин, реклами, SEO и Google Business без излишна сложност.",
+    "Запознай се с екипа на DigiStart в София: софтуерни инженери и маркетолози, които изграждат сайтове и онлайн магазини и ги пълнят с клиенти.",
 };
 
 type TeamMember = {
@@ -34,6 +41,8 @@ type TeamMember = {
   image?: string;
   imageAlt?: string;
   portrait?: boolean;
+  /** Small note shown at the bottom of the card. */
+  note?: string;
 };
 
 const BOOKING_HREF = "#booking";
@@ -55,6 +64,7 @@ const teamMembers: TeamMember[] = [
       "Гласът и стратегията. Ния знае точно как да представи продуктите ти пред правилните хора. Тя създава съдържанието и рекламите, които превръщат случайните посетители в лоялни клиенти.",
     image: "/people/nia.webp",
     imageAlt: "Илюстрация на Ния",
+    note: "Не е AI, просто се срамува от камерата",
   },
 ];
 
@@ -79,6 +89,21 @@ const whyChooseUs = [
   },
 ] as const;
 
+const stats = [
+  { value: "2020", label: "работим от" },
+  { value: "5.0 ★", label: "оценка в Google" },
+  { value: "6", label: "услуги от един екип" },
+] as const;
+
+const services = [
+  { href: "/services/online-store", label: "Онлайн магазин", icon: ShoppingBag },
+  { href: "/services/websites", label: "Изработка на сайт", icon: Code2 },
+  { href: "/services/seo", label: "SEO оптимизация", icon: Search },
+  { href: "/services/ads", label: "Google и Facebook реклами", icon: Megaphone },
+  { href: "/services/social-media", label: "Социални мрежи", icon: Users },
+  { href: "/services/google-business", label: "Google Business профил", icon: Store },
+] as const;
+
 const socials = [
   { href: siteContact.facebook, label: "Facebook", icon: Facebook },
   { href: siteContact.instagram, label: "Instagram", icon: Instagram },
@@ -95,7 +120,7 @@ export default function AboutPage() {
         />
         <div className={cn(landingContainerClass, "mx-auto max-w-3xl text-center")}>
           <p className="text-sm font-medium tracking-wide uppercase text-accent">
-            Без сложни термини. Само реални хора.
+            За нас
           </p>
           <h1
             className={cn(
@@ -103,21 +128,41 @@ export default function AboutPage() {
               "mt-4 text-4xl leading-[1.08] text-balance md:text-5xl",
             )}
           >
-            Кои сме ние и как да се свържеш с нас?
+            Хората зад DigiStart
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Ние сме екипът, който помага на малки бизнеси, странични проекти и създатели да
-            стартират онлайн без излишна сложност.
+            Млад и амбициозен екип, готов за здрава работа за постигане на успехи за местни
+            бизнеси и онлайн магазини.
           </p>
-          <a
-            href={BOOKING_HREF}
-            className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.02] motion-reduce:hover:scale-100"
-          >
-            Безплатна консултация
-            <ArrowRight className="size-4" aria-hidden />
-          </a>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={BOOKING_HREF}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.02] motion-reduce:hover:scale-100 sm:w-auto"
+            >
+              Безплатна консултация
+              <ArrowRight className="size-4" aria-hidden />
+            </a>
+            <a
+              href="#services"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-border bg-white/70 px-7 text-base font-semibold transition-colors hover:border-accent hover:text-accent sm:w-auto"
+            >
+              Какво правим
+            </a>
+          </div>
+          <ul className="mx-auto mt-10 grid max-w-xl grid-cols-3 gap-3">
+            {stats.map((stat) => (
+              <li key={stat.label} className="rounded-2xl border border-white/70 bg-white/80 px-2 py-4 shadow-[var(--shadow-soft)]">
+                <p className={cn(LANDING_HEADING_CLASS, "whitespace-nowrap text-xl text-accent sm:text-2xl")}>
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{stat.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <ClientsLogosSection className="mb-16 border-y-0 md:mb-24" />
 
       <div className={cn(landingContainerClass, "space-y-16 md:space-y-24")}>
         <section className="grid gap-6 rounded-[1.75rem] border border-white/70 bg-white p-6 shadow-[var(--shadow-soft)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:items-center md:gap-10 md:p-10">
@@ -128,9 +173,10 @@ export default function AboutPage() {
             </h2>
           </div>
           <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-            Вярваме, че добра идея не трябва да чака бюджет от хиляди евро, за да стигне до
-            първите си клиенти. Нашата цел е да ти дадем бърз, ясен и бюджетен онлайн старт, за да
-            тестваш пазара, да намалиш ръчната работа и да продаваш по-спокойно.
+            Вярваме, че малкият бизнес заслужава същото качество като големите марки. Затова един
+            екип изгражда сайта или магазина ти и после го пълни с клиенти, вместо да прехвърля
+            отговорността между три различни фирми. Говорим ясно, показваме резултатите и
+            оставаме до теб и след пускането.
           </p>
         </section>
 
@@ -161,9 +207,7 @@ export default function AboutPage() {
                       fill
                       sizes="(max-width: 768px) 90vw, 520px"
                       className={
-                        member.portrait
-                          ? "object-cover object-[center_18%]"
-                          : "object-contain p-8 sm:p-10"
+                        member.portrait ? "object-cover object-[center_18%]" : "object-cover object-center"
                       }
                     />
                   ) : (
@@ -178,6 +222,12 @@ export default function AboutPage() {
                   <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {member.description}
                   </p>
+                  {member.note ? (
+                    <p className="mt-auto pt-4 text-sm text-muted-foreground">
+                      <span className="font-semibold uppercase tracking-wide text-accent">Бележка:</span>{" "}
+                      {member.note}
+                    </p>
+                  ) : null}
                 </div>
               </article>
             ))}
@@ -191,7 +241,7 @@ export default function AboutPage() {
               Защо да ни се довериш?
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Ние сме нова агенция, но далеч не сме нови в занаята.
+              Работим от 2020 г., а опитът ни в занаята е още по-дълъг.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
@@ -205,14 +255,43 @@ export default function AboutPage() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/35 text-accent">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 text-lg font-semibold leading-tight">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className={cn(LANDING_HEADING_CLASS, "mt-4 text-lg leading-tight")}>{item.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </article>
               );
             })}
           </div>
+        </section>
+
+        <section id="services" className="scroll-mt-28 space-y-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-medium tracking-wide uppercase text-accent">Услуги</p>
+            <h2 className={cn(LANDING_HEADING_CLASS, "mt-3 text-3xl md:text-4xl")}>Какво правим</h2>
+          </div>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <li key={service.href}>
+                  <Link
+                    href={service.href}
+                    className="group flex items-center gap-4 rounded-2xl border border-white/70 bg-white p-5 shadow-[var(--shadow-soft)] transition-colors hover:border-accent/40"
+                  >
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/35 text-accent">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <span className="flex-1 font-semibold">{service.label}</span>
+                    <ArrowRight
+                      className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section
@@ -228,8 +307,7 @@ export default function AboutPage() {
                 Пиши ни, ако искаш ясен план за растеж
               </h2>
               <p className="text-muted-foreground">
-                Сподели накратко за твоя магазин, а ние ще ти върнем конкретни
-                следващи стъпки без излишна сложност.
+                Разкажи ни накратко за бизнеса си, а ние ще ти върнем конкретни следващи стъпки.
               </p>
             </div>
 
@@ -272,7 +350,13 @@ export default function AboutPage() {
               </li>
             </ul>
 
-            <GoogleMapsEmbed className="max-w-full" compact />
+            <Link
+              href="/contacts"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+            >
+              Всички контакти и карта
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
 
             <div className="flex items-center gap-3">
               {socials.map((social) => {
