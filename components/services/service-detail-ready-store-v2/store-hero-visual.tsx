@@ -1,4 +1,4 @@
-import { Code2, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 const PRODUCTS = [
   { emoji: "👟", name: "Маратонки", price: "€59", bg: "bg-[#F4E2F7]" },
@@ -59,34 +59,6 @@ export function StoreHeroVisual() {
           Нова поръчка <b className="font-heading">€59</b>
         </span>
       </div>
-    </div>
-  );
-}
-
-const PLATFORMS = [
-  { label: "Код", className: "text-accent", code: true },
-  { label: "WordPress", className: "text-[#21759B]" },
-  { label: "WooCommerce", className: "text-[#7F54B3]" },
-  { label: "Shopify", className: "text-[#5E8E3E]" },
-  { label: "Magento", className: "text-[#EE672F]" },
-];
-
-/** Strip of the technologies we build stores with. */
-export function PlatformsStrip() {
-  return (
-    <div className="mt-8 flex flex-col items-center gap-3">
-      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Изграждаме с</p>
-      <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-        {PLATFORMS.map((platform) => (
-          <li
-            key={platform.label}
-            className={`flex items-center gap-1.5 text-lg font-bold tracking-tight sm:text-xl ${platform.className}`}
-          >
-            {platform.code ? <Code2 className="size-5" aria-hidden /> : null}
-            {platform.label}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

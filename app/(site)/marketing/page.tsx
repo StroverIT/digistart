@@ -62,14 +62,7 @@ export async function generateMetadata({
 export default function MarketingPage() {
   return (
     <>
-      <HomeHero
-        heading={
-          <>
-            <span className="block text-balance">Дигитална екосистема</span>
-            <span className="mt-2 block md:mt-3">за твоя бизнес</span>
-          </>
-        }
-      />
+      <HomeHero secondaryCta={null} />
       <BookingForm showBadge={false} />
       <PrioritiesSection />
       <CaseStudy />

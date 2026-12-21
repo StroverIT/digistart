@@ -73,7 +73,7 @@ export function BookingForm({
     <section
       ref={sectionRef}
       id={sectionId}
-      className={cn("container mx-auto px-4 py-20 md:px-8 md:py-28", className)}
+      className={cn("container mx-auto scroll-mt-24 px-4 py-20 md:scroll-mt-28 md:px-8 md:py-28", className)}
     >
       {introTitle ? (
         <h2 className="mx-auto mb-8 max-w-3xl text-center font-heading text-3xl font-bold tracking-tight text-foreground md:mb-10 md:text-4xl">

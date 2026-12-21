@@ -64,7 +64,7 @@ export function LocalServicesSection() {
     <section
       ref={sectionRef}
       id="services"
-      className="relative overflow-hidden py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-hidden py-20 md:scroll-mt-28 md:py-28"
     >
       <div
         aria-hidden

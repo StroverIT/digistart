@@ -81,8 +81,9 @@ const RealShop = () => {
             data-animate-reveal
             className={`border-t border-border pt-4 text-base leading-relaxed text-foreground sm:text-lg ${LANDING_REVEAL_CLASS}`}
           >
-            <span className="font-bold">След:</span> каталогът има над 10 000 продукта, а
-            поръчките идват сами, около 3 на ден. Работата му е да добавя продукти и да пакетира.
+            <span className="font-bold">След:</span> магазинът е написан на код, с админ панел,
+            съобразен с нуждите на клиента. Каталогът има над 10 000 продукта, а поръчките идват
+            сами, около 3 на ден. Работата му е да добавя продукти и да пакетира.
           </p>
         </div>
       </div>

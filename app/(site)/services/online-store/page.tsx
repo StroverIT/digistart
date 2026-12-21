@@ -3,10 +3,7 @@ import dynamic from "next/dynamic";
 import ClientsLogosSection from "@/components/google/ClientsLogosSection";
 import { ServiceHero } from "@/components/services/service-hero";
 import { ServiceCtaBand } from "@/components/services/service-cta-band";
-import {
-  PlatformsStrip,
-  StoreHeroVisual,
-} from "@/components/services/service-detail-ready-store-v2/store-hero-visual";
+import { StoreHeroVisual } from "@/components/services/service-detail-ready-store-v2/store-hero-visual";
 import { ONLINE_STORE_CONSULTATION } from "@/config/service-landing/online-store";
 import {
   CUSTOM_STORE_BENEFITS_TITLE,
@@ -61,7 +58,7 @@ export const metadata: Metadata = {
 export default function OnlineStorePage() {
   return (
     <section>
-      <ServiceHero config={CUSTOM_STORE_HERO} visual={<StoreHeroVisual />} footer={<PlatformsStrip />} />
+      <ServiceHero config={CUSTOM_STORE_HERO} visual={<StoreHeroVisual />} />
       <ClientsLogosSection className="border-y-0 pb-14 md:pb-16" />
       <div className="bg-white pt-10 md:rounded-t-4xl md:-mt-10">
         <InnerNavigation items={CUSTOM_STORE_SECTION_NAV} />

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { ArrowRight, Star } from "lucide-react";
 import { StrategyFlowVisual } from "@/components/home/strategy-flow-visual";
+import { siteContact } from "@/lib/site-contact";
 
 const DEFAULT_HEADING = (
   <>
@@ -16,11 +18,39 @@ const DEFAULT_HEADING = (
   </>
 );
 
-type HomeHeroProps = {
-  heading?: ReactNode;
+const CONTENT = {
+  ctaLabel: "Безплатна консултация",
+  secondaryCtaLabel: "Виж услугите",
+  ratingValueLabel: "5.0",
+  ratingSourceLabel: "в Google",
+  reviewsLinkLabel: "виж отзивите",
+  starsAriaLabel: "5 от 5 звезди",
 };
 
-export function HomeHero({ heading = DEFAULT_HEADING }: HomeHeroProps) {
+const BOOKING_HREF = "#booking";
+const SERVICES_HREF = "#services";
+const STAR_COUNT = 5;
+const stars = Array.from({ length: STAR_COUNT });
+
+const DEFAULT_SECONDARY_CTA = {
+  label: CONTENT.secondaryCtaLabel,
+  href: SERVICES_HREF,
+};
+
+type THomeHeroSecondaryCta = {
+  label: string;
+  href: string;
+};
+
+type HomeHeroProps = {
+  heading?: ReactNode;
+  secondaryCta?: THomeHeroSecondaryCta | null;
+};
+
+export function HomeHero({
+  heading = DEFAULT_HEADING,
+  secondaryCta = DEFAULT_SECONDARY_CTA,
+}: HomeHeroProps) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div
@@ -40,6 +70,41 @@ export function HomeHero({ heading = DEFAULT_HEADING }: HomeHeroProps) {
               За теб са клиентите.
             </p>
           </div>
+
+          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              href={BOOKING_HREF}
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.02] motion-reduce:hover:scale-100 sm:w-auto sm:shrink-0"
+            >
+              {CONTENT.ctaLabel}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </a>
+            {secondaryCta ? (
+              <a
+                href={secondaryCta.href}
+                className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-border bg-white/70 px-7 text-base font-semibold text-foreground transition-colors hover:border-accent hover:text-accent sm:w-auto sm:shrink-0"
+              >
+                {secondaryCta.label}
+              </a>
+            ) : null}
+          </div>
+
+          <a
+            href={siteContact.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent"
+          >
+            <span className="flex gap-0.5" role="img" aria-label={CONTENT.starsAriaLabel}>
+              {stars.map((_, index) => (
+                <Star key={index} className="size-4 fill-amber-400 text-amber-400" aria-hidden />
+              ))}
+            </span>
+            <span>
+              <b>{CONTENT.ratingValueLabel}</b> {CONTENT.ratingSourceLabel} ·{" "}
+              <span className="underline underline-offset-4">{CONTENT.reviewsLinkLabel}</span>
+            </span>
+          </a>
         </div>
 
         <StrategyFlowVisual />
