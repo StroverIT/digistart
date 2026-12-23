@@ -202,6 +202,28 @@ export const EMAIL_CATALOG: EmailCatalogEntry[] = [
     sourceFile: "lib/emails/target-audience-emails.ts",
   },
   {
+    id: "google-promised-analysis-consultation",
+    category: "leads",
+    categoryLabel: "Лийд форми",
+    name: "Обещаният анализ + консултация",
+    subject: "Обещаният Анализ🎁",
+    recipients: [{ role: "customer", to: CUSTOMER_TO, label: "Клиент" }],
+    trigger:
+      "Ръчно изпращане от заявка: стъпка 1 — Гледай анализа, стъпка 2 — безплатна консултация",
+    sourceFile: "lib/emails/google-promised-analysis-email.tsx",
+  },
+  {
+    id: "google-promised-analysis-reply",
+    category: "leads",
+    categoryLabel: "Лийд форми",
+    name: "Обещаният анализ + отговор",
+    subject: "Обещаният Анализ🎁",
+    recipients: [{ role: "customer", to: CUSTOMER_TO, label: "Клиент" }],
+    trigger:
+      "Ръчно изпращане от заявка: стъпка 1 — Гледай анализа, стъпка 2 — отговор към имейла",
+    sourceFile: "lib/emails/google-promised-analysis-email.tsx",
+  },
+  {
     id: "google-analysis-customer",
     category: "leads",
     categoryLabel: "Лийд форми",

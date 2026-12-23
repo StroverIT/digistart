@@ -16,6 +16,7 @@ const payloadSchema = z.object({
   youtubeUrl: z.string().trim().url(),
   greetingName: z.string().trim().min(1).max(120).optional(),
   test: z.boolean().optional(),
+  template: z.enum(["consultation", "reply"]),
 });
 
 export async function POST(
@@ -49,6 +50,7 @@ export async function POST(
       leadKind: "google-analysis-3-tips",
       youtubeUrl: parsed.data.youtubeUrl,
       greetingName: parsed.data.greetingName,
+      template: parsed.data.template,
       test: parsed.data.test,
     });
 

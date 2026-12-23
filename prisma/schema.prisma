@@ -381,6 +381,9 @@ model GoogleFreeAnalysisLead {
   /// pending = video not made yet; done = analysis video completed
   status        String   @default("pending")
   notes         String?
+  businessProfile    String?  @map("business_profile")
+  technicalKnowledge String?  @map("technical_knowledge")
+  purpose            String?
   source        String   @default("google-free-analysis")
   pagePath      String?  @map("page_path")
   createdAt     DateTime @default(now()) @map("created_at")
@@ -404,6 +407,9 @@ model GoogleAnalysis3TipsLead {
   /// pending = video not made yet; done = 3-tips analysis video completed
   status        String   @default("pending")
   notes         String?
+  businessProfile    String?  @map("business_profile")
+  technicalKnowledge String?  @map("technical_knowledge")
+  purpose            String?
   source        String   @default("analysis-3-tips")
   pagePath      String?  @map("page_path")
   createdAt     DateTime @default(now()) @map("created_at")

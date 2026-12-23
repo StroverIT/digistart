@@ -52,6 +52,9 @@ function toNamedFormLeadRow(
           ? "in_progress"
           : "pending",
     notes: lead.notes,
+    businessProfile: lead.businessProfile,
+    technicalKnowledge: lead.technicalKnowledge,
+    purpose: lead.purpose,
     source: lead.source,
     pagePath: lead.pagePath,
     createdAt: lead.createdAt.toISOString(),

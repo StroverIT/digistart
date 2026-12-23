@@ -274,6 +274,9 @@ export interface GoogleFreeAnalysisLeadRow {
   urgency: string;
   status: GoogleFreeAnalysisLeadStatus;
   notes: string | null;
+  businessProfile: string | null;
+  technicalKnowledge: string | null;
+  purpose: string | null;
   source: string;
   pagePath: string | null;
   createdAt: string;

@@ -2,9 +2,18 @@ import nodemailer from "nodemailer";
 import { google } from "googleapis";
 import { render } from "@react-email/render";
 import {
+  PROMISED_ANALYSIS_CONSULTATION_CTA_LABEL,
   PROMISED_ANALYSIS_EMAIL_SUBJECT,
+  PROMISED_ANALYSIS_REPLY_CTA_LABEL,
+  PROMISED_ANALYSIS_REPLY_HINT,
+  PROMISED_ANALYSIS_REPLY_SUBJECT,
+  PROMISED_ANALYSIS_STEP_1_LABEL,
+  PROMISED_ANALYSIS_STEP_2_LABEL,
   PROMISED_ANALYSIS_TEST_INBOX,
+  PROMISED_ANALYSIS_WATCH_CTA_LABEL,
+  type PromisedAnalysisEmailTemplate,
 } from "@/lib/emails/google-promised-analysis-constants";
+import { siteContact } from "@/lib/site-contact";
 import { GooglePromisedAnalysisEmail } from "@/lib/emails/google-promised-analysis-email";
 import { appendTrackingUid } from "@/lib/emails/unsubscribe";
 import { prisma } from "@/lib/prisma";
@@ -77,6 +86,20 @@ function resolveFromAddress(): string | undefined {
   return process.env.SMTP_FROM ?? (gmailUser ? `DigiStart <${gmailUser}>` : undefined);
 }
 
+function extractEmailAddress(value: string): string {
+  const match = value.match(/<([^>]+)>/);
+  return (match?.[1] ?? value).trim();
+}
+
+function resolveReplyEmail(from: string): string {
+  return extractEmailAddress(from) || siteContact.email;
+}
+
+function buildReplyHref(replyEmail: string): string {
+  const subject = encodeURIComponent(PROMISED_ANALYSIS_REPLY_SUBJECT);
+  return `mailto:${replyEmail}?subject=${subject}`;
+}
+
 function isValidHttpUrl(value: string): boolean {
   try {
     const url = new URL(value);
@@ -98,6 +121,7 @@ export async function sendGooglePromisedAnalysisEmail(params: {
   leadKind: PromisedAnalysisLeadKind;
   youtubeUrl: string;
   greetingName?: string;
+  template: PromisedAnalysisEmailTemplate;
   /** When true, always send to the fixed test inbox with the same content. */
   test?: boolean;
 }): Promise<{ to: string; subject: string; originalTo: string }> {
@@ -121,6 +145,7 @@ export async function sendGooglePromisedAnalysisEmail(params: {
 
   const name = (params.greetingName?.trim() || lead.name).trim();
   const consultationUrl = appendTrackingUid(CONSULTATION_URL, lead.id);
+  const replyEmail = resolveReplyEmail(from);
   const originalTo = lead.email;
   const testMode = params.test ? true : isEmailTestMode(originalTo);
 
@@ -140,6 +165,8 @@ export async function sendGooglePromisedAnalysisEmail(params: {
       name={name}
       youtubeUrl={youtubeUrl}
       consultationUrl={consultationUrl}
+      replyEmail={replyEmail}
+      template={params.template}
       recipientUid={lead.id}
     />,
   );
@@ -151,9 +178,20 @@ export async function sendGooglePromisedAnalysisEmail(params: {
       "",
       "Това е обещаният клип с безплатен анализ за по-добро класиране в Google.",
       "",
-      `Линк към клипа: ${youtubeUrl}`,
+      `${PROMISED_ANALYSIS_STEP_1_LABEL}: ${PROMISED_ANALYSIS_WATCH_CTA_LABEL}`,
+      youtubeUrl,
       "",
-      `Линк за безплатна консултация: ${consultationUrl}`,
+      ...(params.template === "consultation"
+        ? [
+            `${PROMISED_ANALYSIS_STEP_2_LABEL}: ${PROMISED_ANALYSIS_CONSULTATION_CTA_LABEL}`,
+            consultationUrl,
+          ]
+        : [
+            `${PROMISED_ANALYSIS_STEP_2_LABEL}: ${PROMISED_ANALYSIS_REPLY_CTA_LABEL}`,
+            buildReplyHref(replyEmail),
+            "",
+            PROMISED_ANALYSIS_REPLY_HINT,
+          ]),
       "",
       "До скоро,",
       "Емил Златинов",
@@ -165,6 +203,7 @@ export async function sendGooglePromisedAnalysisEmail(params: {
   await mailer.sendMail({
     from: withTestFrom(from, testMode || delivery.testMode),
     to: delivery.customerTo,
+    replyTo: replyEmail,
     subject,
     html: withTestHtmlBody(html, testMode || delivery.testMode, { originalTo }),
     text,

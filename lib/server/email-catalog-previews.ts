@@ -18,6 +18,9 @@ import {
   renderGoogleFreeAnalysisAdminHtml,
   renderGoogleFreeAnalysisCustomerHtml,
 } from "@/lib/emails/google-free-analysis-emails";
+import { renderGooglePromisedAnalysisEmailHtml } from "@/lib/emails/google-promised-analysis-email";
+import { PROMISED_ANALYSIS_EMAIL_SUBJECT } from "@/lib/emails/google-promised-analysis-constants";
+import { siteContact } from "@/lib/site-contact";
 import {
   renderGoogleNewsletterAdminEmailHtml,
   renderGoogleNewsletterSubscriberEmailHtml,
@@ -194,6 +197,19 @@ async function buildHtml(id: string): Promise<{ subject: string; html: string } 
           urgency: "few_weeks",
           source: "target-audience",
           createdAt: PREVIEW_NOW,
+        }),
+      };
+    case "google-promised-analysis-consultation":
+    case "google-promised-analysis-reply":
+      return {
+        subject: PROMISED_ANALYSIS_EMAIL_SUBJECT,
+        html: await renderGooglePromisedAnalysisEmailHtml({
+          name: PREVIEW_NAME,
+          youtubeUrl: "https://www.youtube.com/watch?v=preview",
+          consultationUrl: `${getSiteUrl()}/business-consultation`,
+          replyEmail: siteContact.email,
+          template: id === "google-promised-analysis-reply" ? "reply" : "consultation",
+          recipientUid: "preview",
         }),
       };
     case "google-analysis-customer":

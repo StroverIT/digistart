@@ -111,3 +111,17 @@ export async function updateGoogleAnalysis3TipsLeadNotes(
     data: { notes },
   });
 }
+
+export async function updateGoogleAnalysis3TipsLeadProfile(
+  id: string,
+  data: {
+    businessProfile: string | null;
+    technicalKnowledge: string | null;
+    purpose: string | null;
+  },
+) {
+  return prisma.googleAnalysis3TipsLead.update({
+    where: { id },
+    data,
+  });
+}

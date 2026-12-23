@@ -44,11 +44,14 @@ import {
   GOOGLE_FREE_ANALYSIS_PAGE_PATH,
   GOOGLE_FREE_ANALYSIS_STATUS_OPTIONS,
   GOOGLE_FREE_ANALYSIS_URGENCY_OPTIONS,
+  googleFreeAnalysisAdminFields,
   googleFreeAnalysisFormFields,
 } from "@/lib/data/google-free-analysis-content";
 import {
   PROMISED_ANALYSIS_EMAIL_SUBJECT,
+  PROMISED_ANALYSIS_TEMPLATE_OPTIONS,
   PROMISED_ANALYSIS_TEST_INBOX,
+  type PromisedAnalysisEmailTemplate,
 } from "@/lib/emails/google-promised-analysis-constants";
 import type {
   GoogleFreeAnalysisLeadRow,
@@ -273,6 +276,17 @@ function buildLeadManualBookingHref(lead: GoogleFreeAnalysisLeadRow) {
   if (lead.urgency.trim()) {
     parts.push(`Спешност: ${getGoogleFreeAnalysisUrgencyLabel(lead.urgency)}`);
   }
+  if (lead.businessProfile?.trim()) {
+    parts.push(`${googleFreeAnalysisAdminFields.businessProfile}: ${lead.businessProfile.trim()}`);
+  }
+  if (lead.technicalKnowledge?.trim()) {
+    parts.push(
+      `${googleFreeAnalysisAdminFields.technicalKnowledge}: ${lead.technicalKnowledge.trim()}`,
+    );
+  }
+  if (lead.purpose?.trim()) {
+    parts.push(`${googleFreeAnalysisAdminFields.purpose}: ${lead.purpose.trim()}`);
+  }
   if (lead.notes?.trim()) parts.push(lead.notes.trim());
 
   return buildManualBookingHref({
@@ -304,7 +318,13 @@ export default function GoogleFreeAnalysisLeadsTable({
   const [sendingEmail, setSendingEmail] = useState<"send" | "test" | null>(null);
   const [greetingName, setGreetingName] = useState("");
   const [clipUrl, setClipUrl] = useState("");
+  const [emailTemplate, setEmailTemplate] =
+    useState<PromisedAnalysisEmailTemplate>("consultation");
   const [notesDraft, setNotesDraft] = useState("");
+  const [businessProfileDraft, setBusinessProfileDraft] = useState("");
+  const [technicalKnowledgeDraft, setTechnicalKnowledgeDraft] = useState("");
+  const [purposeDraft, setPurposeDraft] = useState("");
+  const [savingProfileId, setSavingProfileId] = useState<string | null>(null);
 
   const selectedLead = useMemo(
     () => leads.find((lead) => lead.id === selectedLeadId) ?? null,
@@ -314,18 +334,32 @@ export default function GoogleFreeAnalysisLeadsTable({
   const notesDirty =
     selectedLead != null && notesDraft.trim() !== (selectedLead.notes ?? "").trim();
 
+  const profileDirty =
+    selectedLead != null &&
+    (businessProfileDraft.trim() !== (selectedLead.businessProfile ?? "").trim() ||
+      technicalKnowledgeDraft.trim() !== (selectedLead.technicalKnowledge ?? "").trim() ||
+      purposeDraft.trim() !== (selectedLead.purpose ?? "").trim());
+
   useEffect(() => {
     if (!selectedLeadId) {
       setGreetingName("");
       setClipUrl("");
+      setEmailTemplate("consultation");
       setNotesDraft("");
+      setBusinessProfileDraft("");
+      setTechnicalKnowledgeDraft("");
+      setPurposeDraft("");
       return;
     }
     const lead = leads.find((item) => item.id === selectedLeadId);
     if (!lead) return;
     setGreetingName(lead.name);
     setClipUrl("");
+    setEmailTemplate("consultation");
     setNotesDraft(lead.notes ?? "");
+    setBusinessProfileDraft(lead.businessProfile ?? "");
+    setTechnicalKnowledgeDraft(lead.technicalKnowledge ?? "");
+    setPurposeDraft(lead.purpose ?? "");
     // Only reset when opening a different lead, not on status updates.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLeadId]);
@@ -408,13 +442,58 @@ export default function GoogleFreeAnalysisLeadsTable({
         ),
       );
       setNotesDraft(data.lead.notes ?? "");
-      toast.success("Бележките са записани");
+      toast.success(googleFreeAnalysisAdminFields.notesSaved);
     } catch {
-      toast.error("Неуспешно записване на бележките");
+      toast.error(googleFreeAnalysisAdminFields.notesSaveError);
     } finally {
       setSavingNotesId(null);
     }
   }, [apiBasePath]);
+
+  const onSaveProfile = useCallback(
+    async (id: string) => {
+      setSavingProfileId(id);
+      try {
+        const res = await fetch(`${apiBasePath}/${id}/profile`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            businessProfile: businessProfileDraft.trim() ? businessProfileDraft.trim() : null,
+            technicalKnowledge: technicalKnowledgeDraft.trim()
+              ? technicalKnowledgeDraft.trim()
+              : null,
+            purpose: purposeDraft.trim() ? purposeDraft.trim() : null,
+          }),
+        });
+        if (!res.ok) throw new Error("Profile update failed");
+
+        const data = (await res.json()) as { lead?: GoogleFreeAnalysisLeadRow };
+        if (!data.lead) return;
+
+        setLeads((prev) =>
+          prev.map((item) =>
+            item.id === id
+              ? {
+                  ...item,
+                  businessProfile: data.lead!.businessProfile,
+                  technicalKnowledge: data.lead!.technicalKnowledge,
+                  purpose: data.lead!.purpose,
+                }
+              : item,
+          ),
+        );
+        setBusinessProfileDraft(data.lead.businessProfile ?? "");
+        setTechnicalKnowledgeDraft(data.lead.technicalKnowledge ?? "");
+        setPurposeDraft(data.lead.purpose ?? "");
+        toast.success(googleFreeAnalysisAdminFields.profileSaved);
+      } catch {
+        toast.error(googleFreeAnalysisAdminFields.profileSaveError);
+      } finally {
+        setSavingProfileId(null);
+      }
+    },
+    [apiBasePath, businessProfileDraft, purposeDraft, technicalKnowledgeDraft],
+  );
 
   const onSendAnalysisEmail = useCallback(
     async (options: { test: boolean }) => {
@@ -436,6 +515,7 @@ export default function GoogleFreeAnalysisLeadsTable({
             body: JSON.stringify({
               youtubeUrl,
               greetingName: greetingName.trim() || selectedLead.name,
+              template: emailTemplate,
               test: options.test,
             }),
           },
@@ -461,7 +541,7 @@ export default function GoogleFreeAnalysisLeadsTable({
         setSendingEmail(null);
       }
     },
-    [apiBasePath, clipUrl, greetingName, selectedLead],
+    [apiBasePath, clipUrl, emailTemplate, greetingName, selectedLead],
   );
 
   return (
@@ -692,6 +772,32 @@ export default function GoogleFreeAnalysisLeadsTable({
                       placeholder="https://youtube.com/..."
                     />
                   </div>
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium leading-none">Шаблон</p>
+                    <div className="grid gap-2">
+                      {PROMISED_ANALYSIS_TEMPLATE_OPTIONS.map((option) => {
+                        const isSelected = emailTemplate === option.value;
+                        return (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={() => setEmailTemplate(option.value)}
+                            className={cn(
+                              "rounded-xl border px-3 py-2.5 text-left transition-colors",
+                              isSelected
+                                ? "border-accent bg-accent/10"
+                                : "border-border bg-background hover:bg-muted/40",
+                            )}
+                          >
+                            <span className="block text-sm font-medium">{option.label}</span>
+                            <span className="mt-0.5 block text-xs text-muted-foreground">
+                              {option.description}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <Button
                       type="button"
@@ -739,13 +845,6 @@ export default function GoogleFreeAnalysisLeadsTable({
                   value={selectedLead.company}
                   copyable
                 />
-                <FormAnswer
-                  label={googleFreeAnalysisFormFields.googleMapsUrl}
-                  value={selectedLead.googleMapsUrl}
-                  href={toHref(selectedLead.googleMapsUrl)}
-                  copyable
-                />
-
                 <div className="space-y-3">
                   <p className="text-sm font-medium leading-none">
                     {googleFreeAnalysisFormFields.urgency}
@@ -771,19 +870,69 @@ export default function GoogleFreeAnalysisLeadsTable({
                 </div>
 
                 <div className="space-y-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="lead-business-profile" className="text-sm font-medium">
+                      {googleFreeAnalysisAdminFields.businessProfile}
+                    </Label>
+                    <Textarea
+                      id="lead-business-profile"
+                      value={businessProfileDraft}
+                      onChange={(event) => setBusinessProfileDraft(event.target.value)}
+                      placeholder={googleFreeAnalysisAdminFields.businessProfilePlaceholder}
+                      className="min-h-24"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="lead-technical-knowledge" className="text-sm font-medium">
+                      {googleFreeAnalysisAdminFields.technicalKnowledge}
+                    </Label>
+                    <Textarea
+                      id="lead-technical-knowledge"
+                      value={technicalKnowledgeDraft}
+                      onChange={(event) => setTechnicalKnowledgeDraft(event.target.value)}
+                      placeholder={googleFreeAnalysisAdminFields.technicalKnowledgePlaceholder}
+                      className="min-h-24"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="lead-purpose" className="text-sm font-medium">
+                      {googleFreeAnalysisAdminFields.purpose}
+                    </Label>
+                    <Textarea
+                      id="lead-purpose"
+                      value={purposeDraft}
+                      onChange={(event) => setPurposeDraft(event.target.value)}
+                      placeholder={googleFreeAnalysisAdminFields.purposePlaceholder}
+                      className="min-h-24"
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="w-full"
+                    disabled={savingProfileId === selectedLead.id || !profileDirty}
+                    onClick={() => void onSaveProfile(selectedLead.id)}
+                  >
+                    {savingProfileId === selectedLead.id
+                      ? googleFreeAnalysisAdminFields.saving
+                      : googleFreeAnalysisAdminFields.saveProfile}
+                  </Button>
+                </div>
+
+                <div className="space-y-3">
                   <div className="space-y-1">
                     <Label htmlFor="lead-notes" className="text-sm font-medium">
-                      Бележки
+                      {googleFreeAnalysisAdminFields.notes}
                     </Label>
                     <p className="text-xs text-muted-foreground">
-                      Вътрешни бележки за тази заявка - видими само в админа.
+                      {googleFreeAnalysisAdminFields.notesHint}
                     </p>
                   </div>
                   <Textarea
                     id="lead-notes"
                     value={notesDraft}
                     onChange={(event) => setNotesDraft(event.target.value)}
-                    placeholder="Напр. обадих се, чака линк, предпочита WhatsApp..."
+                    placeholder={googleFreeAnalysisAdminFields.notesPlaceholder}
                     className="min-h-28"
                   />
                   <Button
@@ -793,7 +942,9 @@ export default function GoogleFreeAnalysisLeadsTable({
                     disabled={savingNotesId === selectedLead.id || !notesDirty}
                     onClick={() => void onSaveNotes(selectedLead.id, notesDraft)}
                   >
-                    {savingNotesId === selectedLead.id ? "Записване..." : "Запази бележки"}
+                    {savingNotesId === selectedLead.id
+                      ? googleFreeAnalysisAdminFields.saving
+                      : googleFreeAnalysisAdminFields.saveNotes}
                   </Button>
                 </div>
 

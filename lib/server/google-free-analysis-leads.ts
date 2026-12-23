@@ -111,3 +111,17 @@ export async function updateGoogleFreeAnalysisLeadNotes(
     data: { notes },
   });
 }
+
+export async function updateGoogleFreeAnalysisLeadProfile(
+  id: string,
+  data: {
+    businessProfile: string | null;
+    technicalKnowledge: string | null;
+    purpose: string | null;
+  },
+) {
+  return prisma.googleFreeAnalysisLead.update({
+    where: { id },
+    data,
+  });
+}

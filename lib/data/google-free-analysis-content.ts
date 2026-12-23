@@ -53,6 +53,25 @@ export const googleFreeAnalysisFormFields = {
   urgency: "До кога искаш да решиш този проблем?",
 } as const;
 
+export const googleFreeAnalysisAdminFields = {
+  businessProfile: "Бизнес профил",
+  technicalKnowledge: "Технически познания",
+  purpose: "С каква цел",
+  notes: "Бележки",
+  notesHint: "Вътрешни бележки за тази заявка - видими само в админа.",
+  notesPlaceholder: "Напр. обадих се, чака линк, предпочита WhatsApp...",
+  saveNotes: "Запази бележки",
+  saving: "Записване...",
+  saveProfile: "Запази",
+  profileSaved: "Полетата са записани",
+  profileSaveError: "Неуспешно записване на полетата",
+  notesSaved: "Бележките са записани",
+  notesSaveError: "Неуспешно записване на бележките",
+  businessProfilePlaceholder: "Напр. какъв е бизнесът, какво продава, къде работи...",
+  technicalKnowledgePlaceholder: "Напр. има сайт, ползва WordPress, сам качва съдържание...",
+  purposePlaceholder: "Напр. иска повече обаждания от Google, нов сайт, реклами...",
+} as const;
+
 export const GOOGLE_FREE_ANALYSIS_MARKETING_CONSENT =
   "С натискане на „Изпрати“ се съгласяваш да получаваш маркетингови съобщения от DigiStart по имейл, телефон и/или SMS. Можеш да се отпишеш по всяко време чрез линка за отписване в нашите имейли или като се свържеш с нас." as const;
 

@@ -62,7 +62,7 @@ const teamMembers: TeamMember[] = [
     role: "Дизайнер, Маркетолог и Social Media Manager",
     description:
       "Визията и гласът на марката ти. Ния създава дизайна, съдържанието и публикациите в социалните мрежи, които превръщат случайните посетители в лоялни клиенти.",
-    image: "/people/nia.webp",
+    image: "/people/nia-card.webp",
     imageAlt: "Илюстрация на Ния",
     note: "Не е AI, просто се срамува от камерата",
   },
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 <div
                   className={cn(
                     "relative h-80 sm:h-72 lg:h-80",
-                    member.portrait ? "bg-[#f3f0f2]" : "bg-secondary",
+                    member.portrait ? "bg-[#f3f0f2]" : "bg-white",
                   )}
                   aria-hidden={member.image ? undefined : true}
                 >
@@ -216,7 +216,9 @@ export default function AboutPage() {
                       fill
                       sizes="(max-width: 768px) 90vw, 520px"
                       className={
-                        member.portrait ? "object-cover object-[center_18%]" : "object-cover object-center"
+                        member.portrait
+                          ? "object-cover object-[center_18%]"
+                          : "object-contain object-center"
                       }
                     />
                   ) : (

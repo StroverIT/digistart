@@ -1,5 +1,16 @@
 import React from "react";
-import { Button, Section } from "@react-email/components";
+import { Button, Section, Text } from "@react-email/components";
+import { render } from "@react-email/render";
+import {
+  PROMISED_ANALYSIS_CONSULTATION_CTA_LABEL,
+  PROMISED_ANALYSIS_REPLY_CTA_LABEL,
+  PROMISED_ANALYSIS_REPLY_HINT,
+  PROMISED_ANALYSIS_REPLY_SUBJECT,
+  PROMISED_ANALYSIS_STEP_1_LABEL,
+  PROMISED_ANALYSIS_STEP_2_LABEL,
+  PROMISED_ANALYSIS_WATCH_CTA_LABEL,
+  type PromisedAnalysisEmailTemplate,
+} from "@/lib/emails/google-promised-analysis-constants";
 import { tipsEmailColors as colors } from "@/lib/emails/three-free-tips-stages/colors";
 import {
   TipsStageBodyText,
@@ -11,7 +22,18 @@ export type GooglePromisedAnalysisEmailProps = {
   name: string;
   youtubeUrl: string;
   consultationUrl: string;
+  replyEmail: string;
+  template: PromisedAnalysisEmailTemplate;
   recipientUid?: string;
+};
+
+type PromisedAnalysisStepProps = {
+  stepLabel: string;
+  href: string;
+  buttonLabel: string;
+  buttonBackground: string;
+  buttonColor: string;
+  hint?: string;
 };
 
 const buttonBaseStyle = {
@@ -22,15 +44,76 @@ const buttonBaseStyle = {
   textDecoration: "none",
   display: "inline-block",
   textAlign: "center" as const,
+  width: "100%",
+  boxSizing: "border-box" as const,
+};
+
+const stepCardStyle = {
+  margin: "0 0 12px",
+  padding: "18px 18px 20px",
+  backgroundColor: colors.accentSoft,
+  borderRadius: "12px",
+  border: `1px solid ${colors.border}`,
+};
+
+const stepLabelStyle = {
+  margin: "0 0 14px",
+  fontSize: "12px",
+  fontWeight: 700,
+  letterSpacing: "0.06em",
+  textTransform: "uppercase" as const,
+  color: colors.primary,
+};
+
+const stepHintStyle = {
+  margin: "12px 0 0",
+  fontSize: "13px",
+  lineHeight: "1.55",
+  color: "#000000",
+};
+
+const buildReplyHref = (replyEmail: string) => {
+  const subject = encodeURIComponent(PROMISED_ANALYSIS_REPLY_SUBJECT);
+  return `mailto:${replyEmail}?subject=${subject}`;
+};
+
+const PromisedAnalysisStep = ({
+  stepLabel,
+  href,
+  buttonLabel,
+  buttonBackground,
+  buttonColor,
+  hint,
+}: PromisedAnalysisStepProps) => {
+  return (
+    <Section style={stepCardStyle}>
+      <Text style={stepLabelStyle}>{stepLabel}</Text>
+      <Button
+        href={href}
+        style={{
+          ...buttonBaseStyle,
+          backgroundColor: buttonBackground,
+          color: buttonColor,
+        }}
+      >
+        {buttonLabel}
+      </Button>
+      {hint ? <Text style={stepHintStyle}>{hint}</Text> : null}
+    </Section>
+  );
 };
 
 export function GooglePromisedAnalysisEmail({
   name,
   youtubeUrl,
   consultationUrl,
+  replyEmail,
+  template,
   recipientUid,
 }: GooglePromisedAnalysisEmailProps) {
   const greetingName = name.trim() || "там";
+  const replyHref = buildReplyHref(replyEmail);
+  const isConsultation = template === "consultation";
 
   return (
     <TipsStageEmailShell
@@ -43,47 +126,32 @@ export function GooglePromisedAnalysisEmail({
         Това е обещаният клип с безплатен анализ за по-добро класиране в Google.
       </TipsStageBodyText>
 
-      <Section style={{ margin: "16px 0 8px" }}>
-        <table
-          role="presentation"
-          cellPadding={0}
-          cellSpacing={0}
-          style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}
-        >
-          <tbody>
-            <tr>
-              <td style={{ width: "50%", paddingRight: "6px", verticalAlign: "top" }}>
-                <Button
-                  href={youtubeUrl}
-                  style={{
-                    ...buttonBaseStyle,
-                    width: "100%",
-                    boxSizing: "border-box",
-                    backgroundColor: colors.primary,
-                    color: colors.primaryFg,
-                  }}
-                >
-                  Гледай анализа
-                </Button>
-              </td>
-              <td style={{ width: "50%", paddingLeft: "6px", verticalAlign: "top" }}>
-                <Button
-                  href={consultationUrl}
-                  style={{
-                    ...buttonBaseStyle,
-                    width: "100%",
-                    boxSizing: "border-box",
-                    backgroundColor: "#0f172a",
-                    color: "#ffffff",
-                  }}
-                >
-                  Запази безплатна консултация
-                </Button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </Section>
+      <PromisedAnalysisStep
+        stepLabel={PROMISED_ANALYSIS_STEP_1_LABEL}
+        href={youtubeUrl}
+        buttonLabel={PROMISED_ANALYSIS_WATCH_CTA_LABEL}
+        buttonBackground={colors.primary}
+        buttonColor={colors.primaryFg}
+      />
+
+      {isConsultation ? (
+        <PromisedAnalysisStep
+          stepLabel={PROMISED_ANALYSIS_STEP_2_LABEL}
+          href={consultationUrl}
+          buttonLabel={PROMISED_ANALYSIS_CONSULTATION_CTA_LABEL}
+          buttonBackground="#0f172a"
+          buttonColor="#ffffff"
+        />
+      ) : (
+        <PromisedAnalysisStep
+          stepLabel={PROMISED_ANALYSIS_STEP_2_LABEL}
+          href={replyHref}
+          buttonLabel={PROMISED_ANALYSIS_REPLY_CTA_LABEL}
+          buttonBackground="#0f172a"
+          buttonColor="#ffffff"
+          hint={PROMISED_ANALYSIS_REPLY_HINT}
+        />
+      )}
 
       <TipsStageSignOff>
         До скоро,
@@ -92,6 +160,12 @@ export function GooglePromisedAnalysisEmail({
       </TipsStageSignOff>
     </TipsStageEmailShell>
   );
+}
+
+export async function renderGooglePromisedAnalysisEmailHtml(
+  props: GooglePromisedAnalysisEmailProps,
+) {
+  return render(<GooglePromisedAnalysisEmail {...props} />);
 }
 
 export default GooglePromisedAnalysisEmail;
